@@ -14,7 +14,7 @@ service cloud.firestore {
 
     function validMessage() {
       return request.resource.data.keys().hasOnly([
-          'text', 'senderName', 'senderUid', 'createdAt'
+          'text', 'senderName', 'senderTitle', 'senderUid', 'createdAt'
         ])
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
@@ -22,6 +22,9 @@ service cloud.firestore {
         && request.resource.data.senderName is string
         && request.resource.data.senderName.size() > 0
         && request.resource.data.senderName.size() <= 24
+        && (!('senderTitle' in request.resource.data)
+          || (request.resource.data.senderTitle is string
+            && request.resource.data.senderTitle.size() <= 32))
         && request.resource.data.senderUid == request.auth.uid
         && request.resource.data.createdAt == request.time;
     }
