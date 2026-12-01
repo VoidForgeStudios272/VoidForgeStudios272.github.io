@@ -56,6 +56,10 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{notic
 function notice(id,msg){$(id).textContent=msg;}
 function owned(id){return state.titles.includes(id)||state.items.includes(id);}
 function allTitles(){return [...daily.map((r,i)=>r.title?({id:"daily_"+(i+1),name:r.title,emoji:"🏆",price:0,source:"Daily reward"}):null).filter(Boolean),...catalog.filter(x=>x.type==="title")];}
+if(state.equipped&&!state.equippedTitleName){
+const equippedTitle=allTitles().find(t=>t.id===state.equipped);
+if(equippedTitle){state.equippedTitleName=equippedTitle.name;save();}
+}
 function updateStats(){$("coins").textContent=state.coins.toLocaleString();$("titlesCount").textContent=state.titles.length;$("itemsCount").textContent=state.items.length;}
 function renderCalendar(){
 $("calendar").innerHTML="";
