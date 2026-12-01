@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1c"><meta name="description" content="VoidForge Studios item shop. Spend coins on titles and cosmetic items.">
+<title>Shop | VoidForge Studios</title>
+<style>
+:root{color-scheme:dark;--bg:#060b17;--panel:rgba(15,27,48,.82);--line:rgba(149,184,235,.17);--text:#f4f7ff;--muted:#9aabc5;--cyan:#62ddff;--pink:#ff75b9;--gold:#ffd58a;--green:#70e0b0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#142b4b 0%,#081326 42%,#050914 100%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#d7eaff 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 80%)}
+.wrap{position:relative;width:min(1100px,calc(100% - 30px));margin:auto;padding:25px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:#fff;text-decoration:none;font-weight:850;letter-spacing:.08em}.back{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:9px 13px;border-radius:12px;background:#0b1729}.hero{text-align:center;padding:55px 0 25px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.23em}.hero h1{font-size:clamp(42px,8vw,72px);line-height:1.02;letter-spacing:-.055em;margin:12px 0;background:linear-gradient(100deg,#fff 20%,#9eeaff 52%,#ffb4d7 85%);color:transparent;background-clip:text}.hero p{max-width:620px;margin:auto;color:var(--muted)}.balance{width:max-content;max-width:100%;margin:24px auto 0;padding:13px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:center}.balance strong{display:block;color:var(--gold);font-size:26px;font-variant-numeric:tabular-nums}.balance span{font-size:10px;letter-spacing:.14em;color:var(--muted)}.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:34px 0 15px}.filters h2{margin:0;font-size:22px}.filters select{max-width:48%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#0b1729;color:var(--text)}.shopgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.item{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(23,43,70,.9),rgba(8,17,32,.95));padding:17px;display:flex;flex-direction:column;gap:9px;min-height:190px;transition:.18s}.item:hover{transform:translateY(-3px);border-color:#62ddff77}.emoji{font-size:32px}.item h3{margin:0;font-size:16px}.item p{margin:0;color:var(--muted);font-size:12px;flex:1}.price{color:var(--gold);font-weight:850}.buy{border:0;border-radius:11px;padding:11px 12px;font-weight:850;cursor:pointer;background:linear-gradient(100deg,var(--cyan),#a5eaff);color:#06101e}.buy:disabled{opacity:.4;cursor:not-allowed}.owned{color:var(--green);font-size:11px;font-weight:850}.notice{min-height:22px;color:var(--green);font-size:12px;margin:8px 0}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:35px}
+@media(max-width:760px){.shopgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{width:calc(100% - 22px)}.shopgrid{grid-template-columns:1fr 1fr;gap:9px}.item{padding:13px;min-height:185px}.filters{align-items:flex-start;flex-direction:column}.filters select{max-width:100%;width:100%}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="./">VOIDFORGE / STUDIOS</a><a class="back" href="./">← Launcher</a></header>
+<main><section class="hero"><div class="eyebrow">VOIDFORGE STUDIOS · PLAYER MARKET</div><h1>Item Shop</h1><p>Browse titles and cosmetic collectibles. Purchases use the same coin balance as your Advent Calendar rewards.</p><div class="balance"><strong id="coins">0</strong><span>AVAILABLE COINS</span></div></section>
+<div class="filters"><h2>All items</h2><select id="category" aria-label="Filter shop items"><option value="all">All items</option><option value="title">Titles</option><option value="item">Cosmetics</option></select></div>
+<div class="notice" id="notice" aria-live="polite"></div><section class="shopgrid" id="shop" aria-label="Shop items"></section>
+</main><footer class="footer">VoidForge Studios · Shop purchases are saved in this browser.</footer></div>
+<script>
+(()=>{"use strict";
+const KEY="voidforgeAdventRewards2026";
+const catalog=[
+{id:"title_snow",name:"Snowfall",type:"title",emoji:"❄️",price:250,desc:"A clean winter title."},
+{id:"title_aurora",name:"Aurora",type:"title",emoji:"🌌",price:400,desc:"Shine with northern lights."},
+{id:"title_frost",name:"Frost King",type:"title",emoji:"👑",price:650,desc:"A premium icy title."},
+{id:"title_void",name:"Void Master",type:"title",emoji:"🌑",price:900,desc:"A title from the deep void."},
+{id:"title_star",name:"Stargazer",type:"title",emoji:"⭐",price:350,desc:"For collectors of the cosmos."},
+{id:"title_cyber",name:"Cyber Sleigh",type:"title",emoji:"🎄",price:500,desc:"A futuristic holiday title."},
+{id:"badge_snowflake",name:"Snowflake Badge",type:"item",emoji:"❄️",price:150,desc:"A seasonal profile collectible."},
+{id:"badge_gift",name:"Gift Badge",type:"item",emoji:"🎁",price:200,desc:"A festive profile collectible."},
+{id:"badge_crystal",name:"Crystal Badge",type:"item",emoji:"💎",price:300,desc:"A rare-looking event collectible."},
+{id:"effect_aurora",name:"Aurora Effect",type:"item",emoji:"🌈",price:750,desc:"A cosmetic collection effect."},
+{id:"frame_ice",name:"Ice Frame",type:"item",emoji:"🧊",price:450,desc:"An icy profile frame collectible."},
+{id:"frame_gold",name:"Golden Frame",type:"item",emoji:"✨",price:850,desc:"A golden profile frame collectible."}
+];
+let state={coins:0,claimed:[],titles:[],items:[],equipped:""};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state={...state,...saved};}catch{}
+state.coins=Math.max(0,Number(state.coins)||0);for(const k of ["claimed","titles","items"])if(!Array.isArray(state[k]))state[k]=[];
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{$("notice").textContent="Could not save your purchase in this browser.";}}
+function owned(item){return (item.type==="title"?state.titles:state.items).includes(item.id);}
+function render(){
+$("coins").textContent=state.coins.toLocaleString();$("shop").innerHTML="";
+const filter=$("category").value;const items=catalog.filter(x=>filter==="all"||x.type===filter);
+items.forEach(item=>{const has=owned(item),card=document.createElement("article");card.className="item";const icon=document.createElement("div");icon.className="emoji";icon.textContent=item.emoji;const h=document.createElement("h3");h.textContent=item.name;const p=document.createElement("p");p.textContent=item.desc;const price=document.createElement("div");price.className="price";price.textContent=item.price.toLocaleString()+" coins";card.append(icon,h,p,price);if(has){const own=document.createElement("div");own.className="owned";own.textContent="✓ OWNED";card.appendChild(own);}else{const btn=document.createElement("button");btn.className="buy";btn.type="button";btn.textContent=state.coins<item.price?"Not enough coins":"Purchase";btn.disabled=state.coins<item.price;btn.addEventListener("click",()=>buy(item));card.appendChild(btn);}$("shop").appendChild(card);});
+if(!items.length){$("shop").innerHTML='<div class="empty">No items in this category.</div>';}
+}
+function buy(item){if(owned(item)||state.coins<item.price)return;state.coins-=item.price;(item.type==="title"?state.titles:state.items).push(item.id);save();render();$("notice").textContent=item.name+" purchased successfully.";}
+$("category").addEventListener("change",render);
+window.addEventListener("storage",e=>{if(e.key===KEY){try{state={...state,...JSON.parse(e.newValue||"{}")};}catch{}render();}});
+render();
+})();</script></body></html>
