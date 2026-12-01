@@ -5,6 +5,11 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Set this custom claim only from a trusted Firebase Admin SDK environment.
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
     function isPrivateMember(roomId) {
       return signedIn()
         && exists(/databases/$(database)/documents/rooms/$(roomId))
@@ -29,6 +34,27 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
+    function validAdminEvent() {
+      return isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'text', 'senderName', 'senderTitle', 'senderUid',
+          'chatEvent', 'targetUid', 'targetName', 'createdAt'
+        ])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.senderName == 'VOIDFORGE EVENT'
+        && request.resource.data.senderTitle == 'ADMIN EVENT'
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.chatEvent in ['spell', 'explain', 'backwards']
+        && request.resource.data.targetUid is string
+        && request.resource.data.targetUid.size() <= 128
+        && request.resource.data.targetName is string
+        && request.resource.data.targetName.size() > 0
+        && request.resource.data.targetName.size() <= 32
+        && request.resource.data.createdAt == request.time;
+    }
+
     match /rooms/{roomId} {
       allow create: if signedIn()
         && roomId != 'global'
@@ -40,8 +66,7 @@ service cloud.firestore {
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.createdAt == request.time;
 
-      // A signed-in player needs to read the room metadata after resolving
-      // a high-entropy invite code, before they can be added as its second member.
+      // A signed-in player needs to read room metadata after resolving an invite.
       // Message reads remain restricted to actual room participants below.
       allow get: if roomId != 'global' && signedIn();
       allow list: if roomId != 'global' && isPrivateMember(roomId);
@@ -63,9 +88,15 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if signedIn()
           && (roomId == 'global' || isPrivateMember(roomId));
+
+        // Players may send ordinary chat messages. Only admins may send
+        // special chat events, and private-room messages remain ordinary only.
         allow create: if signedIn()
-          && (roomId == 'global' || isPrivateMember(roomId))
-          && validMessage();
+          && (
+            (roomId == 'global' && (validMessage() || validAdminEvent()))
+            || (roomId != 'global' && isPrivateMember(roomId) && validMessage())
+          );
+
         allow update, delete: if false;
       }
     }
