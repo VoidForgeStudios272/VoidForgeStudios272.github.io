@@ -3275,6 +3275,7 @@
       }
       empty.hidden = true;
       rows.forEach(row => {
+        if (row.targetUid && row.targetUid !== chatFirebase.user.uid) return;
         const own = row.senderUid === chatFirebase.user.uid;
         const item = createElement("article", "chat-message" + (own ? " is-own" : ""));
         const meta = createElement("div", "chat-message-meta");
@@ -3284,7 +3285,12 @@
         const date = row.createdAt?.toDate ? row.createdAt.toDate() : null;
         meta.appendChild(createElement("time", "", date ? date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Just now"));
         item.appendChild(meta);
-        item.appendChild(createElement("p", "chat-message-text", String(row.text || "").slice(0, 500)));
+        let displayText=String(row.text||"").slice(0,500);
+        if(row.chatEvent==="backwards")displayText=Array.from(displayText).reverse().join("");
+        if(row.chatEvent==="spell")displayText="✨ SPELL ✨  "+displayText;
+        if(row.chatEvent==="explain")displayText="📖 EXPLAIN  "+displayText;
+        item.classList.toggle("is-chat-event",!!row.chatEvent);
+        item.appendChild(createElement("p", "chat-message-text", displayText));
         messages.appendChild(item);
       });
       messages.scrollTop = messages.scrollHeight;
