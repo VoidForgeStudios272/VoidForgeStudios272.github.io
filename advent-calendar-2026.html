@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070d1c"><meta name="description" content="VoidForge Studios Advent Calendar 2026 rewards, coins, titles and item shop.">
+<meta name="theme-color" content="#070d1c"><meta name="description" content="VoidForge Studios Advent Calendar 2026 daily rewards and titles.">
 <title>Advent Rewards 2026 | VoidForge Studios</title>
 <style>
 :root{color-scheme:dark;--bg:#060b17;--panel:rgba(15,27,48,.82);--line:rgba(149,184,235,.17);--text:#f4f7ff;--muted:#9aabc5;--cyan:#62ddff;--pink:#ff75b9;--gold:#ffd58a;--green:#70e0b0}
@@ -13,13 +13,12 @@
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="./">VOIDFORGE / STUDIOS</a><a class="back" href="./">← Launcher</a></header>
-<main><section class="hero"><div class="eyebrow">VOIDFORGE HOLIDAY EVENT · 2026</div><h1>Advent Rewards</h1><p>Claim daily coins and exclusive titles, then spend your coins in the event shop. Every reward is part of the VoidForge collection.</p></section>
+<main><section class="hero"><div class="eyebrow">VOIDFORGE HOLIDAY EVENT · 2026</div><h1>Advent Rewards</h1><p>Claim daily coins and unlock exclusive titles throughout the holiday event.</p></section>
 <section class="stats" aria-label="Player account"><div class="stat"><strong id="coins">0</strong><span>YOUR COINS</span></div><div class="stat"><strong id="titlesCount">0</strong><span>OWNED TITLES</span></div><div class="stat"><strong id="itemsCount">0</strong><span>OWNED ITEMS</span></div></section>
-<nav class="tabs" aria-label="Event sections"><button class="tab active" data-tab="calendar">🎁 Daily Rewards</button><button class="tab" data-tab="shop">🛒 Item Shop</button><button class="tab" data-tab="titles">✦ My Titles</button></nav>
+<nav class="tabs" aria-label="Event sections"><button class="tab active" data-tab="calendar">🎁 Daily Rewards</button><button class="tab" data-tab="titles">✦ My Titles</button></nav>
 <section class="view active" id="calendarView"><div class="sectionhead"><div><h2>Daily rewards</h2><div class="muted">One claim per day · December 1–24</div></div></div><div class="calendar" id="calendar"></div></section>
-<section class="view" id="shopView"><div class="sectionhead"><div><h2>Event shop</h2><div class="muted">Purchase every available cosmetic item with event coins.</div></div></div><div class="notice" id="shopNotice" aria-live="polite"></div><div class="shopgrid" id="shop"></div></section>
 <section class="view" id="titlesView"><div class="sectionhead"><div><h2>Your titles</h2><div class="muted">Equip a title you have unlocked or purchased.</div></div></div><div class="notice" id="titleNotice" aria-live="polite"></div><div class="titlegrid" id="titles"></div></section>
-</main><footer class="footer">VoidForge Studios · Advent Calendar 2026 · Progress is saved in this browser.</footer></div>
+</main><footer class="footer">VoidForge Studios · Advent Calendar 2026 · Progress is saved in this browser. Visit the Shop from the launcher to browse items.</footer></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div class="emoji" id="modalEmoji">🎁</div><div class="eyebrow" id="modalDay">DAY 01</div><h2 id="modalTitle">Reward claimed</h2><p id="modalText"></p><button class="close" id="closeModal" type="button">Continue</button></div></div>
 <script>
 (()=>{
@@ -66,23 +65,13 @@ $("calendar").innerHTML="";
 daily.forEach((r,i)=>{const n=i+1,claimed=state.claimed.includes(n),unlocked=n<=eventDay;const b=document.createElement("button");b.className="door"+(claimed?" claimed":"");b.disabled=!unlocked||claimed;b.innerHTML='<span class="day">DAY '+String(n).padStart(2,"0")+'</span><span class="emoji">'+(claimed?"✓":"🎁")+'</span><b>'+(claimed?"Claimed":unlocked?"Claim reward":"Locked")+'</b><small>'+(claimed?"Reward collected":r.coins+" coins"+(r.title?" + title":""))+'</small>';if(unlocked&&!claimed)b.addEventListener("click",()=>claim(n));$("calendar").appendChild(b);});
 }
 function claim(n){if(n>eventDay||state.claimed.includes(n))return;const r=daily[n-1];state.claimed.push(n);state.coins+=r.coins;let extra="";if(r.title){const id="daily_"+n;if(!state.titles.includes(id))state.titles.push(id);extra=" and the title “"+r.title+"”";}save();updateStats();renderCalendar();$("modalEmoji").textContent="🎁";$("modalDay").textContent="DAY "+String(n).padStart(2,"0");$("modalTitle").textContent="Reward claimed!";$("modalText").textContent="You received "+r.coins+" coins"+extra+"."; $("modal").classList.add("show");}
-function renderShop(){
-$("shop").innerHTML="";
-catalog.forEach(item=>{const has=owned(item.id),card=document.createElement("article");card.className="item";const icon=document.createElement("div");icon.className="emoji";icon.textContent=item.emoji;const h=document.createElement("h3");h.textContent=item.name;const p=document.createElement("p");p.textContent=item.desc;const price=document.createElement("div");price.className="price";price.textContent=item.price.toLocaleString()+" coins";const btn=document.createElement("button");btn.className="buy";btn.type="button";btn.textContent=has?"Owned":"Purchase";btn.disabled=has||state.coins<item.price;btn.addEventListener("click",()=>buy(item));card.append(icon,h,p,price);if(has){const own=document.createElement("div");own.className="owned";own.textContent="✓ OWNED";card.appendChild(own);}else card.appendChild(btn);$("shop").appendChild(card);});
-}
-function buy(item){if(owned(item.id)||state.coins<item.price)return;state.coins-=item.price;(item.type==="title"?state.titles:state.items).push(item.id);save();updateStats();renderShop();notice("shopNotice",item.name+" purchased successfully.");}
 function renderTitles(){
 $("titles").innerHTML="";const titles=allTitles().filter(t=>state.titles.includes(t.id));if(!titles.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No titles unlocked yet. Claim daily rewards or visit the shop."; $("titles").appendChild(empty);return;}
 titles.forEach(t=>{const card=document.createElement("article");card.className="item";const icon=document.createElement("div");icon.className="emoji";icon.textContent=t.emoji;const h=document.createElement("h3");h.textContent=t.name;const p=document.createElement("p");p.textContent=t.source||"Owned title";const btn=document.createElement("button");btn.className="equip";btn.type="button";btn.textContent=state.equipped===t.id?"Equipped":"Equip title";btn.disabled=state.equipped===t.id;btn.addEventListener("click",()=>{state.equipped=t.id;state.equippedTitleName=t.name;save();renderTitles();notice("titleNotice","Equipped title: "+t.name);});card.append(icon,h,p,btn);$("titles").appendChild(card);});
 }
-document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(btn.dataset.tab+"View").classList.add("active");if(btn.dataset.tab==="shop")renderShop();if(btn.dataset.tab==="titles")renderTitles();}));
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(btn.dataset.tab+"View").classList.add("active");if(btn.dataset.tab==="titles")renderTitles();}));
 function close(){ $("modal").classList.remove("show");}
 $("closeModal").addEventListener("click",close);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
-updateStats();renderCalendar();renderShop();renderTitles();
-const requestedTab=new URLSearchParams(window.location.search).get("tab");
-if(requestedTab==="shop"){
-  const shopTab=document.querySelector('.tab[data-tab="shop"]');
-  if(shopTab)shopTab.click();
-}
+updateStats();renderCalendar();renderTitles();
 })();
 </script></body></html>
