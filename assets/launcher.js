@@ -3223,11 +3223,19 @@
       await ensureFirebaseChat();
       const profile = getActiveProfile();
       const safeName = (profile?.name || "Player").trim().slice(0, 24) || "Player";
+      let equippedTitle = "";
+      try {
+        const rewards = JSON.parse(localStorage.getItem("voidforgeAdventRewards2026") || "null");
+        if (rewards && typeof rewards.equippedTitleName === "string") {
+          equippedTitle = rewards.equippedTitleName.trim().slice(0, 32);
+        }
+      } catch (_) {}
       await chatFirebase.addDoc(
         chatFirebase.collection(chatFirebase.db, "rooms", roomId, "messages"),
         {
           text: message,
           senderName: safeName,
+          senderTitle: equippedTitle,
           senderUid: chatFirebase.user.uid,
           createdAt: chatFirebase.serverTimestamp()
         }
@@ -3270,7 +3278,9 @@
         const own = row.senderUid === chatFirebase.user.uid;
         const item = createElement("article", "chat-message" + (own ? " is-own" : ""));
         const meta = createElement("div", "chat-message-meta");
-        meta.appendChild(createElement("strong", "", String(row.senderName || "Player").slice(0, 24)));
+        const senderTitle = String(row.senderTitle || "").trim().slice(0, 32);
+        const senderName = String(row.senderName || "Player").slice(0, 24);
+        meta.appendChild(createElement("strong", "", (senderTitle ? "[" + senderTitle + "] " : "") + senderName));
         const date = row.createdAt?.toDate ? row.createdAt.toDate() : null;
         meta.appendChild(createElement("time", "", date ? date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Just now"));
         item.appendChild(meta);
