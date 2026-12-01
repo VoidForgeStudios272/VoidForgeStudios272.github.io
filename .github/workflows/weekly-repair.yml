@@ -1,0 +1,138 @@
+name: VoidForge Weekly Repair
+
+on:
+  # GitHub Actions cron uses UTC. 06:00 UTC is 07:00 in Germany during CET.
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: voidforge-weekly-repair
+  cancel-in-progress: false
+
+jobs:
+  repair-and-verify:
+    name: Repair safe dependency issues and verify the repo
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Repair compatible npm dependency vulnerabilities
+        shell: bash
+        run: |
+          set -uo pipefail
+          while IFS= read -r lockfile; do
+            [ -n "$lockfile" ] || continue
+            directory="$(dirname "$lockfile")"
+            [ -f "$directory/package.json" ] || continue
+            echo "Checking dependencies in $directory"
+            if ! npm audit fix --package-lock-only --ignore-scripts --no-fund --prefix "$directory"; then
+              echo "::warning::Could not automatically repair dependencies in $directory; leaving its lockfile unchanged where possible."
+            fi
+          done < <(git ls-files ':(glob)**/package-lock.json')
+
+      - name: Run GPU shader tests
+        run: |
+          if [ -f tests/voidforge-gpu-shaders.test.mjs ]; then
+            node --test tests/voidforge-gpu-shaders.test.mjs
+          else
+            echo "::error::Expected shader test file is missing."
+            exit 1
+          fi
+
+      - name: Validate tracked JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            echo "Checking $file"
+            if grep -Eq '^[[:space:]]*(import[[:space:]]|export[[:space:]]|export\{)' "$file"; then
+              node --input-type=module --check < "$file" || failed=1
+            else
+              node --check "$file" || failed=1
+            fi
+          done < <(git ls-files '*.js' '*.mjs' '*.cjs')
+          if [ "$failed" -ne 0 ]; then
+            echo "::error::One or more JavaScript files failed syntax validation."
+            exit 1
+          fi
+
+      - name: Validate JSON files
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$file"
+          done < <(git ls-files '*.json')
+
+      - name: Commit verified lockfile repairs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -u -- ':(glob)**/package-lock.json'
+          if git diff --cached --quiet; then
+            echo "No safe dependency lockfile repairs were needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: apply verified weekly dependency repairs"
+          git push origin HEAD:main
+
+      - name: Open a repair report if checks still fail
+        if: failure()
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const title = "Weekly repository repair needs attention";
+            const marker = "<!-- voidforge-weekly-repair -->";
+            const body = [
+              marker,
+              "The scheduled VoidForge maintenance run could not complete all checks.",
+              "",
+              "This workflow only applies compatible npm lockfile security updates and validates the repository; it does not rewrite application code automatically.",
+              "",
+              "Run: " + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId,
+              "",
+              "Please inspect the failed step, fix the underlying source issue, and rerun the workflow."
+            ].join("\n");
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["bug"]
+              });
+            }
