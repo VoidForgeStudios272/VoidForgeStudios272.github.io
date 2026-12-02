@@ -2166,6 +2166,16 @@
     });
     section.appendChild(grid);
 
+    const ps4Card = createElement("article", "beta-experiment-card");
+    ps4Card.appendChild(createElement("span", "beta-experiment-tag", "CONSOLE EXPERIENCE"));
+    ps4Card.appendChild(createElement("h3", "", "PS4-style Home Screen"));
+    ps4Card.appendChild(createElement("p", "", "Try a PlayStation 4-inspired dashboard with a horizontal game row, function menu, content details and keyboard navigation."));
+    const ps4Button = createElement("button", "secondary-button", "Launch PS4 Home Preview ↗");
+    ps4Button.type = "button";
+    ps4Button.addEventListener("click", () => { window.location.href = "./ps4-home.html"; });
+    ps4Card.appendChild(ps4Button);
+    section.appendChild(ps4Card);
+
     const controls = createElement("article", "beta-control-panel");
     controls.appendChild(createElement("div", "beta-kicker", "RELEASE CHANNEL"));
     controls.appendChild(createElement("h2", "", "Choose your update track"));
