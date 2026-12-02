@@ -1889,6 +1889,10 @@
         );
         break;
 
+      case "webapps":
+        renderWebAppsView(viewRoot);
+        break;
+
       case "school":
         renderSchoolView(viewRoot);
         break;
@@ -2003,6 +2007,58 @@
     );
 
     renderGameList(grid);
+  }
+
+  /* =========================================================
+     WEB APPS — official-site shortcuts with recognizable icons
+  ========================================================= */
+  function renderWebAppsView(root) {
+    const section = createLauncherView("webapps-view");
+    section.appendChild(createViewHeading(
+      "Web Apps",
+      "Quick links to popular services. Each shortcut opens the service's official website."
+    ));
+
+    const grid = createElement("div", "webapps-grid");
+    const apps = [
+      { name: "Google", description: "Search the web", url: "https://www.google.com/", icon: "https://cdn.simpleicons.org/google/4285F4" },
+      { name: "YouTube", description: "Videos and creators", url: "https://www.youtube.com/", icon: "https://cdn.simpleicons.org/youtube/FF0033" },
+      { name: "Snapchat", description: "Chat and stories", url: "https://web.snapchat.com/", icon: "https://cdn.simpleicons.org/snapchat/FFFC00" },
+      { name: "Apple", description: "Apple products and services", url: "https://www.apple.com/", icon: "https://cdn.simpleicons.org/apple/F5F5F7" }
+    ];
+
+    apps.forEach(app => {
+      const card = createElement("a", "webapp-card");
+      card.href = app.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.setAttribute("aria-label", "Open " + app.name + " official website in a new tab");
+
+      const iconWrap = createElement("span", "webapp-icon");
+      const image = createElement("img");
+      image.src = app.icon;
+      image.alt = "";
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      image.addEventListener("error", () => {
+        image.remove();
+        iconWrap.appendChild(createElement("span", "webapp-fallback", app.name.slice(0, 1)));
+      }, { once: true });
+      iconWrap.appendChild(image);
+
+      const copy = createElement("span", "webapp-copy");
+      copy.appendChild(createElement("strong", "", app.name));
+      copy.appendChild(createElement("small", "", app.description));
+      const launch = createElement("span", "webapp-launch", "↗");
+      launch.setAttribute("aria-hidden", "true");
+      card.append(iconWrap, copy, launch);
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    const note = createElement("p", "webapps-note", "Brand icons identify the linked services; VoidForge is an independent launcher and is not affiliated with these companies.");
+    section.appendChild(note);
+    root.replaceChildren(section);
   }
 
   /* =========================================================
