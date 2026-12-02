@@ -347,6 +347,100 @@
     return profiles.find(p => p.id === activeProfileId) || profiles[0];
   }
 
+  const PLAYER_REWARDS_KEY = "voidforgeAdventRewards2026";
+  let syncedPlayerRewards = { coins: 0, titles: [], equippedTitleId: "", equippedTitleName: "" };
+  let rewardSyncReady = false;
+
+  function readPlayerRewardsCache() {
+    try {
+      const value = JSON.parse(localStorage.getItem(PLAYER_REWARDS_KEY) || "null");
+      if (value && typeof value === "object") {
+        syncedPlayerRewards = {
+          coins: Math.max(0, Number(value.coins) || 0),
+          titles: Array.isArray(value.titles) ? value.titles : [],
+          equippedTitleId: String(value.equippedTitleId || ""),
+          equippedTitleName: String(value.equippedTitleName || "")
+        };
+      }
+    } catch {}
+    return syncedPlayerRewards;
+  }
+
+  function savePlayerRewardsCache() {
+    try { localStorage.setItem(PLAYER_REWARDS_KEY, JSON.stringify(syncedPlayerRewards)); }
+    catch (error) { console.warn("[VoidForge] Could not cache player rewards:", error); }
+  }
+
+  function renderPlayerRewards(section) {
+    const panel = createElement("section", "profile-create-panel vf-player-rewards");
+    panel.appendChild(createElement("h2", "", "✦ Your rewards"));
+    const balance = createElement("strong", "vf-reward-balance", "🪙 " + syncedPlayerRewards.coins.toLocaleString() + " coins");
+    panel.appendChild(balance);
+    const description = createElement("small", "hint", rewardSyncReady ? "Synced with your VoidForge account." : "Connect to chat to sync your account rewards.");
+    panel.appendChild(description);
+    const titleLabel = createElement("label", "hint", "Equipped title");
+    titleLabel.style.display = "block";
+    titleLabel.style.marginTop = "14px";
+    panel.appendChild(titleLabel);
+    const titleSelect = createElement("select", "studio-select");
+    titleSelect.style.width = "100%";
+    titleSelect.appendChild(new Option("No title", ""));
+    const owned = Array.isArray(syncedPlayerRewards.titles) ? syncedPlayerRewards.titles : [];
+    owned.forEach(item => {
+      const title = typeof item === "string" ? { id: item, name: item, emoji: "✦" } : item;
+      if (title && title.id) titleSelect.appendChild(new Option((title.emoji || "✦") + " " + (title.name || title.id), title.id));
+    });
+    titleSelect.value = syncedPlayerRewards.equippedTitleId || "";
+    titleSelect.addEventListener("change", () => {
+      const selected = owned.map(item => typeof item === "string" ? { id: item, name: item, emoji: "✦" } : item).find(item => item && item.id === titleSelect.value);
+      syncedPlayerRewards.equippedTitleId = selected?.id || "";
+      syncedPlayerRewards.equippedTitleName = selected?.name || "";
+      savePlayerRewardsCache();
+      showToast(selected ? "Equipped " + selected.name + "." : "Title unequipped.");
+    });
+    panel.appendChild(titleSelect);
+    if (!owned.length) panel.appendChild(createElement("p", "hint", "No titles yet. Titles granted by an admin will appear here."));
+    const refresh = createElement("button", "secondary-button profile-action", "↻ Sync rewards");
+    refresh.type = "button";
+    refresh.addEventListener("click", () => syncPlayerRewards(true).then(() => {
+      const root = $("#viewRoot");
+      if (root && root.querySelector(".profiles-view")) renderProfilesView(root);
+    }).catch(error => showToast("Reward sync failed: " + (error.message || "Check connection."))));
+    panel.appendChild(refresh);
+    section.appendChild(panel);
+  }
+
+  async function syncPlayerRewards(showFeedback = false) {
+    await ensureFirebaseChat();
+    const fs = chatFirebase;
+    const rewardRef = fs.doc(fs.db, "playerRewards", fs.user.uid);
+    const snapshot = await fs.getDoc(rewardRef);
+    const data = snapshot.exists() ? snapshot.data() : {};
+    const ownedIds = Array.isArray(data.titles) ? data.titles : [];
+    const titleSnapshot = ownedIds.length
+      ? await fs.getDocs(fs.query(fs.collection(fs.db, "customTitles")))
+      : null;
+    const titleMap = new Map();
+    titleSnapshot?.forEach(item => titleMap.set(item.id, { id: item.id, ...item.data() }));
+    const previous = readPlayerRewardsCache();
+    const previousEquipped = previous.equippedTitleId;
+    syncedPlayerRewards = {
+      coins: Math.max(0, Number(data.coins) || 0),
+      titles: ownedIds.map(id => titleMap.get(id) || { id, name: id, emoji: "✦" }),
+      equippedTitleId: ownedIds.includes(previousEquipped) ? previousEquipped : "",
+      equippedTitleName: ""
+    };
+    const equipped = syncedPlayerRewards.titles.find(item => item.id === syncedPlayerRewards.equippedTitleId);
+    syncedPlayerRewards.equippedTitleName = equipped?.name || "";
+    rewardSyncReady = true;
+    savePlayerRewardsCache();
+    if (showFeedback) showToast("Rewards synced: " + syncedPlayerRewards.coins.toLocaleString() + " coins, " + syncedPlayerRewards.titles.length + " titles.");
+    const root = $("#viewRoot");
+    if (root && root.querySelector(".profiles-view")) renderProfilesView(root);
+    updateProfileHeader();
+    return syncedPlayerRewards;
+  }
+
   function updateProfileHeader() {
     const profile = getActiveProfile();
     if (!profile) return;
@@ -422,6 +516,7 @@
       grid.appendChild(card);
     });
     section.appendChild(grid);
+    renderPlayerRewards(section);
 
     const createPanel = createElement("form", "profile-create-panel");
     createPanel.addEventListener("submit", event => {
@@ -3211,6 +3306,8 @@
 
     const db = firestoreSdk.getFirestore(app);
     chatFirebase = { db, user, ...firestoreSdk };
+    // Load the signed-in player's own rewards; Firestore rules prevent reading anyone else's.
+    syncPlayerRewards(false).catch(error => console.warn("[VoidForge Rewards] Sync failed:", error));
     return chatFirebase;
   }
 
@@ -3793,6 +3890,11 @@
      * to fill in once the registry has loaded.
      */
     renderView("library");
+
+    // Establish the stable anonymous player identity and pull any admin-granted rewards.
+    ensureFirebaseChat().then(() => syncPlayerRewards(false)).catch(error => {
+      console.warn("[VoidForge Rewards] Initial sync unavailable:", error);
+    });
 
     await loadGames();
 
