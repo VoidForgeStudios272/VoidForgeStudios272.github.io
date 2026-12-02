@@ -5,9 +5,12 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Set this custom claim only from a trusted Firebase Admin SDK environment.
+    // Admin access is restricted to this explicitly approved Firebase Auth UID,
+    // or to accounts with a server-issued admin custom claim.
     function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
+      return signedIn()
+        && (request.auth.uid == 'ne3ePcojqqfmKK7SmkWuLyZOYWW2'
+          || request.auth.token.admin == true);
     }
 
     function isPrivateMember(roomId) {
