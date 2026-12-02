@@ -3299,3 +3299,77 @@ html.vf-beta-list-mode .games-grid>*{width:100%;max-width:none}
 html.vf-beta-reduce-motion *,html.vf-beta-reduce-motion *::before,html.vf-beta-reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.vf-beta-scanlines body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.07) 0,rgba(0,0,0,.07) 1px,transparent 1px,transparent 4px);opacity:.35}
 @media(prefers-reduced-motion:reduce){html.vf-beta-scanlines body::after{display:none}}
+
+
+/* =========================================================
+   WEB APPS — branded external shortcuts
+   ========================================================= */
+.webapps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+.webapp-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+  background: linear-gradient(145deg, rgba(25,32,49,.96), rgba(13,17,28,.96));
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.webapp-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(130,166,255,.45);
+  background: var(--panel-light);
+}
+.webapp-icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  background: rgba(255,255,255,.07);
+}
+.webapp-icon img {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+}
+.webapp-fallback {
+  font-size: 25px;
+  font-weight: 800;
+}
+.webapp-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.webapp-copy strong {
+  font-size: 15px;
+}
+.webapp-copy small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.webapp-launch {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 19px;
+}
+.webapps-note {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .webapps-grid { grid-template-columns: 1fr; gap: 10px; }
+  .webapp-card { padding: 14px; }
+}
