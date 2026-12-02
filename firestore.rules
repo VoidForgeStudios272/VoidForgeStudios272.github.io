@@ -114,5 +114,31 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/rooms/$(request.resource.data.roomId)).data.createdBy == request.auth.uid;
       allow update, delete: if false;
     }
+    match /playerRewards/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    match /events/{eventId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+    match /customTitles/{titleId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+    match /siteConfig/{configId} {
+      allow get: if signedIn() && configId == 'announcement';
+      allow list: if false;
+      allow create, update, delete: if isAdmin() && configId == 'announcement';
+    }
+    match /adminActivity/{activityId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.action is string
+        && request.resource.data.action.size() <= 160;
+      allow update, delete: if false;
+    }
   }
 }
