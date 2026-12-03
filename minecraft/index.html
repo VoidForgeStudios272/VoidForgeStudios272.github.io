@@ -887,6 +887,8 @@
             height: 48px;
             font-size: 17px
         }
+        #eatButton { right: 94px; bottom: 155px; width: 52px; height: 52px; font-size: 19px }
+        .mobile-button small { position:absolute; left:50%; bottom:-15px; transform:translateX(-50%); white-space:nowrap; padding:2px 5px; border-radius:4px; background:rgba(0,0,0,.62); color:#fff; font:700 9px/1.2 Arial,sans-serif; letter-spacing:.02em; pointer-events:none }
 
         #mobileExtraButtons {
             position: fixed;
@@ -3626,20 +3628,20 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <div class="mc-logo-sub">A VOXEL ADVENTURE</div>
             </div>
             <div class="mc-menu-buttons">
-                <button id="continueButton" class="mc-button mc-button-wide" type="button">Play</button>
+                <button id="continueButton" class="mc-button mc-button-wide" type="button" data-i18n="play">Play</button>
                 <div class="mc-button-row">
-                    <button id="settingsButton" class="mc-button" type="button">Settings</button>
-                    <button id="realmsButton" class="mc-button" type="button">Realms</button>
+                    <button id="settingsButton" class="mc-button" type="button" data-i18n="settings">Settings</button>
+                    <button id="realmsButton" class="mc-button" type="button" data-i18n="realms">Realms</button>
                 </div>
-                <button id="marketplaceButton" class="mc-button mc-button-wide" type="button">Marketplace</button>
+                <button id="marketplaceButton" class="mc-button mc-button-wide" type="button" data-i18n="marketplace">Marketplace</button>
                 <button id="accountButton" class="mc-button mc-button-wide" type="button">Sign in for Online
                     Services</button>
             </div>
             <div class="mc-side-left">
-                <button id="profileButton" class="mc-side-button" type="button">Profile</button>
+                <button id="profileButton" class="mc-side-button" type="button" data-i18n="profile">Profile</button>
             </div>
             <div class="mc-side-right">
-                <button id="dressingRoomButton" class="mc-side-button" type="button">Dressing Room</button>
+                <button id="dressingRoomButton" class="mc-side-button" type="button" data-i18n="dressing_room">Dressing Room</button>
             </div>
             <div class="mc-menu-footer">
                 <span>Blockcraft Survival</span>
@@ -3702,43 +3704,44 @@ body.in-game-ui #inGameShadersButton{display:block}
     </div>
     <div id="settingsMenu" class="screen hidden">
         <div class="panel">
-            <h2>Settings</h2>
-            <div class="option"><label for="fov">Field of View <span id="fovValue"
+            <h2 data-i18n="settings_title">Settings</h2>
+            <div class="option"><label for="gameLanguage" data-i18n="language">Language</label><select id="gameLanguage"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select></div>
+            <div class="option"><label for="fov" data-i18n="field_of_view">Field of View <span id="fovValue"
                         class="range-value">75</span></label><input id="fov" type="range" min="55" max="100" value="75"
                     style="width:100%"></div>
-            <div class="option"><label for="sensitivity">Look Sensitivity <span id="sensitivityValue"
+            <div class="option"><label for="sensitivity" data-i18n="look_sensitivity">Look Sensitivity <span id="sensitivityValue"
                         class="range-value">4</span></label><input id="sensitivity" type="range" min="1" max="10"
                     value="4" style="width:100%"></div>
-            <div class="option"><label for="renderDistance">Render Distance</label><select id="renderDistance">
+            <div class="option"><label for="renderDistance" data-i18n="render_distance">Render Distance</label><select id="renderDistance">
                     <option value="35">Low</option>
                     <option value="55" selected>Medium</option>
                     <option value="75">High</option>
                 </select></div>
-            <div class="option"><label for="graphicsQuality">Graphics Quality</label><select id="graphicsQuality">
+            <div class="option"><label for="graphicsQuality" data-i18n="graphics_quality">Graphics Quality</label><select id="graphicsQuality">
                     <option value="low">Low</option>
                     <option value="medium" selected>Medium</option>
                     <option value="high">High</option>
                 </select></div>
-            <div class="option"><label for="brightness">Brightness <span id="brightnessValue"
+            <div class="option"><label for="brightness" data-i18n="brightness">Brightness <span id="brightnessValue"
                         class="range-value">100%</span></label><input id="brightness" type="range" min="70" max="130"
                     value="100" style="width:100%"></div>
-            <div class="option"><label for="uiScale">Mobile Controls Size <span id="uiScaleValue"
+            <div class="option"><label for="uiScale" data-i18n="mobile_controls_size">Mobile Controls Size <span id="uiScaleValue"
                         class="range-value">100%</span></label><input id="uiScale" type="range" min="80" max="130"
                     value="100" style="width:100%"></div>
-            <div class="option"><label for="invertY">Invert Look</label><select id="invertY">
+            <div class="option"><label for="invertY" data-i18n="invert_look">Invert Look</label><select id="invertY">
                     <option value="off" selected>Off</option>
                     <option value="on">On</option>
                 </select></div>
-            <div class="option"><label for="autoSave">Auto Save</label><select id="autoSave">
+            <div class="option"><label for="autoSave" data-i18n="auto_save">Auto Save</label><select id="autoSave">
                     <option value="on" selected>On</option>
                     <option value="off">Off</option>
                 </select></div>
-            <div class="option"><label for="showHelp">In-game Help</label><select id="showHelp">
+            <div class="option"><label for="showHelp" data-i18n="in_game_help">In-game Help</label><select id="showHelp">
                     <option value="on" selected>Show</option>
                     <option value="off">Hide</option>
                 </select></div>
-            <button id="resetSettingsButton" class="button" type="button">RESET SETTINGS</button><button
-                id="backSettingsButton" class="button primary" type="button">DONE</button>
+            <button id="resetSettingsButton" class="button" type="button" data-i18n="reset_settings">RESET SETTINGS</button><button
+                id="backSettingsButton" class="button primary" type="button" data-i18n="done">DONE</button>
         </div>
     </div>
     <div id="realmsMenu" class="screen hidden">
@@ -3890,11 +3893,9 @@ body.in-game-ui #inGameShadersButton{display:block}
     </div>
     <div id="mobileControls">
         <div id="lookArea"></div>
-        <div id="joystick">
+        <div id="joystick" role="group" aria-label="Movement joystick">
             <div id="joystickKnob"></div>
-        </div><button id="jumpButton" class="mobile-button" type="button">↑</button><button id="sprintButton"
-            class="mobile-button" type="button">⚡</button><button id="breakButton" class="mobile-button"
-            type="button">⛏</button><button id="placeButton" class="mobile-button" type="button">＋</button>
+        </div><button id="jumpButton" class="mobile-button" type="button" title="Jump" aria-label="Jump">↑<small data-i18n="jump">Jump</small></button><button id="sprintButton" class="mobile-button" type="button" title="Sprint" aria-label="Sprint">⚡<small data-i18n="sprint">Sprint</small></button><button id="breakButton" class="mobile-button" type="button" title="Attack or mine" aria-label="Attack or mine">⛏<small data-i18n="attack_mine">Mine</small></button><button id="placeButton" class="mobile-button" type="button" title="Place block" aria-label="Place block">＋<small data-i18n="place">Build</small></button><button id="eatButton" class="mobile-button" type="button" title="Eat food" aria-label="Eat food">🍖<small data-i18n="eat">Eat</small></button>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
         onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';"></script>
@@ -3913,9 +3914,10 @@ body.in-game-ui #inGameShadersButton{display:block}
         const status = $("#status"), hotbarElement = $("#hotbar"), worldTimeLabel = $("#worldTime");
         const fovInput = $("#fov"), fovValue = $("#fovValue"), sensitivityInput = $("#sensitivity"), sensitivityValue = $("#sensitivityValue"), renderDistanceInput = $("#renderDistance");
         const graphicsQualityInput = $("#graphicsQuality"), brightnessInput = $("#brightness"), brightnessValue = $("#brightnessValue"), uiScaleInput = $("#uiScale"), uiScaleValue = $("#uiScaleValue"), invertYInput = $("#invertY"), autoSaveInput = $("#autoSave"), showHelpInput = $("#showHelp"), SETTINGS_KEY = "blockworld.settings.v2";
-        const defaultSettings = { fov: 75, sensitivity: 4, renderDistance: 55, graphicsQuality: "medium", brightness: 100, uiScale: 100, invertY: "off", autoSave: "on", showHelp: "on" };
+        const gameLanguageInput = $("#gameLanguage");
+        const defaultSettings = { fov: 75, sensitivity: 4, renderDistance: 55, graphicsQuality: "medium", brightness: 100, uiScale: 100, invertY: "off", autoSave: "on", showHelp: "on", language: "en" };
         let gameSettings = { ...defaultSettings };
-        function loadGameSettings() { try { gameSettings = { ...defaultSettings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") } } catch (_) { gameSettings = { ...defaultSettings } }; fovInput.value = gameSettings.fov; sensitivityInput.value = gameSettings.sensitivity; renderDistanceInput.value = String(gameSettings.renderDistance); graphicsQualityInput.value = gameSettings.graphicsQuality; brightnessInput.value = gameSettings.brightness; uiScaleInput.value = gameSettings.uiScale; invertYInput.value = gameSettings.invertY; autoSaveInput.value = gameSettings.autoSave; showHelpInput.value = gameSettings.showHelp; applyGameSettings() }
+        function loadGameSettings() { try { gameSettings = { ...defaultSettings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") } } catch (_) { gameSettings = { ...defaultSettings } }; fovInput.value = gameSettings.fov; sensitivityInput.value = gameSettings.sensitivity; renderDistanceInput.value = String(gameSettings.renderDistance); graphicsQualityInput.value = gameSettings.graphicsQuality; brightnessInput.value = gameSettings.brightness; uiScaleInput.value = gameSettings.uiScale; invertYInput.value = gameSettings.invertY; autoSaveInput.value = gameSettings.autoSave; showHelpInput.value = gameSettings.showHelp; gameLanguageInput.value = gameSettings.language || "en"; applyGameSettings(); applyLanguage(gameLanguageInput.value) }
         function saveGameSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(gameSettings)) } catch (_) { }; applyGameSettings() }
         function applyGameSettings() { fovValue.textContent = fovInput.value; sensitivityValue.textContent = sensitivityInput.value; brightnessValue.textContent = brightnessInput.value + "%"; uiScaleValue.textContent = uiScaleInput.value + "%"; if (typeof camera !== "undefined" && camera) camera.updateProjectionMatrix(); if (typeof renderer !== "undefined" && renderer) { camera.fov = Number(fovInput.value); camera.updateProjectionMatrix(); const q = graphicsQualityInput.value; const max = q === "low" ? .8 : q === "high" ? 1.5 : 1.1; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, max)); renderer.domElement.style.filter = `brightness(${Number(brightnessInput.value) / 100})` } document.documentElement.style.setProperty("--mobile-scale", String(Number(uiScaleInput.value) / 100)); if (typeof help !== "undefined" && help) help.classList.toggle("settings-hidden", showHelpInput.value === "off") }
 
@@ -3994,6 +3996,31 @@ body.in-game-ui #inGameShadersButton{display:block}
         const survival = { maxHealth: 20, health: 20, maxHunger: 20, hunger: 20, hungerTimer: 0, regenTimer: 0, starvationTimer: 0, damageCooldown: 0, dead: false, respawnTimer: 0 };
         const dayNight = { time: 12 * 60, duration: 720, skyDay: new THREE.Color(0x87ceeb), skyNight: new THREE.Color(0x071327), fogDay: new THREE.Color(0x87ceeb), fogNight: new THREE.Color(0x0b1630) };
         const mobile = { x: 0, y: 0, jump: false, sprint: false };
+        let activeTranslations = {};
+        async function applyLanguage(language) {
+            const code = ["en","de","fr","es"].includes(language) ? language : "en";
+            try {
+                const response = await fetch(`../assets/lang/${code}.yml`, { cache: "no-cache" });
+                if (!response.ok) throw new Error("Language file unavailable");
+                const parsed = {};
+                for (const line of (await response.text()).split(/\r?\n/)) {
+                    const match = line.match(/^([a-z0-9_]+):\s*"(.*)"\s*$/i);
+                    if (match) { try { parsed[match[1]] = JSON.parse(`"${match[2]}"`) } catch (_) { parsed[match[1]] = match[2] } }
+                }
+                activeTranslations = parsed;
+            } catch (error) {
+                console.warn("[Blockcraft] Could not load language:", code, error);
+                activeTranslations = {};
+            }
+            document.documentElement.lang = code;
+            document.querySelectorAll("[data-i18n]").forEach(node => {
+                const value = activeTranslations[node.dataset.i18n];
+                if (typeof value !== "string") return;
+                const textNode = Array.from(node.childNodes).find(child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim());
+                if (textNode) textNode.nodeValue = value;
+                else node.textContent = value;
+            });
+        }
         function setLoading(p, t) { p = Math.max(0, Math.min(100, Number(p) || 0)); loadingProgress.style.width = p + "%"; loadingPercent.textContent = Math.round(p) + "%"; loadingText.textContent = t || ""; }
         function showError(m) { gameActive = false; resetInputs(); try { if (document.pointerLockElement) document.exitPointerLock() } catch (_) { } $("#errorMessage").textContent = String(m || "Unknown error"); loadingScreen.classList.add("hidden"); terrainGenerator.classList.remove("active"); document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden")); $("#errorScreen").style.display = "flex"; }
         function blockKey(x, y, z) { return x + "," + y + "," + z } function getBlock(x, y, z) { return world.get(blockKey(x, y, z)) } const WORLD_DB_NAME = "BlockWorldWorlds", WORLD_DB_VERSION = 1, WORLD_STORE = "worlds";
@@ -4096,10 +4123,10 @@ body.in-game-ui #inGameShadersButton{display:block}
         function interact(button) { if (!gameActive || generationInProgress || survival.dead) return; raycaster.setFromCamera({ x: 0, y: 0 }, camera); const hits = raycaster.intersectObjects(getBlockMeshes(), false); if (!hits.length) return; const hit = hits[0]; if (!hit.face) return; if (button === 0) { const p = hit.point.clone().addScaledVector(hit.face.normal, -.01), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); const t = getBlock(x, y, z); if (t && y > 0) { inventory[t] = (inventory[t] || 0) + 1; setBlock(x, y, z, null); rebuildChunksAt(x, z); drawHotbar(); mpSend({ t: "blockEdit", x, y, z, block: null }); queueWorldSave() } return } if (button === 2) { const p = hit.point.clone().addScaledVector(hit.face.normal, .51), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); if (y < 0 || y >= worldHeight || getBlock(x, y, z)) return; const placeType = hotbar[selectedBlock]; if ((inventory[placeType] || 0) < 1) { status.textContent = `No ${placeType} — mine blocks first`; return } inventory[placeType]--; setBlock(x, y, z, placeType); if (collides(player.position)) { inventory[placeType]++; setBlock(x, y, z, null); rebuildChunksAt(x, z); drawHotbar(); return } rebuildChunksAt(x, z); drawHotbar(); mpSend({ t: "blockEdit", x, y, z, block: hotbar[selectedBlock] }); queueWorldSave() } }
         window.addEventListener("keydown", e => { if (!gameActive) return; if (e.code === "KeyR") { e.preventDefault(); eatFood(); return } player.keys.add(e.code); if (["KeyW", "KeyA", "KeyS", "KeyD", "Space", "ShiftLeft", "ShiftRight"].includes(e.code)) e.preventDefault(); const n = Number(e.key); if (n >= 1 && n <= hotbar.length) { selectedBlock = n - 1; drawHotbar() } }); window.addEventListener("keyup", e => player.keys.delete(e.code));
         renderer.domElement.addEventListener("click", () => { if (!gameActive || isMobile()) return; if (document.pointerLockElement !== renderer.domElement) try { renderer.domElement.requestPointerLock() } catch (_) { } }); document.addEventListener("mousemove", e => { if (!gameActive || document.pointerLockElement !== renderer.domElement) return; const s = Number(sensitivityInput.value) * .0005; player.yaw -= e.movementX * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * e.movementY * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); renderer.domElement.addEventListener("contextmenu", e => e.preventDefault());
-        const joystick = $("#joystick"), joystickKnob = $("#joystickKnob"), lookArea = $("#lookArea"); let joystickPointer = null, lookPointer = null, lookX = 0, lookY = 0; function updateJoystick(e) { const r = joystick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let x = e.clientX - cx, y = e.clientY - cy, rad = r.width * .34, len = Math.hypot(x, y); if (len > rad) { x = x / len * rad; y = y / len * rad } mobile.x = THREE.MathUtils.clamp(x / rad, -1, 1); mobile.y = THREE.MathUtils.clamp(-y / rad, -1, 1); joystickKnob.style.transform = `translate(calc(-50% + ${x}px),calc(-50% + ${y}px))` } function resetJoystick() { joystickPointer = null; mobile.x = mobile.y = 0; joystickKnob.style.transform = "translate(-50%,-50%)" } joystick.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); joystickPointer = e.pointerId; try { joystick.setPointerCapture(e.pointerId) } catch (_) { } updateJoystick(e) }); joystick.addEventListener("pointermove", e => { if (e.pointerId === joystickPointer) updateJoystick(e) }); joystick.addEventListener("pointerup", resetJoystick); joystick.addEventListener("pointercancel", resetJoystick); lookArea.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); lookPointer = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { lookArea.setPointerCapture(e.pointerId) } catch (_) { } }); lookArea.addEventListener("pointermove", e => { if (!gameActive || e.pointerId !== lookPointer) return; const dx = e.clientX - lookX, dy = e.clientY - lookY; lookX = e.clientX; lookY = e.clientY; const s = Number(sensitivityInput.value) * .001; player.yaw -= dx * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * dy * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); lookArea.addEventListener("pointerup", () => lookPointer = null); lookArea.addEventListener("pointercancel", () => lookPointer = null); function holdButton(el, prop) { el.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); mobile[prop] = true }); const r = () => mobile[prop] = false; el.addEventListener("pointerup", r); el.addEventListener("pointercancel", r); el.addEventListener("pointerleave", r) } holdButton($("#jumpButton"), "jump"); holdButton($("#sprintButton"), "sprint"); $("#breakButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); interact(0) } }); $("#placeButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); interact(2) } });
+        const joystick = $("#joystick"), joystickKnob = $("#joystickKnob"), lookArea = $("#lookArea"); let joystickPointer = null, lookPointer = null, lookX = 0, lookY = 0; function updateJoystick(e) { const r = joystick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let x = e.clientX - cx, y = e.clientY - cy, rad = r.width * .34, len = Math.hypot(x, y); if (len > rad) { x = x / len * rad; y = y / len * rad } mobile.x = THREE.MathUtils.clamp(x / rad, -1, 1); mobile.y = THREE.MathUtils.clamp(-y / rad, -1, 1); joystickKnob.style.transform = `translate(calc(-50% + ${x}px),calc(-50% + ${y}px))` } function resetJoystick() { joystickPointer = null; mobile.x = mobile.y = 0; joystickKnob.style.transform = "translate(-50%,-50%)" } joystick.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); joystickPointer = e.pointerId; try { joystick.setPointerCapture(e.pointerId) } catch (_) { } updateJoystick(e) }); joystick.addEventListener("pointermove", e => { if (e.pointerId === joystickPointer) updateJoystick(e) }); joystick.addEventListener("pointerup", resetJoystick); joystick.addEventListener("pointercancel", resetJoystick); lookArea.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); lookPointer = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { lookArea.setPointerCapture(e.pointerId) } catch (_) { } }); lookArea.addEventListener("pointermove", e => { if (!gameActive || e.pointerId !== lookPointer) return; const dx = e.clientX - lookX, dy = e.clientY - lookY; lookX = e.clientX; lookY = e.clientY; const s = Number(sensitivityInput.value) * .001; player.yaw -= dx * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * dy * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); lookArea.addEventListener("pointerup", () => lookPointer = null); lookArea.addEventListener("pointercancel", () => lookPointer = null); function holdButton(el, prop) { el.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); mobile[prop] = true }); const r = () => mobile[prop] = false; el.addEventListener("pointerup", r); el.addEventListener("pointercancel", r); el.addEventListener("pointerleave", r) } holdButton($("#jumpButton"), "jump"); holdButton($("#sprintButton"), "sprint"); $("#breakButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); if (!attackMobAtCrosshair()) interact(0) } }); $("#placeButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); interact(2) } }); $("#eatButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); eatFood() } });
         function isMobile() { return window.matchMedia("(pointer:coarse)").matches || innerWidth <= 800 }
         let settingsReturn = "main";
-        function setNonGameUI() { gameActive = false; document.body.classList.remove("in-game-ui"); saveShortcut.style.display = "none"; document.getElementById("mobileExtraButtons").style.display = "none"; resetInputs(); try { if (document.pointerLockElement) document.exitPointerLock() } catch (_) { } closePanels() }
+        function setNonGameUI() { gameActive = false; document.body.classList.remove("in-game-ui"); saveShortcut.style.display = "none"; document.getElementById("mobileExtraButtons").style.display = "none"; document.getElementById("mobileControls").style.display = "none"; resetInputs(); try { if (document.pointerLockElement) document.exitPointerLock() } catch (_) { } closePanels() }
         function showLoading(text = "Loading...") { setNonGameUI(); hideAllMenus(); loadingScreen.classList.remove("hidden"); setLoading(0, text) }
         function hideAllMenus() { mainMenu.classList.add("hidden"); worldMenu.classList.add("hidden"); settingsMenu.classList.add("hidden"); realmsMenu.classList.add("hidden"); marketplaceMenu.classList.add("hidden"); profileMenu.classList.add("hidden"); dressingRoomMenu.classList.add("hidden"); registerMenu.classList.add("hidden"); loginMenu.classList.add("hidden"); terrainGenerator.classList.remove("active") }
         function showLoginMenu() { setNonGameUI(); loadingScreen.classList.add("hidden"); hideAllMenus(); $("#loginMenu").classList.remove("hidden"); setAuthError(""); setTimeout(() => $("#loginIdentity")?.focus(), 0) }
@@ -4112,7 +4139,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         const shaderPanel = $("#inGameShadersPanel");
         $("#inGameShadersButton").addEventListener("click", () => shaderPanel.classList.toggle("hidden"));
         $("#closeShadersButton").addEventListener("click", () => shaderPanel.classList.add("hidden"));
-        function showGame() { shaderPanel.classList.add("hidden"); loadingScreen.classList.add("hidden"); hideAllMenus(); closePanels(); gameActive = true; document.body.classList.add("in-game-ui"); saveShortcut.style.display = "block"; document.getElementById("mobileExtraButtons").style.display = "flex"; camera.position.set(player.position.x, player.position.y + player.eyeHeight, player.position.z) }
+        function showGame() { shaderPanel.classList.add("hidden"); loadingScreen.classList.add("hidden"); hideAllMenus(); closePanels(); gameActive = true; document.body.classList.add("in-game-ui"); saveShortcut.style.display = "block"; document.getElementById("mobileExtraButtons").style.display = "flex"; document.getElementById("mobileControls").style.display = isMobile() ? "block" : "none"; camera.position.set(player.position.x, player.position.y + player.eyeHeight, player.position.z) }
         function updateDayNight(dt) { if (!gameActive) return; dayNight.time = (dayNight.time + dt * (1440 / dayNight.duration)) % 1440; const t = dayNight.time / 1440, angle = t * Math.PI * 2 - Math.PI / 2, s = Math.sin(angle), day = THREE.MathUtils.clamp(s * .5 + .5, 0, 1), night = 1 - day; sun.position.set(Math.cos(angle) * 40, Math.max(6, s * 40), Math.sin(angle) * 40); moon.position.set(-sun.position.x, Math.max(6, -sun.position.y), -sun.position.z); sun.intensity = .15 + 2.1 * day; moon.intensity = .03 + .15 * night; hemi.intensity = .35 + 1.8 * day; scene.background.copy(dayNight.skyNight).lerp(dayNight.skyDay, day); scene.fog.color.copy(dayNight.fogNight).lerp(dayNight.fogDay, day); scene.fog.near = Number(renderDistanceInput.value) * .36 * (.72 + .28 * day); scene.fog.far = Number(renderDistanceInput.value) * (.7 + .3 * day); worldTimeLabel.textContent = (day >= .35 ? "☀ Day " : "🌙 Night ") + formatTime(dayNight.time); worldTimeLabel.classList.toggle("night", day < .35) } function formatTime(m) { const h = Math.floor(m / 60) % 24, mm = Math.floor(m % 60).toString().padStart(2, "0"); return `${h.toString().padStart(2, "0")}:${mm}` }
         /* MOBS */
         const mobs = []; const mobGroups = new Set(); const mobMaterials = { cow: new THREE.MeshLambertMaterial({ color: 0x6f5a49 }), white: new THREE.MeshLambertMaterial({ color: 0xf0f0eb }), black: new THREE.MeshLambertMaterial({ color: 0x292929 }), pig: new THREE.MeshLambertMaterial({ color: 0xe89aa7 }), zombie: new THREE.MeshLambertMaterial({ color: 0x4d8f62 }), eye: new THREE.MeshBasicMaterial({ color: 0xffefef }) }; const mobBodyGeo = new THREE.BoxGeometry(1, 1, 1), mobHeadGeo = new THREE.BoxGeometry(.62, .62, .62), mobLegGeo = new THREE.BoxGeometry(.22, .62, .22), mobEyeGeo = new THREE.BoxGeometry(.08, .08, .05); const MAX_MOBS = LOW_DEVICE ? 6 : 10; const mobClock = { spawn: 0 };
@@ -4123,7 +4150,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         function isNight() { const dayAngle = Math.sin((dayNight.time / 1440) * Math.PI * 2 - Math.PI / 2); return dayAngle < -.25 }
         function updateMobSpawning(dt) { if (!gameActive || survival.dead) return; mobClock.spawn += dt; if (mobClock.spawn < 1.5) return; mobClock.spawn = 0; for (let i = 0; i < MAX_MOBS - mobs.length; i++) { if (Math.random() < .38) spawnMob(isNight() ? (Math.random() < .65 ? "zombie" : "cow") : (Math.random() < .5 ? "cow" : "pig")); if (mobs.length >= MAX_MOBS) break } }
         function updateMobs(dt) { if (!gameActive || survival.dead) return; for (let i = mobs.length - 1; i >= 0; i--) { const m = mobs[i]; if (!m.group.parent) { mobs.splice(i, 1); continue } m.attackCooldown = Math.max(0, m.attackCooldown - dt); const dx = player.position.x - m.group.position.x, dz = player.position.z - m.group.position.z, d = Math.hypot(dx, dz); if (d > 65) { removeMob(m); continue } let speed = m.type === "zombie" ? .95 : .65; let targetAngle = m.dir; if (m.type === "zombie" && isNight() && d < 28) targetAngle = Math.atan2(dx, dz); else { m.wander -= dt; if (m.wander <= 0) { m.wander = 1 + Math.random() * 3; m.dir += ((Math.random() - .5) * 2) } } m.velocity.x = THREE.MathUtils.damp(m.velocity.x, Math.sin(targetAngle) * speed, 4, dt); m.velocity.z = THREE.MathUtils.damp(m.velocity.z, Math.cos(targetAngle) * speed, 4, dt); m.group.position.x += m.velocity.x * dt; m.group.position.z += m.velocity.z * dt; m.group.position.y = mobGroundY(m.group.position.x, m.group.position.z); m.group.rotation.y = targetAngle; if (m.type === "zombie" && d < 1.65 && isNight() && m.attackCooldown <= 0) { m.attackCooldown = 1.1; damagePlayer(2) } if (m.type !== "zombie" && d < 1.5 && m.attackCooldown <= 0) { m.attackCooldown = .8; player.velocity.x *= .6; player.velocity.z *= .6 } } }
-        function attackMobAtCrosshair() { if (!gameActive) return; const rc = new THREE.Raycaster(); rc.setFromCamera({ x: 0, y: 0 }, camera); const roots = []; for (const m of mobs) roots.push(m.group); const hits = rc.intersectObjects(roots, true); if (!hits.length || hits[0].distance > 6) return; let obj = hits[0].object; while (obj.parent && !mobGroups.has(obj)) obj = obj.parent; const m = mobs.find(v => v.group === obj); if (!m) return; m.health -= 4; m.velocity.y = 2; if (m.health <= 0) { const drop = m.type === "zombie" ? "rotten_flesh" : "raw_meat"; inventory[drop] += m.type === "zombie" ? 1 : 2; drawHotbar(); status.textContent = m.type === "zombie" ? "Zombie defeated · +1 rotten flesh" : `Animal hunted · +2 raw meat`; queueWorldSave(); removeMob(m) } }
+        function attackMobAtCrosshair() { if (!gameActive) return false; const rc = new THREE.Raycaster(); rc.setFromCamera({ x: 0, y: 0 }, camera); const roots = []; for (const m of mobs) roots.push(m.group); const hits = rc.intersectObjects(roots, true); if (!hits.length || hits[0].distance > 6) return false; let obj = hits[0].object; while (obj.parent && !mobGroups.has(obj)) obj = obj.parent; const m = mobs.find(v => v.group === obj); if (!m) return; m.health -= 4; m.velocity.y = 2; if (m.health <= 0) { const drop = m.type === "zombie" ? "rotten_flesh" : "raw_meat"; inventory[drop] += m.type === "zombie" ? 1 : 2; drawHotbar(); status.textContent = m.type === "zombie" ? "Zombie defeated · +1 rotten flesh" : `Animal hunted · +2 raw meat`; queueWorldSave(); removeMob(m) } return true }
         /* =========================================================
            ADVANCED P2P MULTIPLAYER + CHAT + EMOTES + PLAYER MODELS
            ========================================================= */
