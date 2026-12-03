@@ -1,0 +1,19 @@
+/* Optional Professional Redesign for every VoidForge game */
+:root{--vf-bg:#080c16;--vf-panel:#111a2b;--vf-panel2:#17243a;--vf-border:rgba(160,177,218,.17);--vf-text:#f3f5ff;--vf-muted:#98a7c1;--vf-accent:#a99aff;--vf-accent2:#6f8cff;color-scheme:dark}
+html,body{background-color:var(--vf-bg)!important;color:var(--vf-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body{background-image:radial-gradient(ellipse at 50% -18%,rgba(113,93,222,.19),transparent 52%),radial-gradient(ellipse at 100% 70%,rgba(51,112,184,.09),transparent 38%)!important}
+button,.button,.btn,[role=button],input[type=button],input[type=submit]{border:1px solid rgba(172,163,255,.23)!important;border-radius:11px!important;background:linear-gradient(135deg,#8274ed,#647fe0)!important;color:#fff!important;font-weight:700!important;box-shadow:0 7px 20px rgba(70,73,170,.18);padding:10px 15px}
+button:hover,.button:hover,.btn:hover,[role=button]:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.secondary,.secondary,.btn-secondary,[data-variant=secondary]{background:#1b2940!important;border-color:var(--vf-border)!important;color:#e5eaff!important;box-shadow:none}
+button:disabled{filter:grayscale(.45);box-shadow:none}
+input,select,textarea{border:1px solid var(--vf-border)!important;border-radius:10px!important;background:#0d1626!important;color:var(--vf-text)!important;padding:10px 12px}
+a{color:#b9b0ff}
+header,.top,.topbar,nav,.navbar,.toolbar{border-color:var(--vf-border)!important}
+main,.container,.app,.game,.game-container,.game-shell,.wrapper{color:var(--vf-text)}
+article,.card,.panel,.modal,.dialog,.menu,.game-panel,.game-card,.intro,.play,.stats>div,.result,.game-over,.screen,.hud,.controls-panel{border:1px solid var(--vf-border)!important;border-radius:17px!important;background:linear-gradient(150deg,rgba(20,31,51,.97),rgba(11,18,31,.97))!important;box-shadow:0 14px 36px rgba(0,0,0,.2)}
+h1,h2,h3,h4{letter-spacing:-.035em;color:#f5f6ff}
+p,.hint,.status,small,.muted{color:var(--vf-muted)}
+canvas,.arena,.board,.game-board,.stage,.play-area{border-radius:15px}
+.progress,.progress-bar{border-radius:99px;overflow:hidden}
+::selection{background:rgba(157,143,255,.35)}
+@media(max-width:640px){body{padding:12px!important}.container,.game-container,.game-shell{width:100%!important;max-width:100%!important}.controls{gap:8px;flex-wrap:wrap}.controls button{flex:1 1 42%}.card,.panel,.intro,.play{border-radius:14px!important}}
