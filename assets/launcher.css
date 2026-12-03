@@ -3412,6 +3412,12 @@ html.vf-beta-scanlines body::after{content:"";position:fixed;inset:0;z-index:999
 .game-card-image{position:relative;overflow:hidden}
 .game-card-image>img{transition:transform .35s ease}
 .game-card:hover .game-card-image>img{transform:scale(1.035)}
+/* Keep status/recent labels out of the game artwork, including cached legacy markup. */
+.game-card-image .vf-game-badges,
+.game-card-image .vf-game-status-pill,
+.game-card-image .vf-game-recent-pill {
+  display: none !important;
+}
 .vf-game-badges{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 64px);pointer-events:none}
 .vf-game-status-pill,.vf-game-recent-pill{display:inline-flex;align-items:center;min-height:23px;padding:4px 8px;border:1px solid rgba(195,225,255,.22);border-radius:99px;background:rgba(5,13,25,.78);backdrop-filter:blur(12px);color:#dcecff;font-size:8px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
 .vf-game-recent-pill{border-color:rgba(117,221,255,.4);background:rgba(21,83,112,.82);color:#b9efff}
