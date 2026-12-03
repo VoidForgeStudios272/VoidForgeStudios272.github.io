@@ -4090,7 +4090,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             }));
         } drawHotbar();
         const raycaster = new THREE.Raycaster(); raycaster.far = 7; function rebuildChunksAt(x, z) { const cx = worldToChunkCoord(x), cz = worldToChunkCoord(z), lx = x - cx * CHUNK_SIZE, lz = z - cz * CHUNK_SIZE, set = new Set([chunkKeyFor(cx, cz)]); if (lx === 0) set.add(chunkKeyFor(cx - 1, cz)); if (lx === CHUNK_SIZE - 1) set.add(chunkKeyFor(cx + 1, cz)); if (lz === 0) set.add(chunkKeyFor(cx, cz - 1)); if (lz === CHUNK_SIZE - 1) set.add(chunkKeyFor(cx, cz + 1)); for (const k of set) if (generatedChunks.has(k)) { const [a, b] = k.split(",").map(Number); buildChunkMesh(a, b) } }
-        function interact(button) { if (!gameActive || generationInProgress || survival.dead) return; raycaster.setFromCamera({ x: 0, y: 0 }, camera); const hits = raycaster.intersectObjects(getBlockMeshes(), false); if (!hits.length) return; const hit = hits[0]; if (!hit.face) return; if (button === 0) { const p = hit.point.clone().addScaledVector(hit.face.normal, -.01), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); const t = getBlock(x, y, z); if (t && y > 0) { setBlock(x, y, z, null); rebuildChunksAt(x, z) } return } if (button === 2) { const p = hit.point.clone().addScaledVector(hit.face.normal, .51), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); if (y < 0 || y >= worldHeight || getBlock(x, y, z)) return; setBlock(x, y, z, hotbar[selectedBlock]); if (collides(player.position)) setBlock(x, y, z, null); rebuildChunksAt(x, z) } }
+        function interact(button) { if (!gameActive || generationInProgress || survival.dead) return; raycaster.setFromCamera({ x: 0, y: 0 }, camera); const hits = raycaster.intersectObjects(getBlockMeshes(), false); if (!hits.length) return; const hit = hits[0]; if (!hit.face) return; if (button === 0) { const p = hit.point.clone().addScaledVector(hit.face.normal, -.01), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); const t = getBlock(x, y, z); if (t && y > 0) { setBlock(x, y, z, null); rebuildChunksAt(x, z); mpSend({ t: "blockEdit", x, y, z, block: null }); queueWorldSave() } return } if (button === 2) { const p = hit.point.clone().addScaledVector(hit.face.normal, .51), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); if (y < 0 || y >= worldHeight || getBlock(x, y, z)) return; setBlock(x, y, z, hotbar[selectedBlock]); if (collides(player.position)) { setBlock(x, y, z, null); rebuildChunksAt(x, z); return } rebuildChunksAt(x, z); mpSend({ t: "blockEdit", x, y, z, block: hotbar[selectedBlock] }); queueWorldSave() } }
         window.addEventListener("keydown", e => { if (!gameActive) return; player.keys.add(e.code); if (["KeyW", "KeyA", "KeyS", "KeyD", "Space", "ShiftLeft", "ShiftRight"].includes(e.code)) e.preventDefault(); const n = Number(e.key); if (n >= 1 && n <= hotbar.length) { selectedBlock = n - 1; drawHotbar() } }); window.addEventListener("keyup", e => player.keys.delete(e.code));
         renderer.domElement.addEventListener("click", () => { if (!gameActive || isMobile()) return; if (document.pointerLockElement !== renderer.domElement) try { renderer.domElement.requestPointerLock() } catch (_) { } }); document.addEventListener("mousemove", e => { if (!gameActive || document.pointerLockElement !== renderer.domElement) return; const s = Number(sensitivityInput.value) * .0005; player.yaw -= e.movementX * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * e.movementY * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); renderer.domElement.addEventListener("contextmenu", e => e.preventDefault());
         const joystick = $("#joystick"), joystickKnob = $("#joystickKnob"), lookArea = $("#lookArea"); let joystickPointer = null, lookPointer = null, lookX = 0, lookY = 0; function updateJoystick(e) { const r = joystick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let x = e.clientX - cx, y = e.clientY - cy, rad = r.width * .34, len = Math.hypot(x, y); if (len > rad) { x = x / len * rad; y = y / len * rad } mobile.x = THREE.MathUtils.clamp(x / rad, -1, 1); mobile.y = THREE.MathUtils.clamp(-y / rad, -1, 1); joystickKnob.style.transform = `translate(calc(-50% + ${x}px),calc(-50% + ${y}px))` } function resetJoystick() { joystickPointer = null; mobile.x = mobile.y = 0; joystickKnob.style.transform = "translate(-50%,-50%)" } joystick.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); joystickPointer = e.pointerId; try { joystick.setPointerCapture(e.pointerId) } catch (_) { } updateJoystick(e) }); joystick.addEventListener("pointermove", e => { if (e.pointerId === joystickPointer) updateJoystick(e) }); joystick.addEventListener("pointerup", resetJoystick); joystick.addEventListener("pointercancel", resetJoystick); lookArea.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); lookPointer = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { lookArea.setPointerCapture(e.pointerId) } catch (_) { } }); lookArea.addEventListener("pointermove", e => { if (!gameActive || e.pointerId !== lookPointer) return; const dx = e.clientX - lookX, dy = e.clientY - lookY; lookX = e.clientX; lookY = e.clientY; const s = Number(sensitivityInput.value) * .001; player.yaw -= dx * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * dy * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); lookArea.addEventListener("pointerup", () => lookPointer = null); lookArea.addEventListener("pointercancel", () => lookPointer = null); function holdButton(el, prop) { el.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); mobile[prop] = true }); const r = () => mobile[prop] = false; el.addEventListener("pointerup", r); el.addEventListener("pointercancel", r); el.addEventListener("pointerleave", r) } holdButton($("#jumpButton"), "jump"); holdButton($("#sprintButton"), "sprint"); $("#breakButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); interact(0) } }); $("#placeButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); interact(2) } });
@@ -4135,7 +4135,8 @@ body.in-game-ui #inGameShadersButton{display:block}
             remotePlayers: new Map(),
             lastSend: 0,
             sessionId: "",
-            peerReady: false
+            peerReady: false,
+            worldSyncReceived: false
         };
         const mpEls = {
             chatPanel: $("#chatPanel"),
@@ -4306,24 +4307,35 @@ body.in-game-ui #inGameShadersButton{display:block}
                 return;
             }
             if (d.t === "worldSync") {
-                // Guests rebuild their local procedural world with the host's exact
-                // terrain type, seed, height and generation options.
-                if (!mp.isHost) {
+                // Apply the host world recipe once per connection. Re-sending hello
+                // after generation would make the host send worldSync forever.
+                if (!mp.isHost && !mp.worldSyncReceived) {
+                    mp.worldSyncReceived = true;
                     const syncSeed = Number.isFinite(+d.seed) ? Math.trunc(+d.seed) : 1;
                     const syncTerrain = String(d.terrain || "normal");
                     const syncOptions = { ...generationOptions, ...(d.options || {}) };
                     syncOptions.terrainHeight = Math.max(16, +syncOptions.terrainHeight || 32);
                     setMPStatus("🟡 Syncing host world...");
                     generateWorld(syncTerrain, syncSeed, syncOptions).then(() => {
-                        if (mp.connected) {
-                            setMPStatus(`🟢 Connected to room ${mp.roomCode} · world synced`);
-                            sendPlayerHello();
-                        }
+                        if (mp.connected) setMPStatus(`🟢 Connected to room ${mp.roomCode} · world synced`);
                     }).catch(e => {
+                        mp.worldSyncReceived = false;
                         console.error("World sync failed", e);
                         setMPStatus("🔴 World sync failed: " + (e && e.message || String(e)));
                     });
                 }
+                return;
+            }
+            if (d.t === "blockEdit") {
+                const x = Number(d.x), y = Number(d.y), z = Number(d.z);
+                const block = d.block == null ? null : String(d.block);
+                if (!Number.isInteger(x) || !Number.isInteger(y) || !Number.isInteger(z) || Math.abs(x) > 100000 || Math.abs(z) > 100000 || y < 0 || y >= worldHeight || (block !== null && block.length > 32)) return;
+                const cx = worldToChunkCoord(x), cz = worldToChunkCoord(z);
+                if (!generatedChunks.has(chunkKeyFor(cx, cz))) generateChunk(cx, cz);
+                setBlock(x, y, z, block);
+                rebuildChunksAt(x, z);
+                queueWorldSave();
+                if (mp.isHost && fromId) hostBroadcast(d, fromId);
                 return;
             }
             if (d.t === "state") {
@@ -4386,7 +4398,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             for (const c of mp.connections.values()) { try { c.close() } catch (_) { } }
             mp.connections.clear();
             if (mp.peer) { try { mp.peer.destroy() } catch (_) { } }
-            mp.peer = null; mp.peerReady = false; mp.connected = false; mp.isHost = false; mp.hostId = null; mp.roomCode = "";
+            mp.peer = null; mp.peerReady = false; mp.connected = false; mp.isHost = false; mp.hostId = null; mp.roomCode = ""; mp.worldSyncReceived = false;
             if (clearRemotes) for (const id of [...mp.remotePlayers.keys()]) removeRemote(id);
             mpEls.room.value = ""; updateMPPlayers();
         }
