@@ -4004,8 +4004,8 @@ body.in-game-ui #inGameShadersButton{display:block}
                 const response = await fetch("../assets/lang/" + code + ".yml", { cache: "no-cache" });
                 if (!response.ok) throw new Error("Language file unavailable");
                 const parsed = {};
-                for (const line of (await response.text()).split(/\\r?\\n/)) {
-                    const match = line.match(/^([a-z0-9_]+):\\s*("(?:[^"\\\\]|\\\\.)*")\\s*$/i);
+                for (const line of (await response.text()).split(/\r?\n/)) {
+                    const match = line.match(/^([a-z0-9_]+):\s*("(?:[^"\\]|\\.)*")\s*$/i);
                     if (match) { try { parsed[match[1]] = JSON.parse(match[2]) } catch (_) { parsed[match[1]] = match[2].slice(1, -1) } }
                 }
                 activeTranslations = parsed;
