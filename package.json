@@ -5,20 +5,25 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/VoidForgeStudios/VoidForgeStudios.github.io.git"
+    "url": "git+https://github.com/VoidForgeStudios272/VoidForgeStudios272.github.io.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "browser-games",
+    "game-launcher",
+    "pwa",
+    "voidforge"
+  ],
+  "author": "VoidForge Studios",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/VoidForgeStudios/VoidForgeStudios.github.io/issues"
+    "url": "https://github.com/VoidForgeStudios272/VoidForgeStudios272.github.io/issues"
   },
-  "homepage": "https://github.com/VoidForgeStudios/VoidForgeStudios.github.io#readme",
+  "homepage": "https://voidforgestudios272.github.io/",
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^5.3.0",

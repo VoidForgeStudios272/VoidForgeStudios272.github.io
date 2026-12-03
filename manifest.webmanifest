@@ -22,7 +22,7 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./assets/icons/bookmark-icon.svg?v=14",
+      "src": "./assets/icons/bookmark-icon.svg?v=15",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

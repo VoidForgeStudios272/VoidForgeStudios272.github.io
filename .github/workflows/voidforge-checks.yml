@@ -1,4 +1,4 @@
-name: VoidForge Checks 1.2
+name: VoidForge Checks 1.3
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
           set -e
 
           git ls-files --cached --others --exclude-standard \
-            | grep -Ei '\.js$' \
+            | grep -Ei '\.(js|mjs|cjs)$' \
             > js-files.txt || true
 
           echo "======================================"
@@ -43,11 +43,8 @@ jobs:
             echo "No JavaScript files found."
           fi
 
-      - name: Test LuaToJS transpiler
-        run: node --test tests/luatojs.test.cjs
-
-      - name: Test VoidForge GPU Shader Engine
-        run: node --test tests/voidforge-gpu-shaders.test.mjs
+      - name: Run repository test suite
+        run: npm test
 
       - name: Validate JavaScript
         shell: bash
@@ -62,29 +59,44 @@ jobs:
           FAILED=0
 
           while IFS= read -r file; do
-
             [ -z "$file" ] && continue
 
             echo ""
             echo "Checking $file"
 
-            # The repository package.json is CommonJS, but browser files such as
-            # game3d.js are native ES modules. Parse those as modules via stdin
-            # without changing the runtime type of the rest of the project.
-            if grep -Eq '^[[:space:]]*(import[[:space:]]|export[[:space:]]|export\{)' "$file"; then
-              if node --input-type=module --check < "$file"; then
-                echo "PASS (ES module): $file"
-              else
-                echo "FAIL (ES module): $file"
-                FAILED=1
-              fi
-            elif node --check "$file"; then
-              echo "PASS: $file"
-            else
-              echo "FAIL: $file"
-              FAILED=1
-            fi
-
+            case "$file" in
+              *.mjs)
+                if node --input-type=module --check < "$file"; then
+                  echo "PASS (ES module): $file"
+                else
+                  echo "FAIL (ES module): $file"
+                  FAILED=1
+                fi
+                ;;
+              *.cjs)
+                if node --check "$file"; then
+                  echo "PASS (CommonJS): $file"
+                else
+                  echo "FAIL (CommonJS): $file"
+                  FAILED=1
+                fi
+                ;;
+              *.js)
+                if grep -Eq '^[[:space:]]*(import[[:space:]]|export[[:space:]]|export\{)' "$file"; then
+                  if node --input-type=module --check < "$file"; then
+                    echo "PASS (ES module): $file"
+                  else
+                    echo "FAIL (ES module): $file"
+                    FAILED=1
+                  fi
+                elif node --check "$file"; then
+                  echo "PASS: $file"
+                else
+                  echo "FAIL: $file"
+                  FAILED=1
+                fi
+                ;;
+            esac
           done < js-files.txt
 
           echo ""

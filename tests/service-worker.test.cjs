@@ -1,0 +1,62 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+test("every service-worker shell URL points to a real repository file", () => {
+  const source = read("sw.js");
+  const entries = [...source.matchAll(/new URL\(["']([^"']+)["'],\s*self\.registration\.scope\)/g)];
+
+  assert.ok(entries.length > 0, "The service worker should declare a shell cache");
+
+  for (const entry of entries) {
+    const url = new URL(entry[1], "https://voidforge.invalid/");
+    const relativePath = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
+    const target = relativePath || "index.html";
+
+    assert.ok(
+      fs.existsSync(path.join(ROOT, target)),
+      `Missing service-worker shell asset: ${entry[1]} (${target})`
+    );
+  }
+});
+
+test("the service worker caches the actual web manifest and current bookmark icon", () => {
+  const source = read("sw.js");
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+
+  assert.match(source, /new URL\(["']\.\/manifest\.webmanifest["']/);
+  assert.match(source, /new URL\(["']\.\/assets\/icons\/bookmark-icon\.svg\?v=15["']/);
+  assert.doesNotMatch(source, /["']\.\/manifest\.json["']/);
+  assert.equal(manifest.icons[0].src, "./assets/icons/bookmark-icon.svg?v=15");
+
+  const index = read("index.html");
+  assert.match(index, /rel=["']manifest["'][^>]*href=["']manifest\.webmanifest["']/i);
+});
+
+test("manifest icons resolve to real local assets", () => {
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+
+  for (const icon of manifest.icons || []) {
+    const url = new URL(icon.src, "https://voidforge.invalid/");
+    const relativePath = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
+
+    assert.ok(
+      fs.existsSync(path.join(ROOT, relativePath)),
+      `Missing manifest icon: ${icon.src}`
+    );
+  }
+});
+
+test("visited HTML pages are stored for offline revisits", () => {
+  const source = read("sw.js");
+
+  assert.match(source, /async function updateNavigationCache/);
+  assert.match(
+    source,
+    /async function updateNavigationCache[\s\S]*?cache\.put\(request, response\.clone\(\)\)/
+  );
+});

@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v14";
+const CACHE_NAME = "voidforge-shell-v15";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -7,6 +7,7 @@ const SHELL = [
   new URL("./index.html", self.registration.scope).href,
   new URL("./assets/icons/voidforge-mark.svg", self.registration.scope).href,
   new URL("./assets/icons/favicon.svg", self.registration.scope).href,
+  new URL("./assets/icons/bookmark-icon.svg?v=15", self.registration.scope).href,
   new URL("./assets/css/launcher.css", self.registration.scope).href,
   new URL("./assets/css/launcher-clean.css", self.registration.scope).href,
   new URL("./assets/css/hxcks.css", self.registration.scope).href,
@@ -15,7 +16,7 @@ const SHELL = [
   new URL("./assets/api/luatojs.js", self.registration.scope).href,
   new URL("./assets/api/playground.html", self.registration.scope).href,
   new URL("./games.json", self.registration.scope).href,
-  new URL("./manifest.json", self.registration.scope).href,
+  new URL("./manifest.webmanifest", self.registration.scope).href,
   new URL("./assets/lang/en.yml", self.registration.scope).href,
   new URL("./assets/lang/de.yml", self.registration.scope).href,
   new URL("./assets/lang/fr.yml", self.registration.scope).href,
@@ -74,6 +75,19 @@ async function updateShellCache(request) {
   return response;
 }
 
+// Cache successfully visited HTML pages as well as the fixed shell. This lets
+// users reopen game pages they've already visited when the network is offline.
+async function updateNavigationCache(request) {
+  const response = await fetch(request, { cache: "no-store" });
+
+  if (response.ok) {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, response.clone());
+  }
+
+  return response;
+}
+
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -83,7 +97,7 @@ self.addEventListener("fetch", event => {
 
   if (isNavigationRequest(request)) {
     event.respondWith(
-      updateShellCache(request).catch(async () => {
+      updateNavigationCache(request).catch(async () => {
         const cached = await caches.match(request);
         if (cached) return cached;
 
@@ -92,15 +106,15 @@ self.addEventListener("fetch", event => {
 
         return new Response("Offline", {
           status: 503,
-          headers: { "Content-Type": "text/plain" }
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
         });
       })
     );
     return;
   }
 
-  // games.json must use network-first so newly added games appear without
-  // requiring users to clear caches or hard-refresh the launcher.
+  // Keep the game registry network-first so new games appear without a cache
+  // reset, while still allowing the last successful registry to work offline.
   const requestUrl = new URL(request.url);
   const isGamesData =
     requestUrl.pathname === new URL("./games.json", self.registration.scope).pathname;
@@ -111,7 +125,7 @@ self.addEventListener("fetch", event => {
         const cached = await caches.match(request);
         return cached || new Response("[]", {
           status: 200,
-          headers: { "Content-Type": "application/json" }
+          headers: { "Content-Type": "application/json; charset=utf-8" }
         });
       })
     );
@@ -122,6 +136,8 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Shell assets are served immediately from cache and refreshed in the
+  // background, so repeat launches stay fast while updates are picked up.
   event.respondWith(
     caches.match(request).then(cached => {
       const refresh = updateShellCache(request).catch(() => undefined);
