@@ -6,7 +6,7 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#111827">
-    <title>BlockWorld</title>
+    <title>Blockcraft — Survival</title>
     <style>
         * {
             box-sizing: border-box
@@ -2461,7 +2461,7 @@
         }
 
         .game-panel:before {
-            content: "BLOCKWORLD CLIENT";
+            content: "BLOCKCRAFT SURVIVAL";
             display: block;
             margin-bottom: 8px;
             color: rgba(94, 231, 255, .5);
@@ -3620,9 +3620,9 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="mainMenu" class="screen hidden minecraft-menu">
         <div class="mc-menu-bg"></div>
         <div class="mc-menu-content">
-            <div class="mc-logo" aria-label="BlockWorld">
-                <div class="mc-logo-main">BLOCKWORLD</div>
-                <div class="mc-logo-shadow">BLOCKWORLD</div>
+            <div class="mc-logo" aria-label="Blockcraft">
+                <div class="mc-logo-main">BLOCKCRAFT</div>
+                <div class="mc-logo-shadow">BLOCKCRAFT</div>
                 <div class="mc-logo-sub">A VOXEL ADVENTURE</div>
             </div>
             <div class="mc-menu-buttons">
@@ -3642,7 +3642,7 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <button id="dressingRoomButton" class="mc-side-button" type="button">Dressing Room</button>
             </div>
             <div class="mc-menu-footer">
-                <span>BlockWorld v0.5 Survival</span>
+                <span>Blockcraft Survival</span>
                 <span>Desktop + Mobile</span>
             </div>
         </div>
@@ -3650,7 +3650,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="registerMenu" class="screen hidden">
         <div class="panel auth-panel">
             <h2>Register</h2>
-            <p class="menu-note">Create your BlockWorld account and choose an available username.</p>
+            <p class="menu-note">Create your Blockcraft account and choose an available username.</p>
             <div class="option"><label for="regUsername">Username</label><input id="regUsername" type="text"
                     autocomplete="username" maxlength="16" placeholder="Choose a unique username"><small
                     id="regUsernameStatus" class="menu-note"></small></div>
@@ -3666,7 +3666,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="loginMenu" class="screen hidden">
         <div class="panel auth-panel">
             <h2>Login</h2>
-            <p class="menu-note">Sign in with your email or your BlockWorld username.</p>
+            <p class="menu-note">Sign in with your email or your Blockcraft username.</p>
             <div class="option"><label for="loginIdentity">Email or Username</label><input id="loginIdentity"
                     type="text" autocomplete="username" placeholder="you@example.com or Username"></div>
             <div class="option"><label for="loginPassword">Password</label><input id="loginPassword" type="password"
@@ -3744,7 +3744,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="realmsMenu" class="screen hidden">
         <div class="panel">
             <h2>Realms</h2>
-            <div class="menu-note">Play with friends using BlockWorld's peer-to-peer multiplayer. Multiplayer opens only
+            <div class="menu-note">Play with friends using Blockcraft's peer-to-peer multiplayer. Multiplayer opens only
                 when you enter a world.</div><button id="openRealmsButton" class="button" type="button">OPEN
                 MULTIPLAYER</button><button id="backRealmsButton" class="button" type="button">BACK</button>
         </div>
@@ -3752,7 +3752,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="marketplaceMenu" class="screen hidden">
         <div class="panel">
             <h2>Marketplace</h2>
-            <div class="menu-note">The BlockWorld Marketplace is coming soon.</div><button id="backMarketplaceButton"
+            <div class="menu-note">The Blockcraft Marketplace is coming soon.</div><button id="backMarketplaceButton"
                 class="button" type="button">BACK</button>
         </div>
     </div>
@@ -3766,13 +3766,13 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="dressingRoomMenu" class="screen hidden">
         <div class="panel">
             <h2>Dressing Room</h2>
-            <div class="menu-note">Customize your BlockWorld character. More options are coming soon.</div><button
+            <div class="menu-note">Customize your Blockcraft character. More options are coming soon.</div><button
                 id="backDressingButton" class="button" type="button">BACK</button>
         </div>
     </div>
     <div id="errorScreen">
         <div class="error-box">
-            <h2>BlockWorld could not start</h2>
+            <h2>Blockcraft could not start</h2>
             <div id="errorMessage"></div><br><button class="button" type="button"
                 onclick="location.reload()">RELOAD</button>
         </div>
@@ -3795,9 +3795,9 @@ body.in-game-ui #inGameShadersButton{display:block}
     </div>
     <div id="worldTime" class="world-time">☀ Day 12:00</div>
     <div id="crosshair">+</div>
-    <div id="status">BlockWorld v0.5</div>
+    <div id="status">Blockcraft Survival</div>
     <div id="hotbar"></div>
-    <div id="help"><b>BlockWorld</b><br>Click to play · WASD move · Space jump<br>Shift sprint · Left click break ·
+    <div id="help"><b>Blockcraft Survival</b><br>Click to play · WASD move · Space jump<br>Shift sprint · Left click break ·
         Right click place<br>1–5 select block · R eat food · Mine blocks to collect them · Night brings zombies · Esc unlock</div>
     <div id="deathOverlay">
         <div class="death-card">
@@ -4462,7 +4462,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             const text = makeInvite();
             if (!text) { setMPStatus("⚠️ Create a room first."); return }
             if (navigator.share) {
-                try { await navigator.share({ title: "BlockWorld Multiplayer", text: "Join my BlockWorld room", url: text }); setMPStatus("✅ Invite shared."); return } catch (e) { }
+                try { await navigator.share({ title: "Blockcraft Multiplayer", text: "Join my Blockcraft room", url: text }); setMPStatus("✅ Invite shared."); return } catch (e) { }
             }
             await copyMP();
         }
@@ -4580,10 +4580,10 @@ body.in-game-ui #inGameShadersButton{display:block}
         async function generateWorld(type = "normal", seed = 1, options = {}) { if (generationInProgress) return; generationInProgress = true; const id = ++generationId; try { generationOptions = { ...generationOptions, ...options }; generationOptions.terrainHeight = Math.max(16, +generationOptions.terrainHeight || 32); worldHeight = Math.max(40, Math.ceil(generationOptions.terrainHeight * 1.8) + 12); currentTerrain = type; worldSeed = Number.isFinite(+seed) ? Math.trunc(+seed) : 1; world.clear(); clearAllChunkMeshes(); generatedChunks.clear(); chunkGenQueue = []; lastPlayerChunk = { cx: null, cz: null }; mobs.splice(0, mobs.length); for (const g of [...mobGroups]) scene.remove(g); mobGroups.clear(); survival.health = 20; survival.hunger = 20; survival.dead = false; for (const key of Object.keys(inventory)) inventory[key] = 0; drawHotbar(); updateSurvivalHud(); setLoading(10, "Generating terrain..."); await new Promise(r => setTimeout(r, 0)); const coords = []; for (let cx = -INITIAL_CHUNK_RADIUS; cx <= INITIAL_CHUNK_RADIUS; cx++)for (let cz = -INITIAL_CHUNK_RADIUS; cz <= INITIAL_CHUNK_RADIUS; cz++)coords.push([cx, cz]); for (let i = 0; i < coords.length; i++) { if (id !== generationId) return; generateChunk(coords[i][0], coords[i][1]); setLoading(10 + i / coords.length * 55, "Generating terrain..."); await new Promise(r => setTimeout(r, 0)) } for (let i = 0; i < coords.length; i++) { if (id !== generationId) return; buildChunkMesh(coords[i][0], coords[i][1]); setLoading(68 + i / coords.length * 22, "Building voxel mesh..."); await new Promise(r => setTimeout(r, 0)) } setLoading(94, "Finding spawn point..."); findSpawn(); lastPlayerChunk = { cx: null, cz: null }; await saveWorldNow(); setLoading(100, "World ready!"); await new Promise(r => setTimeout(r, 160)) } finally { generationInProgress = false } }
         $("#tgGenerate").addEventListener("click", async () => { const opts = { terrainHeight: +tgHeight.value, mountainHeight: +tgMountain.value, roughness: +tgRoughness.value, waterLevel: +tgWaterLevel.value, water: tgWaterEnabled.checked, trees: tgTrees.checked, caves: tgCaves.checked, extraIslands: tgIslands.checked, worldType: tgWorldType.value }; let seed = +tgSeed.value; if (!Number.isFinite(seed)) seed = Math.floor(Math.random() * 2147483646) + 1; showTerrainGenerator(); showLoading("Starting terrain generator..."); try { await generateWorld(selectedTerrainPreset, seed, opts); handleResize(); showGame(); if (!isMobile()) try { renderer.domElement.requestPointerLock() } catch (_) { } } catch (e) { showError("Terrain generation failed:\n\n" + (e && e.message || String(e))) } });
         window.addEventListener("mousedown", e => { if (!gameActive || document.pointerLockElement !== renderer.domElement) return; if (e.button === 0) { const mobsBefore = mobs.length; attackMobAtCrosshair(); if (mobs.length === mobsBefore) interact(0) } else if (e.button === 2) interact(2) });
-        function handleResize() { const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(LOW_DEVICE ? Math.min(window.devicePixelRatio || 1, 1) : Math.min(window.devicePixelRatio || 1, 1.5)); if (postFX) postFX.setSize(w, h); else renderer.setSize(w, h, false) } window.addEventListener("resize", handleResize); if (window.visualViewport) visualViewport.addEventListener("resize", handleResize); renderer.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); showError("WebGL context was lost. Reload BlockWorld to continue.") });
+        function handleResize() { const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(LOW_DEVICE ? Math.min(window.devicePixelRatio || 1, 1) : Math.min(window.devicePixelRatio || 1, 1.5)); if (postFX) postFX.setSize(w, h); else renderer.setSize(w, h, false) } window.addEventListener("resize", handleResize); if (window.visualViewport) visualViewport.addEventListener("resize", handleResize); renderer.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); showError("WebGL context was lost. Reload Blockcraft to continue.") });
         let last = performance.now(), frameCounter = 0, qualityTimer = 0; function adaptiveQuality(dt) { qualityTimer += dt; if (qualityTimer < 2) return; qualityTimer = 0; const fps = frameCounter / 2; frameCounter = 0; if (!LOW_DEVICE && fps > 58 && renderer.getPixelRatio() < 1.5) renderer.setPixelRatio(Math.min(1.5, renderer.getPixelRatio() + .1)); if (fps < 35 && renderer.getPixelRatio() > 0.7) renderer.setPixelRatio(Math.max(.7, renderer.getPixelRatio() - .1)) }
-        async function startGame() { setLoading(5, "Starting BlockWorld..."); await new Promise(r => setTimeout(r, 100)); setLoading(20, "Loading Blocks.json..."); try { await loadBlocks() } catch (e) { showError("Block list could not be loaded:\n\n" + (e && e.message || String(e)) + "\n\nMake sure Blocks.json is in the same folder as index.html."); return; } setLoading(35, "Loading voxel engine..."); await new Promise(r => setTimeout(r, 100)); setLoading(70, "Preparing survival systems..."); await new Promise(r => setTimeout(r, 100)); setLoading(100, "Ready!"); await new Promise(r => setTimeout(r, 220)); showMainMenu() }
-        function animate(now) { requestAnimationFrame(animate); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; for (const material of materialCache.values()) if (material.userData.waterUniforms) material.userData.waterUniforms.uTime.value += dt; updatePlayer(dt); updateSurvival(dt); updateDayNight(dt); updateChunkStreaming(dt); updateMobSpawning(dt); updateMobs(dt); updateMultiplayer(dt); updateRemoteVisuals(dt); frameCounter++; if (frameCounter % 30 === 0) status.textContent = world.size ? `BlockWorld · HP ${Math.ceil(survival.health)} · Food ${Math.floor(survival.hunger)} · Meat ${inventory.raw_meat} · Mobs ${mobs.length}` : "BlockWorld v0.5"; adaptiveQuality(dt); if (gameActive && gameSettings.autoSave === "on" && frameCounter % 300 === 0) queueWorldSave(); if (postFX) postFX.render(dt); else renderer.render(scene, camera) }
+        async function startGame() { setLoading(5, "Starting Blockcraft..."); await new Promise(r => setTimeout(r, 100)); setLoading(20, "Loading Blocks.json..."); try { await loadBlocks() } catch (e) { showError("Block list could not be loaded:\n\n" + (e && e.message || String(e)) + "\n\nMake sure Blocks.json is in the same folder as index.html."); return; } setLoading(35, "Loading voxel engine..."); await new Promise(r => setTimeout(r, 100)); setLoading(70, "Preparing survival systems..."); await new Promise(r => setTimeout(r, 100)); setLoading(100, "Ready!"); await new Promise(r => setTimeout(r, 220)); showMainMenu() }
+        function animate(now) { requestAnimationFrame(animate); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; for (const material of materialCache.values()) if (material.userData.waterUniforms) material.userData.waterUniforms.uTime.value += dt; updatePlayer(dt); updateSurvival(dt); updateDayNight(dt); updateChunkStreaming(dt); updateMobSpawning(dt); updateMobs(dt); updateMultiplayer(dt); updateRemoteVisuals(dt); frameCounter++; if (frameCounter % 30 === 0) status.textContent = world.size ? `Blockcraft · HP ${Math.ceil(survival.health)} · Food ${Math.floor(survival.hunger)} · Meat ${inventory.raw_meat} · Rotten ${inventory.rotten_flesh} · Mobs ${mobs.length}` : "Blockcraft Survival"; adaptiveQuality(dt); if (gameActive && gameSettings.autoSave === "on" && frameCounter % 300 === 0) queueWorldSave(); if (postFX) postFX.render(dt); else renderer.render(scene, camera) }
         camera.fov = 75; camera.updateProjectionMatrix(); scene.fog.near = 19.8; scene.fog.far = 55; updateSurvivalHud(); updateTerrainPreview(); handleResize(); startGame(); requestAnimationFrame(animate);
     </script>
     <div id="clientModeBadge" aria-hidden="true">CLIENT MODE · QUICK START</div>
