@@ -5,8 +5,8 @@ const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 const SHELL = [
   new URL("./", self.registration.scope).href,
   new URL("./index.html", self.registration.scope).href,
-  new URL("./assets/voidforge-mark.svg", self.registration.scope).href,
-  new URL("./assets/favicon.svg", self.registration.scope).href,
+  new URL("./assets/icons/voidforge-mark.svg", self.registration.scope).href,
+  new URL("./assets/icons/favicon.svg", self.registration.scope).href,
   new URL("./games.json", self.registration.scope).href,
   new URL("./manifest.json", self.registration.scope).href
 ];

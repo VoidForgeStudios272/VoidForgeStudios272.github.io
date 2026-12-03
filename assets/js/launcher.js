@@ -211,7 +211,7 @@
     const icon=document.querySelector('link[rel="icon"]');
     const shortcutIcon=document.querySelector('link[rel="shortcut icon"]');
     const appleIcon=document.querySelector('link[rel="apple-touch-icon"]');
-    const fallbackIcon="./assets/bookmark-icon.svg?v=16";
+    const fallbackIcon="./assets/icons/bookmark-icon.svg?v=16";
     let iconUrl=fallbackIcon;
     let appleSource=fallbackIcon;
     const isRasterIcon=url=>/\.(png|jpe?g|webp)(?:[?#]|$)/i.test(String(url||""));
@@ -1624,7 +1624,7 @@
               if (gameDocument && !gameDocument.querySelector("[data-voidforge-settings-bridge]")) {
                 const bridgeScript = gameDocument.createElement("script");
                 // Resolve from the launcher page so GitHub Pages project paths are preserved.
-                bridgeScript.src = new URL("assets/game-settings.js", window.location.href).href;
+                bridgeScript.src = new URL("assets/js/game-settings.js", window.location.href).href;
                 bridgeScript.dataset.voidforgeSettingsBridge = "true";
                 bridgeScript.onload = () => broadcastStudioSettings();
                 bridgeScript.onerror = () => console.warn("[VoidForge] Could not load the game settings API:", bridgeScript.src);
@@ -2217,7 +2217,7 @@
     const linkId = "vf-professional-redesign";
     let link = document.getElementById(linkId);
     if (settings.professionalRedesign) {
-      if (!link) { link = document.createElement("link"); link.id = linkId; link.rel = "stylesheet"; link.href = new URL("assets/professional-redesign.css?v=2", window.location.href).href; document.head.appendChild(link); }
+      if (!link) { link = document.createElement("link"); link.id = linkId; link.rel = "stylesheet"; link.href = new URL("assets/css/professional-redesign.css?v=3", window.location.href).href; document.head.appendChild(link); }
     } else { link?.remove(); }
     applyGameVisualTheme();
   }
@@ -2227,11 +2227,11 @@
     try {
       const doc = gameFrame.contentDocument;
       if (!doc.getElementById("vf-arcade-clean-theme")) {
-        const clean = doc.createElement("link"); clean.id = "vf-arcade-clean-theme"; clean.rel = "stylesheet"; clean.href = new URL("assets/arcade-clean.css?v=1", window.location.href).href; (doc.head || doc.documentElement).appendChild(clean);
+        const clean = doc.createElement("link"); clean.id = "vf-arcade-clean-theme"; clean.rel = "stylesheet"; clean.href = new URL("assets/css/arcade-clean.css?v=2", window.location.href).href; (doc.head || doc.documentElement).appendChild(clean);
       }
       const enabled = !!readBetaSettings().professionalRedesign;
       let pro = doc.getElementById("vf-arcade-professional-theme");
-      if (enabled && !pro) { pro = doc.createElement("link"); pro.id = "vf-arcade-professional-theme"; pro.rel = "stylesheet"; pro.href = new URL("assets/arcade-professional.css?v=1", window.location.href).href; (doc.head || doc.documentElement).appendChild(pro); }
+      if (enabled && !pro) { pro = doc.createElement("link"); pro.id = "vf-arcade-professional-theme"; pro.rel = "stylesheet"; pro.href = new URL("assets/css/arcade-professional.css?v=2", window.location.href).href; (doc.head || doc.documentElement).appendChild(pro); }
       else if (!enabled) pro?.remove();
     } catch (error) { console.warn("[VoidForge] Could not apply game visual theme:", error); }
   }
@@ -3454,7 +3454,7 @@
 
   async function ensureFirebaseChat() {
     if (chatFirebase?.db && chatFirebase?.user) return chatFirebase;
-    const configModule = await import("./firebase-config.js");
+    const configModule = await import("./config/firebase-config.js");
     const config = configModule.firebaseConfig;
     if (!config || !config.apiKey || String(config.apiKey).includes("YOUR_")) {
       throw new Error("Firebase configuration required");

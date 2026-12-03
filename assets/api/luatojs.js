@@ -1,0 +1,168 @@
+/**
+ * VoidForge LuaToJS v1.0.0
+ * Dependency-free browser ES module for converting a practical Lua subset to JavaScript.
+ * This is a transpiler, not a Lua VM. Inspect generated code before executing it.
+ */
+const LuaToJS = (() => {
+  "use strict";
+  const keywords=new Set("and break do else elseif end false for function if in local nil not or repeat return then true until while".split(" "));
+  const multi=["...","==","~=","<=",">=","//","..","::"];
+  const fail=(message,line,col)=>{const e=new SyntaxError(message+" at "+line+":"+col);e.line=line;e.column=col;throw e;};
+  function tokenize(source){
+    const s=String(source??"").replace(/\r\n?/g,"\n"),out=[];let i=0,line=1,col=1;
+    const advance=()=>{const c=s[i++];if(c==="\n"){line++;col=1}else col++;return c;};
+    const add=(type,value,l,c)=>out.push({type,value,line:l,column:c});
+    while(i<s.length){
+      const c=s[i],l=line,k=col;
+      if(/\s/.test(c)){advance();continue;}
+      if(c==="-"&&s[i+1]==="-"){
+        advance();advance();
+        if(s[i]==="["&&s[i+1]==="["){advance();advance();while(i<s.length&&!(s[i]==="]"&&s[i+1]==="]"))advance();if(i<s.length){advance();advance();}}
+        else while(i<s.length&&s[i]!=="\n")advance();
+        continue;
+      }
+      if(c==="'"||c==='"'){
+        const q=advance();let raw="";
+        while(i<s.length&&s[i]!==q){if(s[i]==="\\"){raw+=advance();if(i<s.length)raw+=advance();}else raw+=advance();}
+        if(i>=s.length)fail("Unterminated string",l,k);advance();
+        let value;try{value=JSON.parse(q==='"'?'"'+raw+'"':'"'+raw.replace(/"/g,'\\"').replace(/\\'/g,"'")+'"');}
+        catch{value=raw.replace(/\\n/g,"\n").replace(/\\t/g,"\t").replace(/\\r/g,"\r").replace(/\\(['"\\])/g,"$1");}
+        add("string",value,l,k);continue;
+      }
+      if(c==="["&&s[i+1]==="["){
+        advance();advance();let raw="";while(i<s.length&&!(s[i]==="]"&&s[i+1]==="]"))raw+=advance();
+        if(i>=s.length)fail("Unterminated long string",l,k);advance();advance();add("string",raw,l,k);continue;
+      }
+      if(/[0-9]/.test(c)||(c==="."&&/[0-9]/.test(s[i+1]||""))){
+        let raw="";while(i<s.length&&/[0-9A-Fa-f_xXobOB.eE]/.test(s[i]))raw+=advance();
+        add("number",raw.replace(/_/g,""),l,k);continue;
+      }
+      if(/[A-Za-z_]/.test(c)){let raw="";while(i<s.length&&/[A-Za-z0-9_]/.test(s[i]))raw+=advance();add(keywords.has(raw)?"keyword":"identifier",raw,l,k);continue;}
+      const op=multi.find(x=>s.startsWith(x,i));
+      if(op){for(let n=0;n<op.length;n++)advance();add("operator",op,l,k);continue;}
+      if("+-*/%^#=<>;:,().{}[]".includes(c)){advance();add("operator",c,l,k);continue;}
+      fail("Unexpected character "+JSON.stringify(c),l,k);
+    }
+    out.push({type:"eof",value:"<eof>",line,column:col});return out;
+  }
+  const prec={or:1,and:2,"==":3,"~=":3,"<":3,">":3,"<=":3,">=":3,"..":4,"+":5,"-":5,"*":6,"/":6,"//":6,"%":6,"^":8};
+  class Parser{
+    constructor(tokens){this.tokens=tokens;this.i=0;this.warnings=[];}
+    peek(n=0){return this.tokens[this.i+n]||this.tokens[this.tokens.length-1];}
+    is(v){return this.peek().value===v;}
+    take(){return this.tokens[this.i++];}
+    eat(v){if(this.is(v)){this.take();return true;}return false;}
+    need(v){if(!this.eat(v))this.error("Expected "+v);}
+    error(m){const t=this.peek();fail(m+", got "+t.value,t.line,t.column);}
+    name(){if(this.peek().type!=="identifier")this.error("Expected identifier");return this.take().value;}
+    semis(){while(this.eat(";")){}}
+    block(stops=[]){const a=[];this.semis();while(this.peek().type!=="eof"&&!stops.includes(this.peek().value)){a.push(this.statement());this.semis();}return a.join("\n");}
+    statement(){
+      if(this.eat("local")){
+        if(this.eat("function")){const n=this.name();return "let "+n+" = "+this.funcBody()+";";}
+        const ns=[this.name()];while(this.eat(","))ns.push(this.name());
+        const vs=this.eat("=")?this.exprList():[];
+        return "let "+ns.map((n,i)=>n+" = "+(vs[i]??"undefined")).join(", ")+";";
+      }
+      if(this.eat("function")){
+        let target=this.name();while(this.eat("."))target+="."+this.name();
+        let self=false;if(this.eat(":")){target+="."+this.name();self=true;}
+        return target+" = "+this.funcBody(self)+";";
+      }
+      if(this.eat("if")){
+        const branches=[];let cond=this.expression();this.need("then");branches.push([cond,this.block(["elseif","else","end"])]);
+        while(this.eat("elseif")){cond=this.expression();this.need("then");branches.push([cond,this.block(["elseif","else","end"])]);}
+        let out=branches.map(([c,b],i)=>(i?"else ":"")+"if ("+c+") {\n"+b+"\n}").join(" ");
+        if(this.eat("else"))out+=" else {\n"+this.block(["end"])+"\n}";
+        this.need("end");return out;
+      }
+      if(this.eat("while")){const c=this.expression();this.need("do");const b=this.block(["end"]);this.need("end");return "while ("+c+") {\n"+b+"\n}";}
+      if(this.eat("repeat")){const b=this.block(["until"]);this.need("until");return "do {\n"+b+"\n} while (!("+this.expression()+"));";}
+      if(this.eat("for")){
+        const ns=[this.name()];
+        if(this.eat("=")){
+          const start=this.expression();this.need(",");const finish=this.expression();const step=this.eat(",")?this.expression():"1";
+          this.need("do");const b=this.block(["end"]);this.need("end");
+          return "for (let "+ns[0]+" = "+start+"; ("+step+") >= 0 ? "+ns[0]+" <= ("+finish+") : "+ns[0]+" >= ("+finish+"); "+ns[0]+" += ("+step+")) {\n"+b+"\n}";
+        }
+        while(this.eat(","))ns.push(this.name());this.need("in");const iter=this.expression();
+        this.need("do");const b=this.block(["end"]);this.need("end");
+        let iterable=iter;
+        if(iter.startsWith("ipairs("))iterable="__luaIpairs("+iter.slice(7,-1)+")";
+        else if(iter.startsWith("pairs("))iterable="__luaPairs("+iter.slice(6,-1)+")";
+        else iterable="__luaPairs("+iter+")";
+        return "for (const ["+ns.join(", ")+"] of "+iterable+") {\n"+b+"\n}";
+      }
+      if(this.eat("do")){const b=this.block(["end"]);this.need("end");return "{\n"+b+"\n}";}
+      if(this.eat("return"))return ["end","else","elseif","until",";","<eof>"].includes(this.peek().value)?"return;":"return "+this.exprList().join(", ")+";";
+      if(this.eat("break"))return "break;";
+      const first=this.suffixed();
+      if(["=",",","+=","-=","*=","/="].includes(this.peek().value)){
+        const targets=[first];while(this.eat(","))targets.push(this.suffixed());
+        const op=this.take().value,values=this.exprList();
+        return targets.map((t,i)=>{
+          const v=values[i]??"undefined";
+          if(op!=="=")return t+" "+op+" "+v+";";
+          if(t.startsWith("__luaGet("))return t.replace(/^__luaGet\(/,"__luaSet(").slice(0,-1)+", "+v+");";
+          return t+" = "+v+";";
+        }).join("\n");
+      }
+      return first+";";
+    }
+    funcBody(self=false){
+      this.need("(");const args=self?["self"]:[];
+      if(!this.is(")")){if(this.eat("..."))args.push("...args");else{args.push(this.name());while(this.eat(",")){if(this.eat("...")){args.push("...args");break;}args.push(this.name());}}}
+      this.need(")");const b=this.block(["end"]);this.need("end");return "function("+args.join(", ")+") {\n"+b+"\n}";
+    }
+    exprList(){const a=[this.expression()];while(this.eat(","))a.push(this.expression());return a;}
+    expression(min=0){
+      let left;
+      if(["not","-","#"].includes(this.peek().value)){const op=this.take().value,x=this.expression(7);left=op==="not"?"!("+x+")":op==="#"?"__luaLen("+x+")":op+x;}
+      else if(this.eat("..."))left="...args";
+      else left=this.suffixed();
+      while(true){
+        const op=this.peek().value,p=prec[op]||0;if(p<=min)break;this.take();
+        const right=this.expression(p-(op==="^"||op===".."?1:0));
+        const js=op==="and"?"&&":op==="or"?"||":op==="~="?"!==":op==="=="?"===":op===".."?" + ":op==="^"?"**":op==="//"?"Math.floor("+left+" / "+right+")":op;
+        left="("+left+" "+js+" "+right+")";
+      }
+      return left;
+    }
+    suffixed(){
+      let out=this.primary();
+      while(true){
+        if(this.eat("."))out+="."+this.name();
+        else if(this.eat("[")){const k=this.expression();this.need("]");out="__luaGet("+out+", "+k+")";}
+        else if(this.eat(":")){const m=this.name();out+="."+m+"("+this.args().join(", ")+")";}
+        else if(this.is("("))out+="("+this.args().join(", ")+")";
+        else if(this.peek().type==="string")out+="("+JSON.stringify(this.take().value)+")";
+        else if(this.is("{"))out+="("+this.table()+")";
+        else break;
+      }
+      return out;
+    }
+    args(){this.need("(");const a=this.is(")")?[]:this.exprList();this.need(")");return a;}
+    primary(){
+      const t=this.peek();
+      if(this.eat("(")){const x=this.expression();this.need(")");return "("+x+")";}
+      if(this.is("{"))return this.table();
+      if(this.eat("function"))return this.funcBody();
+      if(t.type==="number"){this.take();return t.value;}
+      if(t.type==="string"){this.take();return JSON.stringify(t.value);}
+      if(t.type==="identifier"){this.take();return t.value;}
+      if(this.eat("nil"))return "null";if(this.eat("true"))return "true";if(this.eat("false"))return "false";
+      this.error("Expected expression");
+    }
+    table(){
+      this.need("{");const fields=[];let n=1;
+      while(!this.is("}")&&this.peek().type!=="eof"){
+        let k,v;
+        if(this.eat("[")){k=this.expression();this.need("]");this.need("=");v=this.expression();}
+        else if(this.peek().type==="identifier"&&this.peek(1).value==="="){k=JSON.stringify(this.take().value);this.take();v=this.expression();}
+        else{k=String(n++);v=this.expression();}
+        fields.push("["+k+", "+v+"]");if(!this.eat(",")&&!this.eat(";"))break;
+      }
+      this.need("}");return "__luaTable(["+fields.join(", ")+"])";
+    }
+  }
+  const runtime=

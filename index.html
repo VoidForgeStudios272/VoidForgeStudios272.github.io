@@ -28,9 +28,9 @@
   >
 
     <!-- Full-bleed bookmark icon: no white margins or background. -->
-  <link rel="icon" type="image/svg+xml" href="./assets/bookmark-icon.svg?v=15">
-  <link rel="shortcut icon" type="image/svg+xml" href="./assets/bookmark-icon.svg?v=15">
-  <link rel="apple-touch-icon" href="./assets/bookmark-icon.svg?v=15">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/bookmark-icon.svg?v=15">
+  <link rel="shortcut icon" type="image/svg+xml" href="./assets/icons/bookmark-icon.svg?v=15">
+  <link rel="apple-touch-icon" href="./assets/icons/bookmark-icon.svg?v=15">
 
   
 
@@ -44,9 +44,9 @@
 
   <link
     rel="stylesheet"
-    href="assets/launcher.css"
+    href="assets/css/launcher.css"
   >
-  <link rel="stylesheet" href="assets/hxcks.css">
+  <link rel="stylesheet" href="assets/css/hxcks.css">
   <!-- Professional redesign is opt-in from Beta Lab. -->
 
   <title>VoidForge Studios</title>
@@ -159,7 +159,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <span class="brand-mark">
           <img
-            src="assets/voidforge-mark.svg"
+            src="assets/icons/voidforge-mark.svg"
             alt=""
           >
         </span>
@@ -630,7 +630,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               <div class="hero-core">
                 <img
-                  src="assets/voidforge-mark.svg"
+                  src="assets/icons/voidforge-mark.svg"
                   alt=""
                 >
               </div>
@@ -1307,7 +1307,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <script
     type="module"
-    src="assets/launcher.js"
+    src="assets/js/launcher.js"
   ></script>
 
 <script id="voidforge-launcher-loader-script">(()=>{const loader=document.getElementById("voidforge-launcher-loader"),bar=document.getElementById("vfLoaderProgress"),percent=document.getElementById("vfLoaderPercent"),status=document.getElementById("vfLoaderStatus"),state=document.getElementById("vfLoaderState");if(!loader||!bar||!percent||!status||!state)return;const messages=["Starting VoidForge console","Checking system components","Loading launcher interface","Preparing your game library","Synchronizing console services","Almost ready","Welcome back"];let progress=0,index=0,finished=false;const render=()=>{const value=Math.floor(progress);bar.style.width=value+"%";percent.textContent=value+"%";state.textContent=value<25?"BOOTING":value<55?"LOADING":value<85?"PREPARING":"FINALIZING"};const rotate=setInterval(()=>{if(finished)return;status.style.opacity="0";setTimeout(()=>{if(finished)return;index=Math.min(index+1,messages.length-2);status.textContent=messages[index];status.style.opacity="1"},180)},1150);const timer=setInterval(()=>{if(finished)return;const step=progress<35?Math.random()*5+3:progress<75?Math.random()*3+1.5:Math.random()*.8+.35;progress=Math.min(96,progress+step);render()},130);const finish=()=>{if(finished)return;finished=true;clearInterval(timer);clearInterval(rotate);progress=100;render();status.textContent=messages[messages.length-1];state.textContent="READY";setTimeout(()=>{loader.classList.add("vf-exit");setTimeout(()=>loader.remove(),850)},550)};if(document.readyState==="complete")setTimeout(finish,220);else window.addEventListener("load",()=>setTimeout(finish,220),{once:true})})();</script>

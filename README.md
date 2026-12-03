@@ -2,6 +2,16 @@
 
 A static, GitHub Pages-compatible launcher for VoidForge Studios browser games.
 
+## Asset organization
+
+- `css/` — launcher and game-theme styles
+- `js/` — launcher runtime, settings bridge, shared arcade scripts
+- `icons/` — logos, favicons, and fake-site logos
+- `config/` — browser-side service configuration
+- `api/` — reusable browser APIs such as LuaToJS
+
+Keep game-specific assets inside each game's own folder.
+
 ## Adding a game
 
 The launcher reads every available game from `games.json`. Add an object with a
@@ -35,8 +45,8 @@ Security Rules; never put service-account credentials in this repository.
 1. Create a Firebase project and register a Web App.
 2. Enable **Authentication → Sign-in method → Anonymous**.
 3. Create a **Cloud Firestore** database.
-4. Copy the Web App config into `assets/firebase-config.js` (start from
-   `assets/firebase-config.example.js`).
+4. Copy the Web App config into `assets/config/firebase-config.js` (start from
+   `assets/config/firebase-config.example.js`).
 5. Publish the rules from `firestore.rules` in the Firebase Console under
    Firestore → Rules.
 6. Reload the deployed site and open **Online Chat**.
