@@ -285,12 +285,10 @@ http://localhost:8080
 | `Shift`     | Sprint              |
 | `Space`     | Jump                |
 | Mouse       | Look around         |
-| Left Click  | Break block         |
-| Right Click | Place block         |
-| `1` - `5`   | Select hotbar block |
-| `R`         | Eat carried food |
 | Left Click  | Attack nearby mobs or mine blocks |
 | Right Click | Place a block (uses one from inventory) |
+| `1` - `5`   | Select hotbar block |
+| `R`         | Eat carried food |
 | `Esc`       | Unlock mouse        |
 
 ---
