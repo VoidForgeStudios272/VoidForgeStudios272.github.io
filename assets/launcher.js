@@ -3870,6 +3870,7 @@
       {label:"Toggle fullscreen",group:"TOOLS",run:()=>$("#fullscreenLauncher")?.click()},
       {label:"Refresh launcher",group:"TOOLS",run:()=>$("#hardRefreshLauncher")?.click()}
     ];
+    games.forEach(game=>commands.push({label:"Launch "+String(game.name||game.id),group:"GAME",run:()=>launchGame(game.id)}));
     const close=()=>{overlay.hidden=true;};
     const render=(q="")=>{
       list.replaceChildren();const term=q.trim().toLowerCase();
