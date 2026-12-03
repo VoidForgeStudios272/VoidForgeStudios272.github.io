@@ -994,13 +994,7 @@
       );
     }
 
-    const overlayBadges = createElement("div", "vf-game-badges");
-    const statusBadge = createElement("span", "vf-game-status-pill", status);
-    overlayBadges.appendChild(statusBadge);
-    if (readRecentGameIds().includes(String(game.id))) {
-      overlayBadges.appendChild(createElement("span", "vf-game-recent-pill", "RECENT"));
-    }
-    imageWrapper.appendChild(overlayBadges);
+    // Keep game artwork clean: no Available or Recently badges on the logo.
 
     const favoriteButton=document.createElement("button");
     favoriteButton.type="button";
