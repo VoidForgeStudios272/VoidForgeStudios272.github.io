@@ -2015,6 +2015,8 @@
     );
 
     renderGameList(grid);
+    const gameMetric = section.querySelector(".vf-dashboard-metric:nth-child(4) strong");
+    if (gameMetric) gameMetric.textContent = String(games.length);
   }
 
   /* =========================================================
