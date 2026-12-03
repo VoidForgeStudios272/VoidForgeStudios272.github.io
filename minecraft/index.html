@@ -3607,10 +3607,10 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <section class="tg-section">
                     <h3 data-i18n="quick_controls">Quick Controls</h3>
                     <div class="tg-field"><label for="tgWorldType" data-i18n="world_type">World Type</label><select id="tgWorldType">
-                            <option value="normal">data-i18n="balanced">Balanced</option>
-                            <option value="highlands">data-i18n="highlands">Highlands</option>
-                            <option value="lowlands">data-i18n="lowlands">Lowlands</option>
-                            <option value="ocean">data-i18n="ocean_world">Ocean World</option>
+                            <option value="normal" data-i18n="balanced">Balanced</option>
+                            <option value="highlands" data-i18n="highlands">Highlands</option>
+                            <option value="lowlands" data-i18n="lowlands">Lowlands</option>
+                            <option value="ocean" data-i18n="ocean_world">Ocean World</option>
                         </select></div><button id="tgRandomSeed" class="tg-actions" type="button"
                         style="width:100%;justify-content:center" data-i18n="random_seed">🎲 Random Seed</button>
                 </section>
@@ -3687,12 +3687,12 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <div class="option"><label for="worldName" data-i18n="world_name">World Name</label><input id="worldName" type="text"
                         value="My World" maxlength="32" data-i18n-placeholder="my_world"></div>
                 <div class="option"><label for="terrainType" data-i18n="terrain">Terrain</label><select id="terrainType">
-                        <option value="normal">data-i18n="normal">Normal</option>
-                        <option value="mountains">data-i18n="mountains">Mountains</option>
-                        <option value="flat">data-i18n="flat">Flat</option>
-                        <option value="islands">data-i18n="islands">Islands</option>
-                        <option value="desert">data-i18n="desert">Desert</option>
-                        <option value="snow">data-i18n="snowy">Snowy</option>
+                        <option value="normal" data-i18n="normal">Normal</option>
+                        <option value="mountains" data-i18n="mountains">Mountains</option>
+                        <option value="flat" data-i18n="flat">Flat</option>
+                        <option value="islands" data-i18n="islands">Islands</option>
+                        <option value="desert" data-i18n="desert">Desert</option>
+                        <option value="snow" data-i18n="snowy">Snowy</option>
                     </select></div>
                 <div class="option"><label for="seed" data-i18n="world_seed">World Seed</label>
                     <div class="seed-row"><input id="seed" type="number" placeholder="Random" data-i18n-placeholder="random"><button id="randomSeed"
@@ -3713,14 +3713,14 @@ body.in-game-ui #inGameShadersButton{display:block}
                         class="range-value">4</span></label><input id="sensitivity" type="range" min="1" max="10"
                     value="4" style="width:100%"></div>
             <div class="option"><label for="renderDistance" data-i18n="render_distance">Render Distance</label><select id="renderDistance">
-                    <option value="35">data-i18n="low">Low</option>
-                    <option value="55" selected>data-i18n="medium">Medium</option>
-                    <option value="75">data-i18n="high">High</option>
+                    <option value="35" data-i18n="low">Low</option>
+                    <option value="55" selected data-i18n="medium">Medium</option>
+                    <option value="75" data-i18n="high">High</option>
                 </select></div>
             <div class="option"><label for="graphicsQuality" data-i18n="graphics_quality">Graphics Quality</label><select id="graphicsQuality">
-                    <option value="low">data-i18n="low">Low</option>
-                    <option value="medium" selected>data-i18n="medium">Medium</option>
-                    <option value="high">data-i18n="high">High</option>
+                    <option value="low" data-i18n="low">Low</option>
+                    <option value="medium" selected data-i18n="medium">Medium</option>
+                    <option value="high" data-i18n="high">High</option>
                 </select></div>
             <div class="option"><label for="brightness" data-i18n="brightness">Brightness <span id="brightnessValue"
                         class="range-value">100%</span></label><input id="brightness" type="range" min="70" max="130"
@@ -3729,16 +3729,16 @@ body.in-game-ui #inGameShadersButton{display:block}
                         class="range-value">100%</span></label><input id="uiScale" type="range" min="80" max="130"
                     value="100" style="width:100%"></div>
             <div class="option"><label for="invertY" data-i18n="invert_look">Invert Look</label><select id="invertY">
-                    <option value="off" selected>data-i18n="off">Off</option>
-                    <option value="on">data-i18n="on">On</option>
+                    <option value="off" selected data-i18n="off">Off</option>
+                    <option value="on" data-i18n="on">On</option>
                 </select></div>
             <div class="option"><label for="autoSave" data-i18n="auto_save">Auto Save</label><select id="autoSave">
-                    <option value="on" selected>data-i18n="on">On</option>
-                    <option value="off">data-i18n="off">Off</option>
+                    <option value="on" selected data-i18n="on">On</option>
+                    <option value="off" data-i18n="off">Off</option>
                 </select></div>
             <div class="option"><label for="showHelp" data-i18n="in_game_help">In-game Help</label><select id="showHelp">
-                    <option value="on" selected>data-i18n="show">Show</option>
-                    <option value="off">data-i18n="hide">Hide</option>
+                    <option value="on" selected data-i18n="show">Show</option>
+                    <option value="off" data-i18n="hide">Hide</option>
                 </select></div>
             <button id="resetSettingsButton" class="button" type="button" data-i18n="reset_settings">RESET SETTINGS</button><button
                 id="backSettingsButton" class="button primary" type="button" data-i18n="done">DONE</button>
@@ -3869,7 +3869,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="inGameShadersPanel" class="hidden" role="dialog" aria-modal="false" aria-labelledby="inGameShadersTitle">
       <div class="shader-panel-head"><h2 id="inGameShadersTitle" data-i18n="graphics_shaders">Graphics &amp; Shaders</h2><button id="closeShadersButton" type="button" aria-label="Close shader settings">×</button></div>
       <p class="shader-panel-subtitle" data-i18n="shader_subtitle">Adjust the look and performance of your world.</p>
-      <div class="option"><label for="brShaderQuality" data-i18n="shader_quality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium">data-i18n="balanced">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
+      <div class="option"><label for="brShaderQuality" data-i18n="shader_quality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium" data-i18n="balanced">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
       <div class="option"><label><input id="brShaderBloom" type="checkbox" checked> <span data-i18n="bloom_natural_light">Bloom &amp; natural light glow</span></label></div>
       <div class="option"><label><input id="brShaderVignette" type="checkbox" checked> <span data-i18n="cinematic_vignette">Cinematic lens shading</span></label></div>
       <div class="shader-section-title" data-i18n="lighting_color">LIGHTING &amp; COLOR</div>
