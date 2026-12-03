@@ -3569,12 +3569,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             <div class="tg-grid">
                 <section class="tg-section">
                     <h3 data-i18n="terrain_preset">Terrain Preset</h3>
-                    <div class="tg-presets"><button class="tg-preset selected" data-terrain="normal" type="button">🌿
-                            Normal</button><button class="tg-preset" data-terrain="mountains" type="button">⛰
-                            Mountains</button><button class="tg-preset" data-terrain="flat" type="button">▰
-                            Flat</button><button class="tg-preset" data-terrain="islands" type="button">🏝
-                            Islands</button><button class="tg-preset" data-terrain="desert" type="button">🏜
-                            Desert</button><button class="tg-preset" data-terrain="snow" type="button">❄ Snow</button>
+                    <div class="tg-presets"><button class="tg-preset selected" data-terrain="normal" type="button">🌿 <span data-i18n="normal">Normal</span></button><button class="tg-preset" data-terrain="mountains" type="button">⛰ <span data-i18n="mountains">Mountains</span></button><button class="tg-preset" data-terrain="flat" type="button">▰ <span data-i18n="flat">Flat</span></button><button class="tg-preset" data-terrain="islands" type="button">🏝 <span data-i18n="islands">Islands</span></button><button class="tg-preset" data-terrain="desert" type="button">🏜 <span data-i18n="desert">Desert</span></button><button class="tg-preset" data-terrain="snow" type="button">❄ <span data-i18n="snowy">Snow</span></button>
                     </div>
                     <div class="tg-field"><label for="tgSeed" data-i18n="seed">Seed</label><input id="tgSeed" type="number" value="1"
                             step="1"></div>
@@ -3796,7 +3791,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             <div id="hungerText" class="survival-text">20 / 20</div>
         </div>
     </div>
-    <div id="worldTime" class="world-time">☀ Day 12:00</div>
+    <div id="worldTime" class="world-time">☀ <span data-i18n="day_label">Day</span> 12:00</div>
     <div id="crosshair">+</div>
     <div id="status" data-i18n="blockcraft_survival">Blockcraft Survival</div>
     <div id="hotbar"></div>
@@ -3853,14 +3848,14 @@ body.in-game-ui #inGameShadersButton{display:block}
         <div class="pc-controls-card">
             <div class="pc-controls-title" data-i18n="pc_controls">PC Controls</div>
             <div class="pc-control-grid">
-                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
-                <span><kbd>Mouse</kbd> Look</span>
-                <span><kbd>Space</kbd> Jump</span>
-                <span><kbd>Shift</kbd> Sprint</span>
-                <span><kbd>LMB</kbd> Break / Attack</span>
-                <span><kbd>RMB</kbd> Place Block</span>
-                <span><kbd>1–4</kbd> Hotbar</span>
-                <span><kbd>Esc</kbd> Pause / Unlock Mouse</span>
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span data-i18n="move">Move</span></span>
+                <span><kbd>Mouse</kbd> <span data-i18n="look">Look</span></span>
+                <span><kbd>Space</kbd> <span data-i18n="jump">Jump</span></span>
+                <span><kbd>Shift</kbd> <span data-i18n="sprint">Sprint</span></span>
+                <span><kbd>LMB</kbd> <span data-i18n="break_attack">Break / Attack</span></span>
+                <span><kbd>RMB</kbd> <span data-i18n="place_block">Place Block</span></span>
+                <span><kbd>1–4</kbd> <span data-i18n="hotbar">Hotbar</span></span>
+                <span><kbd>Esc</kbd> <span data-i18n="pause_unlock_mouse">Pause / Unlock Mouse</span></span>
             </div>
         </div>
     </div>
@@ -4203,6 +4198,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             const count = 1 + mp.remotePlayers.size;
             mpEls.players.textContent = `${tr("players_count", "Players")}: ${count}`;
         }
+        updateMPPlayers();
         function openPanel(id) {
             ["chatPanel", "emotesPanel", "ingameOptionsPanel", "multiplayerPanel"].forEach(x => $("#" + x).classList.toggle("hidden", x !== id));
         }
