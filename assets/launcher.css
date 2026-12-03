@@ -3392,3 +3392,39 @@ html.vf-beta-scanlines body::after{content:"";position:fixed;inset:0;z-index:999
 .vf-dashboard-metric small{color:#8297b6;font-size:8px;font-weight:850;letter-spacing:.13em}
 @media(max-width:760px){.vf-dashboard-hero{align-items:flex-start}.vf-dashboard-actions{width:100%;max-width:none}.vf-dashboard-link{flex:1 1 calc(50% - 8px)}.vf-dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{padding-bottom:max(6px,env(safe-area-inset-bottom))}.launcher-view{padding-bottom:124px}}
 @media(max-width:380px){.vf-dashboard-metric{padding:11px}.vf-dashboard-metric strong{font-size:17px}.vf-dashboard-link{font-size:10px;padding-inline:8px}}
+
+
+/* VOIDFORGE GAME LIBRARY POLISH */
+.vf-recent-section{margin:0 0 22px}
+.vf-recent-heading{margin:0 0 10px;color:#eaf3ff;font-size:15px;font-weight:850;letter-spacing:-.02em}
+.vf-recent-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vf-recent-game{display:flex;align-items:center;gap:10px;min-width:0;padding:11px;border:1px solid rgba(126,185,255,.17);border-radius:14px;background:linear-gradient(145deg,rgba(17,34,58,.92),rgba(8,17,31,.96));color:#eef6ff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.vf-recent-game:hover,.vf-recent-game:focus-visible{transform:translateY(-2px);border-color:rgba(117,221,255,.5);outline:none;background:linear-gradient(145deg,rgba(24,52,82,.96),rgba(10,21,39,.98))}
+.vf-recent-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid rgba(117,221,255,.25);border-radius:11px;background:linear-gradient(145deg,#183d5c,#192340);color:#9ce8ff;font-size:17px;font-weight:900}
+.vf-recent-copy{display:grid;min-width:0;gap:3px;flex:1}
+.vf-recent-copy strong{overflow:hidden;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.vf-recent-copy small{color:#8ea5c4;font-size:9px}
+.vf-recent-play{color:#80ddff;font-size:12px}
+.vf-recent-empty{margin:0;padding:12px 14px;border:1px dashed rgba(126,185,255,.2);border-radius:13px;color:#8da3c1;font-size:11px}
+.game-card{overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.game-card:hover{transform:translateY(-4px);border-color:rgba(117,221,255,.35);box-shadow:0 16px 38px rgba(0,0,0,.24)}
+.game-card:focus-visible{outline:2px solid #75ddff;outline-offset:3px}
+.game-card-image{position:relative;overflow:hidden}
+.game-card-image>img{transition:transform .35s ease}
+.game-card:hover .game-card-image>img{transform:scale(1.035)}
+.vf-game-badges{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 64px);pointer-events:none}
+.vf-game-status-pill,.vf-game-recent-pill{display:inline-flex;align-items:center;min-height:23px;padding:4px 8px;border:1px solid rgba(195,225,255,.22);border-radius:99px;background:rgba(5,13,25,.78);backdrop-filter:blur(12px);color:#dcecff;font-size:8px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.vf-game-recent-pill{border-color:rgba(117,221,255,.4);background:rgba(21,83,112,.82);color:#b9efff}
+.vf-game-favorite{z-index:3;backdrop-filter:blur(12px)}
+.game-card-content{display:flex;flex-direction:column;min-height:190px}
+.game-card-footer{margin-top:auto}
+.play-game{min-height:40px;transition:transform .16s,filter .16s}
+.play-game:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.vf-library-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:12px;border:1px solid rgba(126,185,255,.12);border-radius:14px;background:rgba(9,18,33,.58)}
+.vf-library-count{margin-right:auto;color:#8edfff;font-size:11px;font-weight:850}
+.vf-library-field{display:grid;gap:4px;color:#90a5c1;font-size:9px;font-weight:800}
+.vf-library-field select,.vf-library-clear{min-height:36px;border:1px solid rgba(142,190,255,.18);border-radius:9px;background:#0d1b30;color:#e5f0ff;padding:7px 10px;font:inherit;font-size:10px}
+.vf-library-favorites{display:flex;align-items:center;gap:6px;min-height:36px;color:#b8c9df;font-size:10px}
+.vf-library-clear{cursor:pointer}
+@media(max-width:850px){.vf-recent-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vf-recent-games{grid-template-columns:1fr}.vf-recent-game{min-height:58px}.vf-library-tools{align-items:stretch}.vf-library-count{width:100%}.vf-library-field{flex:1 1 42%}.vf-library-field select{width:100%}.vf-library-favorites{flex:1}.vf-library-clear{align-self:end}}
