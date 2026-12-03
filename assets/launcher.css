@@ -3538,3 +3538,59 @@ button:disabled{opacity:.55;cursor:not-allowed}::selection{background:rgba(114,2
   line-height: 1.2;
   letter-spacing: .045em;
 }
+
+
+/* =========================================================
+   MOVING BLURRED CIRCLE BACKGROUND
+   ========================================================= */
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --ambient-x: 0px;
+  --ambient-y: 0px;
+}
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: clamp(260px, 42vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(clamp(55px, 8vw, 115px));
+  opacity: .42;
+  will-change: transform;
+  transition: transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.app-shell::before {
+  top: -18%;
+  left: 18%;
+  background: radial-gradient(circle, rgba(47,151,255,.62) 0%, rgba(47,151,255,.18) 42%, transparent 72%);
+  transform: translate3d(var(--ambient-x), var(--ambient-y), 0);
+  animation: vf-ambient-float-a 19s ease-in-out infinite alternate;
+}
+.app-shell::after {
+  right: -12%;
+  bottom: -28%;
+  background: radial-gradient(circle, rgba(133,89,255,.55) 0%, rgba(52,192,218,.18) 44%, transparent 73%);
+  transform: translate3d(calc(var(--ambient-x) * -.65), calc(var(--ambient-y) * -.65), 0);
+  animation: vf-ambient-float-b 24s ease-in-out infinite alternate;
+}
+.app-shell > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes vf-ambient-float-a {
+  from { margin-left: -2%; margin-top: -1%; }
+  to { margin-left: 7%; margin-top: 6%; }
+}
+@keyframes vf-ambient-float-b {
+  from { margin-right: -1%; margin-bottom: -2%; }
+  to { margin-right: 8%; margin-bottom: 5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before,
+  .app-shell::after { animation: none; transition: none; }
+}
