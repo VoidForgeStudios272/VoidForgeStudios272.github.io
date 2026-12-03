@@ -3562,7 +3562,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             <div class="tg-header">
                 <div>
                     <h2 class="tg-title" data-i18n="terrain_generator">Terrain Generator</h2>
-                    <p class="tg-subtitle">Design mountains, plains, islands, deserts and snow worlds. Chunks stream in
+                    <p class="tg-subtitle" data-i18n="terrain_subtitle">Design mountains, plains, islands, deserts and snow worlds. Chunks stream in
                         around you as you explore.</p>
                 </div><button id="tgClose" class="tg-close" type="button">✕</button>
             </div>
@@ -3652,7 +3652,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="registerMenu" class="screen hidden">
         <div class="panel auth-panel">
             <h2 data-i18n="register_title">Register</h2>
-            <p class="menu-note">Create your Blockcraft account and choose an available username.</p>
+            <p class="menu-note" data-i18n="register_description">Create your Blockcraft account and choose an available username.</p>
             <div class="option"><label for="regUsername" data-i18n="username">Username</label><input id="regUsername" type="text"
                     autocomplete="username" maxlength="16" placeholder="Choose a unique username" data-i18n-placeholder="username_placeholder"><small
                     id="regUsernameStatus" class="menu-note"></small></div>
@@ -3668,7 +3668,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="loginMenu" class="screen hidden">
         <div class="panel auth-panel">
             <h2 data-i18n="login_title">Login</h2>
-            <p class="menu-note">Sign in with your email or your Blockcraft username.</p>
+            <p class="menu-note" data-i18n="login_description">Sign in with your email or your Blockcraft username.</p>
             <div class="option"><label for="loginIdentity" data-i18n="email_or_username">Email or Username</label><input id="loginIdentity"
                     type="text" autocomplete="username" placeholder="you@example.com or Username" data-i18n-placeholder="email_username_placeholder"></div>
             <div class="option"><label for="loginPassword" data-i18n="password">Password</label><input id="loginPassword" type="password"
@@ -3747,7 +3747,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="realmsMenu" class="screen hidden">
         <div class="panel">
             <h2 data-i18n="realms">Realms</h2>
-            <div class="menu-note">Play with friends using Blockcraft's peer-to-peer multiplayer. Multiplayer opens only
+            <div class="menu-note" data-i18n="realms_description">Play with friends using Blockcraft's peer-to-peer multiplayer. Multiplayer opens only
                 when you enter a world.</div><button id="openRealmsButton" class="button" type="button" data-i18n="open_multiplayer">OPEN
                 MULTIPLAYER</button><button id="backRealmsButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
@@ -3798,10 +3798,9 @@ body.in-game-ui #inGameShadersButton{display:block}
     </div>
     <div id="worldTime" class="world-time">☀ Day 12:00</div>
     <div id="crosshair">+</div>
-    <div id="status">Blockcraft Survival</div>
+    <div id="status" data-i18n="blockcraft_survival">Blockcraft Survival</div>
     <div id="hotbar"></div>
-    <div id="help"><b>Blockcraft Survival</b><br>Click to play · WASD move · Space jump<br>Shift sprint · Left click attack / mine ·
-        Right click place<br>1–5 select block · R eat food · Mine blocks to collect them · Night brings zombies · Esc unlock</div>
+    <div id="help"><b data-i18n="blockcraft_survival">Blockcraft Survival</b><br><span data-i18n="help_click_to_play">Click to play</span> · WASD <span data-i18n="move">move</span> · Space <span data-i18n="jump">jump</span><br>Shift <span data-i18n="sprint">sprint</span> · <span data-i18n="left_click_attack">Left click attack / mine</span> · <span data-i18n="right_click_place">Right click place</span><br>1–5 <span data-i18n="select_block">select block</span> · R <span data-i18n="eat">eat food</span> · <span data-i18n="mine_collect">Mine blocks to collect them</span> · <span data-i18n="night_zombies">Night brings zombies</span> · Esc <span data-i18n="unlock_mouse">unlock mouse</span></div>
     <div id="deathOverlay">
         <div class="death-card">
             <div class="death-title" data-i18n="you_died">YOU DIED</div>
