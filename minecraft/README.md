@@ -357,3 +357,17 @@ When deploying to GitHub Pages or another static host, make sure JavaScript, CSS
 v0.6 includes a resource-based survival loop: blocks must be mined before they can be placed, animals and zombies drop food, food restores hunger, and world saves preserve inventory and survival stats.
 
 More features may be added in future versions.
+
+
+## Languages
+
+Blockcraft includes YAML language packs in `assets/lang/`:
+
+- English (`en.yml`)
+- German (`de.yml`)
+- French (`fr.yml`)
+- Spanish (`es.yml`)
+
+Choose a language from **Settings → Language**. The selection is saved locally and applies to menus, settings, world generation, account forms, multiplayer, chat, controls, shader options, loading messages, survival notifications, and item names. The language packs are cached for offline use.
+
+See [assets/lang/README.md](../assets/lang/README.md) for translation conventions and instructions for adding another language.
