@@ -2191,7 +2191,7 @@
         }
 
         #mainMenu:after {
-            content: "CLIENT BUILD 0.5";
+            content: "BLOCKCRAFT SURVIVAL · V0.6";
             position: absolute;
             left: 24px;
             bottom: 20px;
@@ -3797,7 +3797,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="crosshair">+</div>
     <div id="status">Blockcraft Survival</div>
     <div id="hotbar"></div>
-    <div id="help"><b>Blockcraft Survival</b><br>Click to play · WASD move · Space jump<br>Shift sprint · Left click break ·
+    <div id="help"><b>Blockcraft Survival</b><br>Click to play · WASD move · Space jump<br>Shift sprint · Left click attack / mine ·
         Right click place<br>1–5 select block · R eat food · Mine blocks to collect them · Night brings zombies · Esc unlock</div>
     <div id="deathOverlay">
         <div class="death-card">
@@ -4586,7 +4586,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         function animate(now) { requestAnimationFrame(animate); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; for (const material of materialCache.values()) if (material.userData.waterUniforms) material.userData.waterUniforms.uTime.value += dt; updatePlayer(dt); updateSurvival(dt); updateDayNight(dt); updateChunkStreaming(dt); updateMobSpawning(dt); updateMobs(dt); updateMultiplayer(dt); updateRemoteVisuals(dt); frameCounter++; if (frameCounter % 30 === 0) status.textContent = world.size ? `Blockcraft · HP ${Math.ceil(survival.health)} · Food ${Math.floor(survival.hunger)} · Meat ${inventory.raw_meat} · Rotten ${inventory.rotten_flesh} · Mobs ${mobs.length}` : "Blockcraft Survival"; adaptiveQuality(dt); if (gameActive && gameSettings.autoSave === "on" && frameCounter % 300 === 0) queueWorldSave(); if (postFX) postFX.render(dt); else renderer.render(scene, camera) }
         camera.fov = 75; camera.updateProjectionMatrix(); scene.fog.near = 19.8; scene.fog.far = 55; updateSurvivalHud(); updateTerrainPreview(); handleResize(); startGame(); requestAnimationFrame(animate);
     </script>
-    <div id="clientModeBadge" aria-hidden="true">CLIENT MODE · QUICK START</div>
+    <div id="clientModeBadge" aria-hidden="true">SURVIVAL MODE · V0.6</div>
 <script id="voidforge-studio-profile">window.addEventListener('voidforge:game-settings-change',event=>{const q=event.detail?.settings||{};const map={fov:'fov',sensitivity:'sensitivity',renderDistance:'renderDistance',graphicsQuality:'graphicsQuality',brightness:'brightness',uiScale:'uiScale',invertY:'invertY',autoSave:'autoSave',showHelp:'showHelp'};Object.entries(map).forEach(([key,id])=>{if(q[key]===undefined)return;const input=document.getElementById(id);if(!input)return;input.value=key==='invertY'||key==='autoSave'||key==='showHelp'?(q[key]===true?'on':q[key]===false?'off':q[key]):String(q[key]);input.dispatchEvent(new Event(input.type==='range'?'input':'change',{bubbles:true}));});});</script></body>
 
 </html>
