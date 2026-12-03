@@ -1,0 +1,14 @@
+/* VoidForge Arcade universal polish — all same-origin game windows */
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+html{background:#090d16;color-scheme:dark}
+body{color:#eef2ff;accent-color:#9485ff}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:transform .16s ease,filter .16s ease,border-color .16s ease,background .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a99cff;outline-offset:3px}
+button:active{transform:translateY(1px) scale(.985)}
+button:disabled{opacity:.45;cursor:not-allowed}
+canvas{max-width:100%;touch-action:manipulation}
+img,canvas,video{max-width:100%}
+[role=dialog],[class*=modal],[class*=panel],[class*=menu],[class*=overlay],[class*=hud]{backdrop-filter:blur(14px)}
+@media(max-width:640px){body{max-width:100%;overflow-x:hidden}button{min-height:40px}input,select,textarea{max-width:100%;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
