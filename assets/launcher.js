@@ -1618,6 +1618,7 @@
           if (currentGame && gameFrame.contentWindow) {
             latestGameFps=null; latestGameSize=""; gameSessionStartedAt=Date.now(); updateGameStatsOverlay();
             applyGameShaders();
+            applyGameVisualTheme();
             try {
               const gameDocument = gameFrame.contentDocument;
               if (gameDocument && !gameDocument.querySelector("[data-voidforge-settings-bridge]")) {
@@ -2191,7 +2192,7 @@
   const BETA_STORAGE_KEY = "voidforgeBetaLabV1";
 
   function readBetaSettings() {
-    const defaults = { channel: "beta", glow: true, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, accent: "blue" };
+    const defaults = { channel: "beta", glow: true, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, accent: "blue" };
     try {
       return { ...defaults, ...(JSON.parse(localStorage.getItem(BETA_STORAGE_KEY) || "{}")) };
     } catch {
@@ -2213,6 +2214,26 @@
     document.documentElement.classList.toggle("vf-beta-list-mode", !!settings.listMode);
     document.documentElement.classList.toggle("vf-beta-scanlines", !!settings.scanlines);
     document.documentElement.dataset.vfBetaAccent = ["blue","violet","mint","rose"].includes(settings.accent) ? settings.accent : "blue";
+    const linkId = "vf-professional-redesign";
+    let link = document.getElementById(linkId);
+    if (settings.professionalRedesign) {
+      if (!link) { link = document.createElement("link"); link.id = linkId; link.rel = "stylesheet"; link.href = new URL("assets/professional-redesign.css?v=2", window.location.href).href; document.head.appendChild(link); }
+    } else { link?.remove(); }
+    applyGameVisualTheme();
+  }
+
+  function applyGameVisualTheme() {
+    if (!gameFrame?.contentDocument || !currentGame) return;
+    try {
+      const doc = gameFrame.contentDocument;
+      if (!doc.getElementById("vf-arcade-clean-theme")) {
+        const clean = doc.createElement("link"); clean.id = "vf-arcade-clean-theme"; clean.rel = "stylesheet"; clean.href = new URL("assets/arcade-clean.css?v=1", window.location.href).href; (doc.head || doc.documentElement).appendChild(clean);
+      }
+      const enabled = !!readBetaSettings().professionalRedesign;
+      let pro = doc.getElementById("vf-arcade-professional-theme");
+      if (enabled && !pro) { pro = doc.createElement("link"); pro.id = "vf-arcade-professional-theme"; pro.rel = "stylesheet"; pro.href = new URL("assets/arcade-professional.css?v=1", window.location.href).href; (doc.head || doc.documentElement).appendChild(pro); }
+      else if (!enabled) pro?.remove();
+    } catch (error) { console.warn("[VoidForge] Could not apply game visual theme:", error); }
   }
 
   function renderBetaView(root) {
@@ -2237,7 +2258,8 @@
       { key: "debug", title: "Developer HUD", desc: "Shows a small live diagnostics panel while the Beta Lab is open.", tag: "DEV TOOL" },
       { key: "reduceMotion", title: "Motion-safe mode", desc: "Tests a calmer interface with most launcher animations disabled.", tag: "ACCESSIBILITY" },
       { key: "listMode", title: "Library list layout", desc: "Previews a dense single-column layout for game cards.", tag: "LAYOUT PREVIEW" },
-      { key: "scanlines", title: "Retro display effect", desc: "Adds a subtle CRT-inspired overlay to the launcher background.", tag: "VISUAL PREVIEW" }
+      { key: "scanlines", title: "Retro display effect", desc: "Adds a subtle CRT-inspired overlay to the launcher background.", tag: "VISUAL PREVIEW" },
+      { key: "professionalRedesign", title: "Professional redesign", desc: "Opt in to the premium VoidForge visual system across the launcher and every game, including custom games. Your normal design stays unchanged when this is off.", tag: "FULL EXPERIENCE" }
     ];
     experiments.forEach(item => {
       const card = createElement("article", "beta-experiment-card");
@@ -2330,7 +2352,7 @@
     });
     reset.addEventListener("click", () => {
       try { localStorage.removeItem(BETA_STORAGE_KEY); } catch {}
-      saveBetaSettings({ channel: "beta", glow: false, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, accent: "blue" });
+      saveBetaSettings({ channel: "beta", glow: false, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, accent: "blue" });
       showToast("Beta experiments reset.");
       renderBetaView(root);
     });
