@@ -72,6 +72,7 @@ titles.forEach(t=>{const card=document.createElement("article");card.className="
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(btn.dataset.tab+"View").classList.add("active");if(btn.dataset.tab==="titles")renderTitles();}));
 function close(){ $("modal").classList.remove("show");}
 $("closeModal").addEventListener("click",close);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+window.addEventListener("storage",e=>{if(e.key===KEY){try{state={coins:0,claimed:[],titles:[],items:[],equipped:"",...JSON.parse(e.newValue||"{}")};}catch{state={coins:0,claimed:[],titles:[],items:[],equipped:""};}for(const k of ["claimed","titles","items"])if(!Array.isArray(state[k]))state[k]=[];updateStats();renderCalendar();renderTitles();}});
 updateStats();renderCalendar();renderTitles();
 })();
 </script></body></html>
