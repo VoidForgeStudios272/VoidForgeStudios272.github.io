@@ -3593,10 +3593,10 @@ body.in-game-ui #inGameShadersButton{display:block}
                                 id="tgWaterValue">5</span></label><input id="tgWater" type="range" min="0" max="15"
                             value="5"></div>
                     <div class="tg-checks"><label class="tg-check"><input id="tgTrees" type="checkbox"
-                                checked>Trees</label><label class="tg-check"><input id="tgWaterEnabled" type="checkbox"
-                                checked>Water</label><label class="tg-check"><input id="tgCaves"
-                                type="checkbox">Caves</label><label class="tg-check"><input id="tgIslands"
-                                type="checkbox">Extra islands</label></div>
+                                checked><span data-i18n="trees">Trees</span></label><label class="tg-check"><input id="tgWaterEnabled" type="checkbox"
+                                checked><span data-i18n="water">Water</span></label><label class="tg-check"><input id="tgCaves"
+                                type="checkbox"><span data-i18n="caves">Caves</span></label><label class="tg-check"><input id="tgIslands"
+                                type="checkbox"><span data-i18n="extra_islands">Extra islands</span></label></div>
                 </section>
                 <section class="tg-section">
                     <h3 data-i18n="preview">Preview</h3>
@@ -3607,10 +3607,10 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <section class="tg-section">
                     <h3 data-i18n="quick_controls">Quick Controls</h3>
                     <div class="tg-field"><label for="tgWorldType" data-i18n="world_type">World Type</label><select id="tgWorldType">
-                            <option value="normal">Balanced</option>
-                            <option value="highlands">Highlands</option>
-                            <option value="lowlands">Lowlands</option>
-                            <option value="ocean">Ocean World</option>
+                            <option value="normal"><span data-i18n="balanced">Balanced</span></option>
+                            <option value="highlands"><span data-i18n="highlands">Highlands</span></option>
+                            <option value="lowlands"><span data-i18n="lowlands">Lowlands</span></option>
+                            <option value="ocean"><span data-i18n="ocean_world">Ocean World</span></option>
                         </select></div><button id="tgRandomSeed" class="tg-actions" type="button"
                         style="width:100%;justify-content:center" data-i18n="random_seed">🎲 Random Seed</button>
                 </section>
@@ -3687,12 +3687,12 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <div class="option"><label for="worldName" data-i18n="world_name">World Name</label><input id="worldName" type="text"
                         value="My World" maxlength="32" data-i18n-placeholder="my_world"></div>
                 <div class="option"><label for="terrainType" data-i18n="terrain">Terrain</label><select id="terrainType">
-                        <option value="normal">Normal</option>
-                        <option value="mountains">Mountains</option>
-                        <option value="flat">Flat</option>
-                        <option value="islands">Islands</option>
-                        <option value="desert">Desert</option>
-                        <option value="snow">Snowy</option>
+                        <option value="normal"><span data-i18n="normal">Normal</span></option>
+                        <option value="mountains"><span data-i18n="mountains">Mountains</span></option>
+                        <option value="flat"><span data-i18n="flat">Flat</span></option>
+                        <option value="islands"><span data-i18n="islands">Islands</span></option>
+                        <option value="desert"><span data-i18n="desert">Desert</span></option>
+                        <option value="snow"><span data-i18n="snowy">Snowy</span></option>
                     </select></div>
                 <div class="option"><label for="seed" data-i18n="world_seed">World Seed</label>
                     <div class="seed-row"><input id="seed" type="number" placeholder="Random" data-i18n-placeholder="random"><button id="randomSeed"
@@ -3713,14 +3713,14 @@ body.in-game-ui #inGameShadersButton{display:block}
                         class="range-value">4</span></label><input id="sensitivity" type="range" min="1" max="10"
                     value="4" style="width:100%"></div>
             <div class="option"><label for="renderDistance" data-i18n="render_distance">Render Distance</label><select id="renderDistance">
-                    <option value="35">Low</option>
-                    <option value="55" selected>Medium</option>
-                    <option value="75">High</option>
+                    <option value="35"><span data-i18n="low">Low</span></option>
+                    <option value="55" selected><span data-i18n="medium">Medium</span></option>
+                    <option value="75"><span data-i18n="high">High</span></option>
                 </select></div>
             <div class="option"><label for="graphicsQuality" data-i18n="graphics_quality">Graphics Quality</label><select id="graphicsQuality">
-                    <option value="low">Low</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="high">High</option>
+                    <option value="low"><span data-i18n="low">Low</span></option>
+                    <option value="medium" selected><span data-i18n="medium">Medium</span></option>
+                    <option value="high"><span data-i18n="high">High</span></option>
                 </select></div>
             <div class="option"><label for="brightness" data-i18n="brightness">Brightness <span id="brightnessValue"
                         class="range-value">100%</span></label><input id="brightness" type="range" min="70" max="130"
@@ -3729,16 +3729,16 @@ body.in-game-ui #inGameShadersButton{display:block}
                         class="range-value">100%</span></label><input id="uiScale" type="range" min="80" max="130"
                     value="100" style="width:100%"></div>
             <div class="option"><label for="invertY" data-i18n="invert_look">Invert Look</label><select id="invertY">
-                    <option value="off" selected>Off</option>
-                    <option value="on">On</option>
+                    <option value="off" selected><span data-i18n="off">Off</span></option>
+                    <option value="on"><span data-i18n="on">On</span></option>
                 </select></div>
             <div class="option"><label for="autoSave" data-i18n="auto_save">Auto Save</label><select id="autoSave">
-                    <option value="on" selected>On</option>
-                    <option value="off">Off</option>
+                    <option value="on" selected><span data-i18n="on">On</span></option>
+                    <option value="off"><span data-i18n="off">Off</span></option>
                 </select></div>
             <div class="option"><label for="showHelp" data-i18n="in_game_help">In-game Help</label><select id="showHelp">
-                    <option value="on" selected>Show</option>
-                    <option value="off">Hide</option>
+                    <option value="on" selected><span data-i18n="show">Show</span></option>
+                    <option value="off"><span data-i18n="hide">Hide</span></option>
                 </select></div>
             <button id="resetSettingsButton" class="button" type="button" data-i18n="reset_settings">RESET SETTINGS</button><button
                 id="backSettingsButton" class="button primary" type="button" data-i18n="done">DONE</button>
@@ -3755,21 +3755,21 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="marketplaceMenu" class="screen hidden">
         <div class="panel">
             <h2 data-i18n="marketplace">Marketplace</h2>
-            <div class="menu-note">The Blockcraft Marketplace is coming soon.</div><button id="backMarketplaceButton"
+            <div class="menu-note" data-i18n="marketplace_coming_soon">The Blockcraft Marketplace is coming soon.</div><button id="backMarketplaceButton"
                 class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="profileMenu" class="screen hidden">
         <div class="panel">
             <h2 data-i18n="profile">Profile</h2>
-            <div class="menu-note">Player profile<br><strong>Player</strong></div><button id="backProfileButton"
+            <div class="menu-note"><span data-i18n="player_profile">Player profile</span><br><strong>Player</strong></div><button id="backProfileButton"
                 class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="dressingRoomMenu" class="screen hidden">
         <div class="panel">
             <h2 data-i18n="dressing_room">Dressing Room</h2>
-            <div class="menu-note">Customize your Blockcraft character. More options are coming soon.</div><button
+            <div class="menu-note" data-i18n="dressing_description">Customize your Blockcraft character. More options are coming soon.</div><button
                 id="backDressingButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
@@ -3869,7 +3869,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="inGameShadersPanel" class="hidden" role="dialog" aria-modal="false" aria-labelledby="inGameShadersTitle">
       <div class="shader-panel-head"><h2 id="inGameShadersTitle" data-i18n="graphics_shaders">Graphics &amp; Shaders</h2><button id="closeShadersButton" type="button" aria-label="Close shader settings">×</button></div>
       <p class="shader-panel-subtitle" data-i18n="shader_subtitle">Adjust the look and performance of your world.</p>
-      <div class="option"><label for="brShaderQuality" data-i18n="shader_quality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
+      <div class="option"><label for="brShaderQuality" data-i18n="shader_quality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium"><span data-i18n="balanced">Balanced</span></option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
       <div class="option"><label><input id="brShaderBloom" type="checkbox" checked> <span data-i18n="bloom_natural_light">Bloom &amp; natural light glow</span></label></div>
       <div class="option"><label><input id="brShaderVignette" type="checkbox" checked> <span data-i18n="cinematic_vignette">Cinematic lens shading</span></label></div>
       <div class="shader-section-title" data-i18n="lighting_color">LIGHTING &amp; COLOR</div>
@@ -3997,15 +3997,16 @@ body.in-game-ui #inGameShadersButton{display:block}
         const dayNight = { time: 12 * 60, duration: 720, skyDay: new THREE.Color(0x87ceeb), skyNight: new THREE.Color(0x071327), fogDay: new THREE.Color(0x87ceeb), fogNight: new THREE.Color(0x0b1630) };
         const mobile = { x: 0, y: 0, jump: false, sprint: false };
         let activeTranslations = {};
+        function tr(key, fallback = "") { return Object.prototype.hasOwnProperty.call(activeTranslations, key) ? activeTranslations[key] : fallback; }
         async function applyLanguage(language) {
-            const code = ["en","de","fr","es"].includes(language) ? language : "en";
+            const code = ["en", "de", "fr", "es"].includes(language) ? language : "en";
             try {
-                const response = await fetch(`../assets/lang/${code}.yml`, { cache: "no-cache" });
+                const response = await fetch("../assets/lang/" + code + ".yml", { cache: "no-cache" });
                 if (!response.ok) throw new Error("Language file unavailable");
                 const parsed = {};
-                for (const line of (await response.text()).split(/\r?\n/)) {
-                    const match = line.match(/^([a-z0-9_]+):\s*"(.*)"\s*$/i);
-                    if (match) { try { parsed[match[1]] = JSON.parse(`"${match[2]}"`) } catch (_) { parsed[match[1]] = match[2] } }
+                for (const line of (await response.text()).split(/\\r?\\n/)) {
+                    const match = line.match(/^([a-z0-9_]+):\\s*("(?:[^"\\\\]|\\\\.)*")\\s*$/i);
+                    if (match) { try { parsed[match[1]] = JSON.parse(match[2]) } catch (_) { parsed[match[1]] = match[2].slice(1, -1) } }
                 }
                 activeTranslations = parsed;
             } catch (error) {
@@ -4014,12 +4015,15 @@ body.in-game-ui #inGameShadersButton{display:block}
             }
             document.documentElement.lang = code;
             document.querySelectorAll("[data-i18n]").forEach(node => {
-                const value = activeTranslations[node.dataset.i18n];
-                if (typeof value !== "string") return;
+                const value = tr(node.dataset.i18n, "");
+                if (!value) return;
                 const textNode = Array.from(node.childNodes).find(child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim());
                 if (textNode) textNode.nodeValue = value;
-                else node.textContent = value;
+                else if (!node.children.length) node.textContent = value;
             });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(node => { node.placeholder = tr(node.dataset.i18nPlaceholder, node.placeholder) });
+            document.querySelectorAll("[data-i18n-title]").forEach(node => { node.title = tr(node.dataset.i18nTitle, node.title) });
+            document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", tr(node.dataset.i18nAria, node.getAttribute("aria-label") || "")) });
         }
         function setLoading(p, t) { p = Math.max(0, Math.min(100, Number(p) || 0)); loadingProgress.style.width = p + "%"; loadingPercent.textContent = Math.round(p) + "%"; loadingText.textContent = t || ""; }
         function showError(m) { gameActive = false; resetInputs(); try { if (document.pointerLockElement) document.exitPointerLock() } catch (_) { } $("#errorMessage").textContent = String(m || "Unknown error"); loadingScreen.classList.add("hidden"); terrainGenerator.classList.remove("active"); document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden")); $("#errorScreen").style.display = "flex"; }
