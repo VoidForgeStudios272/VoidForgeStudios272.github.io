@@ -1,9 +1,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm");
+const fs = require("node:fs");
+const path = require("node:path");
 
 async function loadLuaToJS() {
-  const { LuaToJS } = await import("../assets/api/luatojs.js");
+  const source = fs.readFileSync(path.join(__dirname, "../assets/api/luatojs.js"), "utf8");
+  const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
+  const { LuaToJS } = await import(moduleUrl);
   return LuaToJS;
 }
 async function run(source) {
