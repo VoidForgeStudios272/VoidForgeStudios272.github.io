@@ -15,7 +15,7 @@ const LuaToJS = (() => {
       if(c!=="\\"){out+=c;continue;}
       const n=raw[++i];
       if(n===undefined)break;
-      const escapes={a:"\x07",b:"\\b",f:"\\f",n:"\\n",r:"\\r",t:"\\t",v:"\x0b","\\":"\\\\",'"':'"',"'":"'"}; 
+      const escapes={a:"\x07",b:"\${ch}",f:"\${ch}",n:"\${ch}",r:"\${ch}",t:"\${ch}",v:"\x0b","\\":"\\\\",'"':'"',"'":"'"}; 
       if(Object.prototype.hasOwnProperty.call(escapes,n)){out+=escapes[n];continue;}
       if(n==="z"){while(i+1<raw.length&&/\s/.test(raw[i+1]))i++;continue;}
       if(n==="x"&&/^[0-9a-fA-F]{2}$/.test(raw.slice(i+1,i+3))){out+=String.fromCharCode(parseInt(raw.slice(i+1,i+3),16));i+=2;continue;}
