@@ -165,4 +165,28 @@ const LuaToJS = (() => {
       this.need("}");return "__luaTable(["+fields.join(", ")+"])";
     }
   }
-  const runtime=
+  const runtime = [
+    "const __luaTable = (entries) => {",
+    "  const arr = entries.length && entries.every(([k]) => /^\\d+$/.test(String(k)));",
+    "  if (arr) { const a=[]; for (const [k,v] of entries) a[Number(k)-1]=v; return a; }",
+    "  const o=Object.create(null); for (const [k,v] of entries) o[k]=v; return o;",
+    "};",
+    "const __luaGet = (o,k) => o == null ? undefined : (Array.isArray(o) && Number.isInteger(Number(k)) ? o[Number(k)-1] : o[k]);",
+    "const __luaSet = (o,k,v) => { if(o==null)throw new TypeError('attempt to index nil');if(Array.isArray(o)&&Number.isInteger(Number(k)))o[Number(k)-1]=v;else o[k]=v;return v; };",
+    "const __luaLen = v => typeof v==='string'||Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.keys(v).length:0);",
+    "const __luaPairs = o => o==null?[]:(Array.isArray(o)?o.map((v,i)=>[i+1,v]):Object.entries(o));",
+    "const __luaIpairs = o => Array.isArray(o)?o.map((v,i)=>[i+1,v]):[];",
+    "const print = (...a) => console.log(...a);",
+    "const math = Math;",
+    "const string = {len:s=>String(s).length,lower:s=>String(s).toLowerCase(),upper:s=>String(s).toUpperCase(),sub:(s,a,b)=>String(s).slice(a-1,b)};",
+    "const table = {insert:(a,...x)=>x.length===1?a.push(x[0]):a.splice(x[0]-1,0,x[1]),remove:(a,p)=>a.splice((p||a.length)-1,1)[0],concat:(a,sep='',i=1,j=a.length)=>a.slice(i-1,j).join(sep)};"
+  ].join("\n");
+  function convert(source,options={}){
+    const parser=new Parser(tokenize(source));const body=parser.block();
+    return {code:(options.runtime===false?"":runtime)+"\n"+body+"\n",warnings:parser.warnings,features:["locals","functions","tables","conditionals","loops","expressions","calls"]};
+  }
+  return Object.freeze({convert,transpile:(source,options)=>convert(source,options).code,tokenize,version:"1.0.0"});
+})();
+if(typeof window!=="undefined")window.LuaToJS=LuaToJS;
+export {LuaToJS};
+export default LuaToJS;
