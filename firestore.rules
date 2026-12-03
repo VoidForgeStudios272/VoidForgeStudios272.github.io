@@ -117,6 +117,47 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/rooms/$(request.resource.data.roomId)).data.createdBy == request.auth.uid;
       allow update, delete: if false;
     }
+    match /playerProfiles/{uid} {
+      // Signed-in players can view public profile cards and the XP leaderboard.
+      allow get, list: if signedIn();
+      // Profile owners may edit identity fields and client-derived progress only.
+      // Currency, inventory IDs, roles and admin fields are intentionally excluded.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'displayName', 'bio', 'avatar', 'xp', 'level',
+          'titleCount', 'itemCount', 'adventDays', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 24
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 120
+        && request.resource.data.avatar is string
+        && request.resource.data.avatar.size() <= 8
+        && request.resource.data.xp is int && request.resource.data.xp >= 0
+        && request.resource.data.level is int && request.resource.data.level >= 1
+        && request.resource.data.titleCount is int && request.resource.data.titleCount >= 0
+        && request.resource.data.itemCount is int && request.resource.data.itemCount >= 0
+        && request.resource.data.adventDays is int && request.resource.data.adventDays >= 0;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'bio', 'avatar', 'xp', 'level',
+          'titleCount', 'itemCount', 'adventDays', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 24
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 120
+        && request.resource.data.avatar is string
+        && request.resource.data.avatar.size() <= 8
+        && request.resource.data.xp is int && request.resource.data.xp >= 0
+        && request.resource.data.level is int && request.resource.data.level >= 1
+        && request.resource.data.titleCount is int && request.resource.data.titleCount >= 0
+        && request.resource.data.itemCount is int && request.resource.data.itemCount >= 0
+        && request.resource.data.adventDays is int && request.resource.data.adventDays >= 0;
+      allow delete: if false;
+    }
     match /playerRewards/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
