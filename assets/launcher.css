@@ -3505,3 +3505,18 @@ button:disabled{opacity:.55;cursor:not-allowed}::selection{background:rgba(114,2
 .vf-command-empty{padding:18px;color:#8da2bf;text-align:center;font-size:12px}
 .vf-command-footer{display:flex;justify-content:space-between;gap:10px;padding:11px 17px;border-top:1px solid rgba(137,174,225,.12);color:#7188a8;font-size:9px}
 @media(max-width:600px){.vf-command-trigger{min-width:42px;padding:0 7px;font-size:9px}.vf-command-overlay{padding-top:9vh}}
+
+/* Compact the Available and Recently labels in the Games library */
+.games-view .game-status,
+.library-view .game-status,
+.game-status {
+  padding: 4px 7px;
+  font-size: 8px;
+  letter-spacing: .06em;
+}
+.vf-recent-heading {
+  font-size: 13px !important;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  margin-bottom: 9px;
+}
