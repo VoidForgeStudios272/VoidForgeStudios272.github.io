@@ -158,6 +158,30 @@ service cloud.firestore {
         && request.resource.data.adventDays is int && request.resource.data.adventDays >= 0;
       allow delete: if false;
     }
+    match /playerVault/{uid} {
+      // Private player-owned collection and reward snapshot.
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'coins', 'claimed', 'titles', 'items', 'equipped',
+          'equippedTitleName', 'updatedAt'
+        ])
+        && request.resource.data.coins is int
+        && request.resource.data.coins >= 0
+        && request.resource.data.coins <= 1000000000
+        && request.resource.data.claimed is list
+        && request.resource.data.claimed.size() <= 24
+        && request.resource.data.titles is list
+        && request.resource.data.titles.size() <= 300
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 300
+        && request.resource.data.equipped is string
+        && request.resource.data.equipped.size() <= 80
+        && request.resource.data.equippedTitleName is string
+        && request.resource.data.equippedTitleName.size() <= 32;
+      allow delete: if false;
+    }
     match /playerRewards/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
