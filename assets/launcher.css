@@ -3520,3 +3520,15 @@ button:disabled{opacity:.55;cursor:not-allowed}::selection{background:rgba(114,2
   letter-spacing: -.015em;
   margin-bottom: 9px;
 }
+
+/* Compact status badge inside each game card (for example: Available) */
+.game-card .game-card-header .game-status {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 3px 6px;
+  border-radius: 999px;
+  font-size: 7px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: .045em;
+}
