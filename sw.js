@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v12";
+const CACHE_NAME = "voidforge-shell-v13";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -15,7 +15,11 @@ const SHELL = [
   new URL("./assets/api/luatojs.js", self.registration.scope).href,
   new URL("./assets/api/playground.html", self.registration.scope).href,
   new URL("./games.json", self.registration.scope).href,
-  new URL("./manifest.json", self.registration.scope).href
+  new URL("./manifest.json", self.registration.scope).href,
+  new URL("./assets/lang/en.yml", self.registration.scope).href,
+  new URL("./assets/lang/de.yml", self.registration.scope).href,
+  new URL("./assets/lang/fr.yml", self.registration.scope).href,
+  new URL("./assets/lang/es.yml", self.registration.scope).href
 ];
 
 const SHELL_URLS = new Set(SHELL);
