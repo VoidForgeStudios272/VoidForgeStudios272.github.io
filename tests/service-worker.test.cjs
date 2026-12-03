@@ -19,7 +19,7 @@ test("every service-worker shell URL points to a real repository file", () => {
 
     assert.ok(
       fs.existsSync(path.join(ROOT, target)),
-      \`Missing service-worker shell asset: \${entry[1]} (\${target})\`
+      "Missing service-worker shell asset: " + entry[1] + " (" + target + ")"
     );
   }
 });
@@ -46,7 +46,7 @@ test("manifest icons resolve to real local assets", () => {
 
     assert.ok(
       fs.existsSync(path.join(ROOT, relativePath)),
-      \`Missing manifest icon: \${icon.src}\`
+      "Missing manifest icon: " + icon.src
     );
   }
 });
