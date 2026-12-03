@@ -17,18 +17,18 @@
   },
   {
     "id": "minecraft",
-    "name": "Minecraft",
-    "subtitle": "Voxel Sandbox",
+    "name": "Blockcraft",
+    "subtitle": "Survival Adventure • Voxel World",
     "entry": "minecraft",
     "version": "1.0.0",
     "platform": "Browser",
     "status": "Available",
     "tags": [
       "Voxel",
-      "3D",
-      "Sandbox"
+      "Survival",
+      "3D"
     ],
-    "description": "A browser-based Minecraft-style game."
+    "description": "A first-person voxel survival game. Gather blocks, hunt animals for food, survive hunger and hostile night mobs, and save your world."
   },
   {
     "id": "snake",

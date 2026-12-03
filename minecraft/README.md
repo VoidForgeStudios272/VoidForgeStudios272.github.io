@@ -1,14 +1,18 @@
-# BlockWorld v0.1
+# Blockcraft Survival
 
-A small Minecraft-style voxel game made with **HTML, CSS, JavaScript, and Three.js**.
+A browser-based voxel survival game built with **HTML, CSS, JavaScript, and Three.js**.
 
-BlockWorld is a browser-based voxel game featuring a generated world, terrain, trees, first-person movement, block breaking/placing, and a hotbar.
+Blockcraft is a first-person survival game with a generated voxel world, day/night cycle, hostile zombies, passive animals, health and hunger, resource gathering, food drops, and persistent worlds.
 
 ## Features
 
 * 🌍 Procedurally generated voxel world
 * 🌳 Basic terrain and trees
-* 🧱 Block breaking and placing
+* 🧱 Mine blocks to collect resources and spend those resources to build
+* 🍖 Hunt pigs and cows for raw meat; defeat zombies for rotten flesh
+* 🍗 Eat food with **R** to restore hunger
+* ❤️ Health, hunger, starvation damage, and natural regeneration
+* 🌙 Day/night cycle with hostile zombies after dark
 * 🎮 First-person controls
 * 🏃 Sprinting
 * 🦘 Jumping
@@ -281,9 +285,10 @@ http://localhost:8080
 | `Shift`     | Sprint              |
 | `Space`     | Jump                |
 | Mouse       | Look around         |
-| Left Click  | Break block         |
-| Right Click | Place block         |
-| `1` - `4`   | Select hotbar block |
+| Left Click  | Attack nearby mobs or mine blocks |
+| Right Click | Place a block (uses one from inventory) |
+| `1` - `5`   | Select hotbar block |
+| `R`         | Eat carried food |
 | `Esc`       | Unlock mouse        |
 
 ---
@@ -347,8 +352,8 @@ When deploying to GitHub Pages or another static host, make sure JavaScript, CSS
 
 # Version
 
-**BlockWorld v0.1**
+**Blockcraft Survival v0.6**
 
-v0.1 is intentionally a prototype. It includes a generated voxel world, basic terrain and trees, first-person movement, block breaking/placing, and a hotbar.
+v0.6 includes a resource-based survival loop: blocks must be mined before they can be placed, animals and zombies drop food, food restores hunger, and world saves preserve inventory and survival stats.
 
 More features may be added in future versions.
