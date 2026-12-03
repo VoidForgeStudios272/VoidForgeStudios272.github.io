@@ -43,6 +43,9 @@ jobs:
             echo "No JavaScript files found."
           fi
 
+      - name: Test LuaToJS transpiler
+        run: node --test tests/luatojs.test.cjs
+
       - name: Test VoidForge GPU Shader Engine
         run: node --test tests/voidforge-gpu-shaders.test.mjs
 

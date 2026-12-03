@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>LuaToJS Playground — VoidForge Studios</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#080d18;color:#e8eefb}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#18325c 0,transparent 42%),#080d18}
+    header,main{width:min(1120px,calc(100% - 32px));margin:auto}header{padding:34px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{font-weight:800;letter-spacing:.04em}.brand span{color:#7eb3ff}header a{color:#9fc4ff;text-decoration:none}
+    h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:-.04em}p{color:#a7b5cc;line-height:1.6}
+    .intro{margin-bottom:24px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    button,select{border:1px solid #304463;border-radius:10px;background:#14243b;color:#eaf2ff;padding:10px 14px;font:inherit;cursor:pointer}
+    button.primary{background:#2469ce;border-color:#3986f5}button:hover,select:hover{filter:brightness(1.15)}
+    .editors{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pane{min-width:0;border:1px solid #263a59;border-radius:14px;overflow:hidden;background:#0d1728}
+    .pane-head{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263a59;color:#cbd9ef;font-size:13px;font-weight:700}
+    textarea,pre{display:block;width:100%;min-height:360px;margin:0;padding:17px;border:0;resize:vertical;background:#0a1322;color:#dbe8ff;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2}
+    textarea:focus{outline:2px solid #4388ed;outline-offset:-2px}pre{color:#bfe2ca}
+    .status{min-height:24px;margin:12px 2px;color:#9eb0ca;font-size:13px}.status.error{color:#ff9b9b}.status.success{color:#9de4b5}
+    .note{padding:14px 16px;margin:18px 0 36px;border:1px solid #31425e;border-radius:12px;background:#101d31;color:#aebdd2;font-size:13px;line-height:1.6}
+    @media(max-width:760px){.editors{grid-template-columns:1fr}textarea,pre{min-height:260px}header{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">VOIDFORGE <span>STUDIOS</span></div><a href="../../index.html">← Back to launcher</a></header>
+  <main>
+    <section class="intro">
+      <h1>LuaToJS Playground</h1>
+      <p>Convert the supported Lua subset into readable JavaScript. Review the output before using it; this tool transpiles code and does not run the generated JavaScript.</p>
+    </section>
+    <div class="toolbar">
+      <button class="primary" id="convert" type="button">Convert to JavaScript</button>
+      <button id="copy" type="button">Copy output</button>
+      <button id="clear" type="button">Clear</button>
+      <select id="example" aria-label="Load example">
+        <option value="">Load an example…</option>
+        <option value="basic">Basic variables and conditions</option>
+        <option value="tables">Tables and loops</option>
+        <option value="functions">Functions and methods</option>
+      </select>
+    </div>
+    <section class="editors">
+      <div class="pane"><div class="pane-head"><span>Lua source</span><span id="source-count">0 chars</span></div><textarea id="source" spellcheck="false" aria-label="Lua source code">local score = 10
+
+if score > 5 then
+  print("Good score!")
+else
+  print("Try again!")
+end</textarea></div>
+      <div class="pane"><div class="pane-head"><span>JavaScript output</span><span id="version">LuaToJS</span></div><pre id="output" aria-live="polite">// Your converted JavaScript will appear here.</pre></div>
+    </section>
+    <div class="status" id="status" role="status">Ready to convert.</div>
+    <aside class="note"><strong>Supported subset:</strong> variables, functions, tables, indexing, conditionals, loops, comments, strings and common operators. This is not a full Lua interpreter. Coroutines, metatables, complete standard-library behavior and full multiple-return semantics are not implemented. Never execute untrusted generated code with elevated privileges.</aside>
+  </main>
+  <script type="module">
+    import { LuaToJS } from "./luatojs.js";
+    const $ = id => document.getElementById(id);
+    const examples = {
+      basic: 'local score = 10\nif score > 5 then\n  print("Good score!")\nelse\n  print("Try again!")\nend',
+      tables: 'local items = {"sword", "shield", "potion"}\nfor index, item in ipairs(items) do\n  print(index, item)\nend',
+      functions: 'local player = {name = "Forge"}\nfunction player:greet(message)\n  print(self.name .. ": " .. message)\nend\nplayer:greet("Welcome!")'
+    };
+    function convert() {
+      const source = $("source").value;
+      $("source-count").textContent = source.length + " chars";
+      try {
+        const result = LuaToJS.convert(source);
+        $("output").textContent = result.code;
+        $("version").textContent = "v" + LuaToJS.version;
+        $("status").className = "status success";
+        $("status").textContent = "Converted successfully · " + result.features.length + " feature groups";
+      } catch (error) {
+        $("output").textContent = "// Conversion failed. Fix the Lua source and try again.";
+        $("status").className = "status error";
+        $("status").textContent = error.message || String(error);
+      }
+    }
+    $("convert").addEventListener("click", convert);
+    $("source").addEventListener("input", () => { $("source-count").textContent = $("source").value.length + " chars"; });
+    $("copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("output").textContent); $("status").className="status success"; $("status").textContent="JavaScript copied."; }
+      catch { $("status").className="status error"; $("status").textContent="Clipboard access was blocked by the browser."; }
+    });
+    $("clear").addEventListener("click", () => { $("source").value=""; $("output").textContent=""; $("source-count").textContent="0 chars"; $("status").className="status"; $("status").textContent="Cleared."; });
+    $("example").addEventListener("change", event => { if(examples[event.target.value]){$("source").value=examples[event.target.value];convert();event.target.value="";} });
+    convert();
+  </script>
+</body>
+</html>

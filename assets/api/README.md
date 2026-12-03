@@ -1,13 +1,42 @@
 # LuaToJS API
 
-Import the browser ES module:
+LuaToJS is a dependency-free browser ES module that transpiles a practical Lua subset to JavaScript. It is not a Lua virtual machine and does not execute generated code.
+
+## Browser playground
+
+Open [playground.html](./playground.html) on the deployed site to edit Lua, convert it, inspect errors, load examples, and copy the generated JavaScript.
+
+## Import
 
 ```js
-import { LuaToJS } from "./assets/api/luatojs.js";
-const result = LuaToJS.convert('local score = 10\\nprint(score)');
+import { LuaToJS } from "./luatojs.js";
+
+const result = LuaToJS.convert('local score = 10\nprint(score)');
 console.log(result.code, result.warnings);
 ```
 
-Methods: `convert(source, options?)` returns `{code,warnings,features}`; `transpile(source, options?)` returns JavaScript text; `tokenize(source)` exposes tokens. Use `{runtime:false}` to omit the compatibility prelude.
+## API
 
-Supported Lua subset: locals, assignments, functions, tables, indexing, calls, if/elseif/else, while, repeat/until, numeric/generic for, do/end, return, break, comments, strings, numbers, booleans, nil, and common operators. It is not a full Lua VM. Review output before executing it and never execute untrusted output with elevated privileges.
+- `LuaToJS.convert(source, options?)` returns `{ code, warnings, features }`.
+- `LuaToJS.transpile(source, options?)` returns generated JavaScript.
+- `LuaToJS.tokenize(source)` returns source tokens with line and column positions.
+- `LuaToJS.version` exposes the converter version.
+- Pass `{ runtime: false }` to omit the compatibility prelude.
+
+## Supported subset
+
+Local and global assignments, functions and method definitions/calls, tables and indexing, if/elseif/else, while, repeat/until, numeric and generic for loops, do/end, return, break, comments, strings, numbers, booleans, nil, and common arithmetic/comparison/logical operators.
+
+The compatibility prelude includes basic helpers for Lua truthiness, tables, pairs/ipairs, print, type, tostring, tonumber, assert, error, and small math/string/table surfaces.
+
+## Limitations and safety
+
+This is not a complete Lua implementation. Coroutines, metatables, the complete Lua standard library, full multiple-return semantics, and exact Lua table/metamethod behavior are not implemented. Review generated JavaScript before using it. Never execute untrusted generated code with elevated privileges.
+
+## Tests
+
+Run the regression suite from the repository root with:
+
+```sh
+npm test
+```

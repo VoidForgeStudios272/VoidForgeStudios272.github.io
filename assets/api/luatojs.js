@@ -1,13 +1,30 @@
 /**
- * VoidForge LuaToJS v1.0.0
+ * VoidForge LuaToJS v1.1.0
  * Dependency-free browser ES module for converting a practical Lua subset to JavaScript.
  * This is a transpiler, not a Lua VM. Inspect generated code before executing it.
  */
 const LuaToJS = (() => {
   "use strict";
   const keywords=new Set("and break do else elseif end false for function if in local nil not or repeat return then true until while".split(" "));
-  const multi=["...","==","~=","<=",">=","//","..","::"];
+  const multi=["...","==","~=","<=",">=","//","..","::","+=","-=","*=","/="];
   const fail=(message,line,col)=>{const e=new SyntaxError(message+" at "+line+":"+col);e.line=line;e.column=col;throw e;};
+  function decodeString(raw){
+    let out="";
+    for(let i=0;i<raw.length;i++){
+      const c=raw[i];
+      if(c!=="\\"){out+=c;continue;}
+      const n=raw[++i];
+      if(n===undefined)break;
+      const escapes={a:"\x07",b:"\b",f:"\f",n:"\n",r:"\r",t:"\t",v:"\x0b","\\":"\\",'"':'"',"'":"'"}; 
+      if(Object.prototype.hasOwnProperty.call(escapes,n)){out+=escapes[n];continue;}
+      if(n==="z"){while(i+1<raw.length&&/\s/.test(raw[i+1]))i++;continue;}
+      if(n==="x"&&/^[0-9a-fA-F]{2}$/.test(raw.slice(i+1,i+3))){out+=String.fromCharCode(parseInt(raw.slice(i+1,i+3),16));i+=2;continue;}
+      if(/[0-9]/.test(n)){let digits=n;while(digits.length<3&&/[0-9]/.test(raw[i+1]||""))digits+=raw[++i];out+=String.fromCharCode(Number(digits)%256);continue;}
+      if(n==="\n")continue;
+      out+=n;
+    }
+    return out;
+  }
   function tokenize(source){
     const s=String(source??"").replace(/\r\n?/g,"\n"),out=[];let i=0,line=1,col=1;
     const advance=()=>{const c=s[i++];if(c==="\n"){line++;col=1}else col++;return c;};
@@ -25,8 +42,7 @@ const LuaToJS = (() => {
         const q=advance();let raw="";
         while(i<s.length&&s[i]!==q){if(s[i]==="\\"){raw+=advance();if(i<s.length)raw+=advance();}else raw+=advance();}
         if(i>=s.length)fail("Unterminated string",l,k);advance();
-        let value;try{value=JSON.parse(q==='"'?'"'+raw+'"':'"'+raw.replace(/"/g,'\\"').replace(/\\'/g,"'")+'"');}
-        catch{value=raw.replace(/\\n/g,"\n").replace(/\\t/g,"\t").replace(/\\r/g,"\r").replace(/\\(['"\\])/g,"$1");}
+        const value=decodeString(raw);
         add("string",value,l,k);continue;
       }
       if(c==="["&&s[i+1]==="["){
@@ -34,7 +50,10 @@ const LuaToJS = (() => {
         if(i>=s.length)fail("Unterminated long string",l,k);advance();advance();add("string",raw,l,k);continue;
       }
       if(/[0-9]/.test(c)||(c==="."&&/[0-9]/.test(s[i+1]||""))){
-        let raw="";while(i<s.length&&/[0-9A-Fa-f_xXobOB.eE]/.test(s[i]))raw+=advance();
+        let raw="";
+        if(s.startsWith("0x",i)||s.startsWith("0X",i)){raw+=advance();raw+=advance();while(i<s.length&&/[0-9a-fA-F_]/.test(s[i]))raw+=advance();}
+        else if(s.startsWith("0b",i)||s.startsWith("0B",i)){raw+=advance();raw+=advance();while(i<s.length&&/[01_]/.test(s[i]))raw+=advance();}
+        else {while(i<s.length&&/[0-9_]/.test(s[i]))raw+=advance();if(s[i]==="."&&s[i+1]!=="."){raw+=advance();while(i<s.length&&/[0-9_]/.test(s[i]))raw+=advance();}if(s[i]==="e"||s[i]==="E"){raw+=advance();if(s[i]==="+"||s[i]==="-")raw+=advance();if(!/[0-9]/.test(s[i]||""))fail("Invalid numeric exponent",l,k);while(i<s.length&&/[0-9_]/.test(s[i]))raw+=advance();}}
         add("number",raw.replace(/_/g,""),l,k);continue;
       }
       if(/[A-Za-z_]/.test(c)){let raw="";while(i<s.length&&/[A-Za-z0-9_]/.test(s[i]))raw+=advance();add(keywords.has(raw)?"keyword":"identifier",raw,l,k);continue;}
@@ -72,12 +91,12 @@ const LuaToJS = (() => {
       if(this.eat("if")){
         const branches=[];let cond=this.expression();this.need("then");branches.push([cond,this.block(["elseif","else","end"])]);
         while(this.eat("elseif")){cond=this.expression();this.need("then");branches.push([cond,this.block(["elseif","else","end"])]);}
-        let out=branches.map(([c,b],i)=>(i?"else ":"")+"if ("+c+") {\n"+b+"\n}").join(" ");
+        let out=branches.map(([c,b],i)=>(i?"else ":"")+"if (__luaTruthy("+c+")) {\n"+b+"\n}").join(" ");
         if(this.eat("else"))out+=" else {\n"+this.block(["end"])+"\n}";
         this.need("end");return out;
       }
-      if(this.eat("while")){const c=this.expression();this.need("do");const b=this.block(["end"]);this.need("end");return "while ("+c+") {\n"+b+"\n}";}
-      if(this.eat("repeat")){const b=this.block(["until"]);this.need("until");return "do {\n"+b+"\n} while (!("+this.expression()+"));";}
+      if(this.eat("while")){const c=this.expression();this.need("do");const b=this.block(["end"]);this.need("end");return "while (__luaTruthy("+c+")) {\n"+b+"\n}";}
+      if(this.eat("repeat")){const b=this.block(["until"]);this.need("until");return "do {\n"+b+"\n} while (!__luaTruthy("+this.expression()+"));";}
       if(this.eat("for")){
         const ns=[this.name()];
         if(this.eat("=")){
@@ -117,14 +136,16 @@ const LuaToJS = (() => {
     exprList(){const a=[this.expression()];while(this.eat(","))a.push(this.expression());return a;}
     expression(min=0){
       let left;
-      if(["not","-","#"].includes(this.peek().value)){const op=this.take().value,x=this.expression(7);left=op==="not"?"!("+x+")":op==="#"?"__luaLen("+x+")":op+x;}
+      if(["not","-","#"].includes(this.peek().value)){const op=this.take().value,x=this.expression(7);left=op==="not"?"(!__luaTruthy("+x+"))":op==="#"?"__luaLen("+x+")":op+x;}
       else if(this.eat("..."))left="...args";
       else left=this.suffixed();
       while(true){
         const op=this.peek().value,p=prec[op]||0;if(p<=min)break;this.take();
         const right=this.expression(p-(op==="^"||op===".."?1:0));
-        const js=op==="and"?"&&":op==="or"?"||":op==="~="?"!==":op==="=="?"===":op===".."?" + ":op==="^"?"**":op==="//"?"Math.floor("+left+" / "+right+")":op;
-        left="("+left+" "+js+" "+right+")";
+        if(op==="and")left="__luaAnd("+left+", () => "+right+")";
+        else if(op==="or")left="__luaOr("+left+", () => "+right+")";
+        else if(op==="..")left="__luaConcat("+left+", "+right+")";
+        else {const js=op==="~="?"!==":op==="=="?"===":op==="^"?"**":op==="//"?"Math.floor("+left+" / "+right+")":op;left="("+left+" "+js+" "+right+")";}
       }
       return left;
     }
@@ -133,7 +154,7 @@ const LuaToJS = (() => {
       while(true){
         if(this.eat("."))out+="."+this.name();
         else if(this.eat("[")){const k=this.expression();this.need("]");out="__luaGet("+out+", "+k+")";}
-        else if(this.eat(":")){const m=this.name();out+="."+m+"("+this.args().join(", ")+")";}
+        else if(this.eat(":")){const m=this.name(),a=this.args();out+="."+m+"("+[out,...a].join(", ")+")";}
         else if(this.is("("))out+="("+this.args().join(", ")+")";
         else if(this.peek().type==="string")out+="("+JSON.stringify(this.take().value)+")";
         else if(this.is("{"))out+="("+this.table()+")";
@@ -166,6 +187,10 @@ const LuaToJS = (() => {
     }
   }
   const runtime = [
+    "const __luaTruthy = v => v !== false && v !== null && v !== undefined;",
+    "const __luaAnd = (a, b) => __luaTruthy(a) ? b() : a;",
+    "const __luaOr = (a, b) => __luaTruthy(a) ? a : b();",
+    "const __luaConcat = (a,b) => String(a===null?'nil':a) + String(b===null?'nil':b);",
     "const __luaTable = (entries) => {",
     "  const arr = entries.length && entries.every(([k]) => /^\\d+$/.test(String(k)));",
     "  if (arr) { const a=[]; for (const [k,v] of entries) a[Number(k)-1]=v; return a; }",
@@ -177,6 +202,10 @@ const LuaToJS = (() => {
     "const __luaPairs = o => o==null?[]:(Array.isArray(o)?o.map((v,i)=>[i+1,v]):Object.entries(o));",
     "const __luaIpairs = o => Array.isArray(o)?o.map((v,i)=>[i+1,v]):[];",
     "const print = (...a) => console.log(...a);",
+    "const tostring = v => v===null?'nil':String(v);",
+    "const tonumber = v => { const n=Number(v); return Number.isNaN(n)?null:n; };",
+    "const type = v => v===null?'nil':Array.isArray(v)?'table':typeof v==='function'?'function':typeof v==='number'?'number':typeof v==='string'?'string':typeof v==='boolean'?'boolean':'table';",
+    "const ipairs = __luaIpairs, pairs = __luaPairs, assert = (v,m='assertion failed!') => { if(!__luaTruthy(v)) throw new Error(m); return v; }, error = m => { throw new Error(String(m)); };",
     "const math = Math;",
     "const string = {len:s=>String(s).length,lower:s=>String(s).toLowerCase(),upper:s=>String(s).toUpperCase(),sub:(s,a,b)=>String(s).slice(a-1,b)};",
     "const table = {insert:(a,...x)=>x.length===1?a.push(x[0]):a.splice(x[0]-1,0,x[1]),remove:(a,p)=>a.splice((p||a.length)-1,1)[0],concat:(a,sep='',i=1,j=a.length)=>a.slice(i-1,j).join(sep)};"
@@ -185,7 +214,7 @@ const LuaToJS = (() => {
     const parser=new Parser(tokenize(source));const body=parser.block();
     return {code:(options.runtime===false?"":runtime)+"\n"+body+"\n",warnings:parser.warnings,features:["locals","functions","tables","conditionals","loops","expressions","calls"]};
   }
-  return Object.freeze({convert,transpile:(source,options)=>convert(source,options).code,tokenize,version:"1.0.0"});
+  return Object.freeze({convert,transpile:(source,options)=>convert(source,options).code,tokenize,version:"1.1.0"});
 })();
 if(typeof window!=="undefined")window.LuaToJS=LuaToJS;
 export {LuaToJS};
