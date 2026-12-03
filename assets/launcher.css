@@ -3428,3 +3428,80 @@ html.vf-beta-scanlines body::after{content:"";position:fixed;inset:0;z-index:999
 .vf-library-clear{cursor:pointer}
 @media(max-width:850px){.vf-recent-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vf-recent-games{grid-template-columns:1fr}.vf-recent-game{min-height:58px}.vf-library-tools{align-items:stretch}.vf-library-count{width:100%}.vf-library-field{flex:1 1 42%}.vf-library-field select{width:100%}.vf-library-favorites{flex:1}.vf-library-clear{align-self:end}}
+
+
+/* VOIDFORGE SIGNATURE REFRESH — premium glass console */
+:root{
+ --bg:#050914;--panel:rgba(13,21,38,.84);--panel-light:rgba(20,33,56,.92);
+ --panel-hover:rgba(28,47,76,.96);--line:rgba(137,174,225,.15);
+ --line-strong:rgba(117,211,255,.34);--text:#f2f7ff;--muted:#91a4c1;
+ --accent:#72ddff;--accent-strong:#b6efff;--danger:#ff819e;
+ --sidebar-width:260px;--topbar-height:76px;--radius:13px;
+ --transition:.22s cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 82% 4%,rgba(27,104,174,.16),transparent 34rem),radial-gradient(ellipse at 12% 88%,rgba(164,69,151,.09),transparent 30rem),#050914}
+.app-shell{background:radial-gradient(circle at 72% 0%,rgba(30,75,125,.2),transparent 42%),linear-gradient(135deg,#070d1a,#050914 58%,#090a18)}
+.sidebar{position:sticky;top:0;height:100vh;height:100dvh;padding:24px 16px;border-right-color:rgba(133,176,235,.14);background:linear-gradient(180deg,rgba(7,14,27,.96),rgba(5,10,20,.94));backdrop-filter:blur(24px) saturate(145%)}
+.brand{padding:7px 10px 30px}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(114,221,255,.25);border-radius:14px;background:linear-gradient(145deg,rgba(114,221,255,.17),rgba(125,94,255,.1));box-shadow:0 8px 26px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12)}
+.brand img{width:28px;height:28px}.brand strong{font-size:17px;letter-spacing:-.035em}.brand small{letter-spacing:.22em;color:#7f9abb}
+.nav-heading{padding-left:12px;color:#627b9d;font-size:9px;font-weight:850;letter-spacing:.19em}
+.nav-list{gap:4px}
+.nav-item{position:relative;display:flex;align-items:center;gap:8px;min-height:43px;padding:10px 12px;border:1px solid transparent;border-radius:11px;color:#91a5c1;font-size:12px;font-weight:650}
+.nav-item span:first-child{width:23px;font-size:16px;text-align:center}
+.nav-item:hover{border-color:rgba(126,185,255,.12);background:rgba(37,61,95,.35);color:#eff7ff}
+.nav-item.is-active,.nav-item.active{border-color:rgba(114,221,255,.19);color:#effaff;background:linear-gradient(100deg,rgba(40,117,158,.24),rgba(26,42,73,.56));box-shadow:inset 3px 0 #72ddff,0 6px 18px rgba(0,0,0,.12)}
+.nav-item.is-active:after,.nav-item.active:after{content:"";position:absolute;right:11px;width:5px;height:5px;border-radius:50%;background:#72ddff;box-shadow:0 0 12px #72ddff}
+.connection-card{padding:13px;border:1px solid rgba(126,185,255,.12);border-radius:13px;background:linear-gradient(145deg,rgba(16,32,55,.8),rgba(8,16,30,.8))}
+.support-link{border-radius:9px;font-size:11px}
+.topbar{position:sticky;top:0;z-index:40;height:var(--topbar-height);padding:0 clamp(16px,3vw,42px);border-bottom-color:rgba(137,174,225,.13);background:rgba(5,10,20,.78);backdrop-filter:blur(22px) saturate(150%)}
+.search-box{width:min(520px,58%);padding:10px 14px;border-radius:13px;border-color:rgba(137,174,225,.15);background:rgba(13,24,42,.78)}
+.search-box:focus-within{border-color:rgba(114,221,255,.5);box-shadow:0 0 0 4px rgba(114,221,255,.07)}
+.search-box input{font-size:12px}.search-box kbd{border-radius:6px;background:rgba(255,255,255,.04)}
+.top-actions{gap:8px}.icon-button,.profile-button{border-color:rgba(137,174,225,.16);border-radius:11px;background:rgba(13,24,42,.78)}.icon-button{width:40px;height:40px}
+.launcher-view{max-width:1440px;padding:clamp(28px,4.2vw,58px) clamp(18px,4vw,54px) 76px}
+.view-heading{margin-bottom:28px}.eyebrow{color:#72ddff}h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.055em}.view-subtitle{max-width:680px;line-height:1.7}
+.vf-dashboard{gap:14px;margin-bottom:28px}
+.vf-dashboard-hero{position:relative;isolation:isolate;overflow:hidden;min-height:220px;border:1px solid rgba(123,191,255,.22);border-radius:24px;background:radial-gradient(circle at 83% 18%,rgba(114,221,255,.2),transparent 24%),radial-gradient(circle at 92% 92%,rgba(206,106,255,.13),transparent 32%),linear-gradient(115deg,rgba(13,34,62,.98),rgba(8,19,37,.98) 62%,rgba(22,18,44,.96));box-shadow:0 24px 70px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.07)}
+.vf-dashboard-hero:after{content:"";position:absolute;z-index:-1;right:-65px;top:-125px;width:390px;height:390px;border:1px solid rgba(122,207,255,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(122,207,255,.025),0 0 0 62px rgba(122,207,255,.02)}
+.vf-dashboard-kicker{color:#81e4ff;letter-spacing:.24em}.vf-dashboard-copy h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.06em}.vf-dashboard-copy p{font-size:13px;line-height:1.75}
+.vf-dashboard-link{min-height:42px;border-radius:12px;border-color:rgba(142,190,255,.23);background:rgba(5,14,29,.58);font-size:11px}
+.vf-dashboard-link:hover{border-color:rgba(114,221,255,.62);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.vf-dashboard-metric{border-color:rgba(142,180,230,.15);border-radius:16px;background:linear-gradient(145deg,rgba(17,34,57,.9),rgba(8,16,30,.94));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.vf-dashboard-metric-icon{color:#8ce7ff}.vf-dashboard-metric strong{font-size:21px}
+.vf-recent-heading{font-size:16px;letter-spacing:-.03em}.vf-recent-game{border-radius:15px;min-height:66px}
+.games-grid{gap:17px}
+.game-card{border:1px solid rgba(132,170,221,.15)!important;border-radius:18px!important;background:linear-gradient(155deg,rgba(17,28,47,.97),rgba(8,15,28,.98))!important;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.game-card:hover{border-color:rgba(114,221,255,.38)!important;box-shadow:0 22px 48px rgba(0,0,0,.3),0 0 0 1px rgba(114,221,255,.06)}
+.game-card-image{background:linear-gradient(135deg,#102c48,#1b1b38)}.game-card-content{padding:17px!important}.game-card h3{letter-spacing:-.025em}
+.play-game,.primary-button{min-height:42px;border-radius:11px;color:#06131d;background:linear-gradient(110deg,#72ddff,#9ce9ff 55%,#c2b5ff);box-shadow:0 7px 20px rgba(73,173,220,.13)}
+.play-game:hover,.primary-button:hover{filter:brightness(1.08);box-shadow:0 10px 25px rgba(73,173,220,.2)}
+.vf-library-tools{border-radius:15px;background:rgba(9,18,33,.72);backdrop-filter:blur(12px)}
+.vf-library-field select,.vf-library-clear{border-radius:10px}
+.vf-toast{border:1px solid rgba(114,221,255,.26)!important;border-radius:13px!important;background:rgba(8,19,35,.95)!important;color:#effaff!important;box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 28px rgba(114,221,255,.08)!important;backdrop-filter:blur(18px)}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid #82e4ff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}::selection{background:rgba(114,221,255,.28);color:#fff}
+@media(min-width:1500px){.launcher-view{max-width:1580px}.games-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.sidebar{padding:18px 12px}.launcher-view{padding-top:34px}.topbar{height:68px}}
+@media(max-width:760px){.sidebar{position:fixed;z-index:100;left:0;top:0;height:100dvh;box-shadow:24px 0 70px rgba(0,0,0,.48)}.topbar{padding-inline:14px;gap:10px}.search-box{width:auto;flex:1}.top-actions{gap:6px}.top-actions .icon-button{width:36px;height:36px}.launcher-view{padding:28px 16px 128px}.vf-dashboard-hero{min-height:0;border-radius:20px}.vf-dashboard-metric{border-radius:13px}}
+@media(max-width:420px){.profile-button{grid-template-columns:28px auto;padding-right:8px}.top-actions #hardResetLauncher{display:none}.vf-dashboard-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vf-dashboard-link{width:100%;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Command palette */
+.vf-command-trigger{min-width:56px;height:40px;padding:0 10px;border:1px solid rgba(137,174,225,.17);border-radius:11px;background:rgba(13,24,42,.78);color:#9eb4d2;font:750 10px system-ui,sans-serif;cursor:pointer;transition:all .2s}
+.vf-command-trigger:hover{border-color:rgba(114,221,255,.45);color:#eafaff;background:rgba(24,48,75,.9)}
+.vf-command-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:start center;padding:min(16vh,120px) 16px 24px;background:rgba(2,6,14,.72);backdrop-filter:blur(12px)}
+.vf-command-overlay[hidden]{display:none}
+.vf-command-dialog{width:min(620px,100%);overflow:hidden;border:1px solid rgba(130,192,255,.24);border-radius:19px;background:linear-gradient(145deg,#101d32,#080f1d);box-shadow:0 35px 100px rgba(0,0,0,.58),0 0 55px rgba(72,167,220,.1)}
+.vf-command-top{padding:17px 18px;border-bottom:1px solid rgba(137,174,225,.14)}
+.vf-command-input{width:100%;padding:14px 15px;border:1px solid rgba(137,174,225,.2);border-radius:12px;outline:none;background:rgba(3,10,21,.78);color:#f3f8ff;font:13px system-ui,sans-serif}
+.vf-command-input:focus{border-color:rgba(114,221,255,.55);box-shadow:0 0 0 4px rgba(114,221,255,.08)}
+.vf-command-hint{margin:10px 2px 0;color:#7f96b7;font-size:10px}
+.vf-command-list{display:grid;gap:4px;max-height:min(52vh,440px);overflow:auto;padding:10px}
+.vf-command-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#dceaff;text-align:left;font:600 12px system-ui,sans-serif;cursor:pointer}
+.vf-command-item:hover,.vf-command-item:focus-visible{border-color:rgba(114,221,255,.2);outline:none;background:rgba(44,91,133,.25);color:#fff}
+.vf-command-item small{color:#7f9aba;font-size:9px;font-weight:650}
+.vf-command-empty{padding:18px;color:#8da2bf;text-align:center;font-size:12px}
+.vf-command-footer{display:flex;justify-content:space-between;gap:10px;padding:11px 17px;border-top:1px solid rgba(137,174,225,.12);color:#7188a8;font-size:9px}
+@media(max-width:600px){.vf-command-trigger{min-width:42px;padding:0 7px;font-size:9px}.vf-command-overlay{padding-top:9vh}}
