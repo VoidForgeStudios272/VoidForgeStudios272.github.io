@@ -1,0 +1,45 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+test("every registered game has a unique ID and a real entry page", () => {
+  const games = JSON.parse(read("games.json"));
+  const ids = games.map(game => String(game.id));
+  const entries = games.map(game => String(game.entry || "").replace(/^\.?\//, "").replace(/\/$/, ""));
+
+  assert.ok(games.length > 0, "The game registry should not be empty");
+  assert.equal(new Set(ids).size, ids.length, "Game IDs must be unique");
+  assert.equal(new Set(entries).size, entries.length, "Game entry folders must be unique");
+
+  for (const [index, game] of games.entries()) {
+    assert.ok(game.id && game.name && entries[index], `Game entry ${index + 1} needs an ID, name and entry folder`);
+    assert.ok(!entries[index].split("/").includes(".."), `Unsafe game entry: ${game.entry}`);
+    assert.ok(
+      fs.existsSync(path.join(ROOT, entries[index], "index.html")),
+      `Missing game entry page for ${game.name}: ${entries[index]}/index.html`
+    );
+
+    const image = game.image || game.thumbnail || game.icon;
+    if (image && !/^(?:https?:|data:|blob:|#)/i.test(String(image))) {
+      const url = new URL(String(image), "https://voidforge.invalid/");
+      const relativePath = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
+      assert.ok(
+        fs.existsSync(path.join(ROOT, relativePath)),
+        `Missing game image for ${game.name}: ${image}`
+      );
+    }
+  }
+});
+
+test("the retired Crosshair setting is no longer exposed or restored", () => {
+  const launcher = read("assets/js/launcher.js");
+
+  assert.doesNotMatch(launcher, /crosshairStyle\s*:/);
+  assert.doesNotMatch(launcher, /\["crosshairStyle"/);
+  assert.doesNotMatch(launcher, /Crosshair appearance/i);
+  assert.match(launcher, /delete settings\.crosshairStyle/);
+});

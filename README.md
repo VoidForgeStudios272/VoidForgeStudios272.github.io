@@ -4,11 +4,12 @@ A static, GitHub Pages-compatible launcher for VoidForge Studios browser games.
 
 ## Asset organization
 
-- `css/` — launcher and game-theme styles
-- `js/` — launcher runtime, settings bridge, shared arcade scripts
-- `icons/` — logos, favicons, and fake-site logos
-- `config/` — browser-side service configuration
-- `api/` — reusable browser APIs such as LuaToJS
+- `assets/css/` — launcher, game themes, and redesign styles
+- `assets/js/` — launcher runtime, game settings, and shared arcade scripts
+- `assets/icons/` — brand marks, favicons, and fake-site logos
+- `assets/config/` — browser-side service configuration
+- `assets/api/` — reusable browser APIs such as LuaToJS
+- `assets/lang/` — English, German, French, and Spanish translations
 
 Keep game-specific assets inside each game's own folder.
 
