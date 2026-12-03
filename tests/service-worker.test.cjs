@@ -63,7 +63,15 @@ test("same-origin game assets are cached while dynamic API endpoints are exclude
   assert.equal(extensionMatcher.test("/fortnite/assets/texture.png"), true);
   assert.equal(extensionMatcher.test("/assets/models/player.glb"), true);
   assert.equal(extensionMatcher.test("/api/jarvis"), false);
-  assert.match(source, /socket\.io/);
+  const excludedMatch = source.match(/if \((\/.*\/i)\.test\(relativePath\)\)/);
+  assert.ok(excludedMatch, "Dynamic API paths should have an exclusion rule");
+  const excludedPathMatcher = new RegExp(
+    excludedMatch[1].slice(1, excludedMatch[1].lastIndexOf("/")),
+    excludedMatch[1].slice(excludedMatch[1].lastIndexOf("/") + 1)
+  );
+  assert.equal(excludedPathMatcher.test("api/jarvis"), true);
+  assert.equal(excludedPathMatcher.test("socket.io/poll"), true);
+  assert.equal(excludedPathMatcher.test("assets/api/luatojs.js"), false);
   assert.match(source, /updateStaticAssetCache\(request\)/);
 });
 
