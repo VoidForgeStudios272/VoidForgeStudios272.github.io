@@ -3840,6 +3840,51 @@
      MOBILE MENU
   ========================================================= */
 
+
+  function setupCommandPalette() {
+    if ($("#vfCommandOverlay")) return;
+    const overlay=createElement("div","vf-command-overlay");
+    overlay.id="vfCommandOverlay"; overlay.hidden=true;
+    const dialog=createElement("section","vf-command-dialog");
+    dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","VoidForge command palette");
+    const top=createElement("div","vf-command-top");
+    const input=createElement("input","vf-command-input");input.type="search";input.placeholder="Search actions, pages and games…";input.setAttribute("aria-label","Search commands");
+    top.append(input,createElement("p","vf-command-hint","Type to filter actions. Press Escape to close."));
+    const list=createElement("div","vf-command-list");list.setAttribute("role","listbox");
+    const footer=createElement("div","vf-command-footer");footer.append(createElement("span","","VOIDFORGE QUICK ACTIONS"),createElement("span","","ESC  CLOSE"));
+    dialog.append(top,list,footer);overlay.appendChild(dialog);document.body.appendChild(overlay);
+    const commands=[
+      {label:"Open Library",group:"NAVIGATION",run:()=>$("#sidebar [data-view='library']")?.click()},
+      {label:"Discover games",group:"NAVIGATION",run:()=>$("#sidebar [data-view='discover']")?.click()},
+      {label:"Open Web Apps",group:"NAVIGATION",run:()=>$("#sidebar [data-view='webapps']")?.click()},
+      {label:"Open School",group:"NAVIGATION",run:()=>$("#sidebar [data-view='school']")?.click()},
+      {label:"Open Beta Lab",group:"NAVIGATION",run:()=>$("#sidebar [data-view='beta']")?.click()},
+      {label:"Open Online Chat",group:"NAVIGATION",run:()=>$("#sidebar [data-view='chat']")?.click()},
+      {label:"Open Settings",group:"NAVIGATION",run:()=>$("#sidebar [data-view='settings']")?.click()},
+      {label:"Open Profiles",group:"NAVIGATION",run:()=>$("#sidebar [data-view='profiles']")?.click()},
+      {label:"Open Player Hub",group:"PLAYER",href:"player.html"},
+      {label:"Open Marketplace",group:"PLAYER",href:"shop.html"},
+      {label:"Open Inventory",group:"PLAYER",href:"inventory.html"},
+      {label:"Open Advent Calendar",group:"PLAYER",href:"advent-calendar-2026.html"},
+      {label:"Focus game search",group:"TOOLS",run:()=>$("#gameSearch")?.focus()},
+      {label:"Toggle fullscreen",group:"TOOLS",run:()=>$("#fullscreenLauncher")?.click()},
+      {label:"Refresh launcher",group:"TOOLS",run:()=>$("#hardRefreshLauncher")?.click()}
+    ];
+    const close=()=>{overlay.hidden=true;};
+    const render=(q="")=>{
+      list.replaceChildren();const term=q.trim().toLowerCase();
+      const matches=commands.filter(c=>(c.label+" "+c.group).toLowerCase().includes(term));
+      if(!matches.length){list.appendChild(createElement("div","vf-command-empty","No matching actions. Try another search."));return;}
+      matches.forEach(c=>{const b=createElement("button","vf-command-item");b.type="button";b.setAttribute("role","option");b.append(createElement("span","",c.label),createElement("small","",c.group));b.addEventListener("click",()=>{close();if(c.href)location.href=c.href;else c.run?.();});list.appendChild(b);});
+    };
+    const open=()=>{overlay.hidden=false;input.value="";render();requestAnimationFrame(()=>input.focus());};
+    const trigger=createElement("button","vf-command-trigger","⌘ K");trigger.type="button";trigger.setAttribute("aria-label","Open command palette");trigger.title="Command palette (Ctrl/⌘ + K)";
+    const actions=$(".top-actions");if(actions)actions.insertBefore(trigger,actions.firstChild);
+    trigger.addEventListener("click",open);input.addEventListener("input",()=>render(input.value));
+    overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+    document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();overlay.hidden?open():close();}else if(e.key==="Escape"&&!overlay.hidden)close();});
+  }
+
   function setupMobileMenu() {
     const menuButton =
       $("#mobileMenu") ||
@@ -4069,6 +4114,7 @@
     setupHardReset();
     setupLauncherFullscreen();
     setupMobileMenu();
+    setupCommandPalette();
     setupCrossTabSync();
     setupConnectionStatus();
     applyFakeBrand();
