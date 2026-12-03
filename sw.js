@@ -27,7 +27,7 @@ const SHELL_URLS = new Set(SHELL);
 const STATIC_DESTINATIONS = new Set([
   "script", "style", "image", "font", "audio", "video", "worker", "sharedworker"
 ]);
-const STATIC_FILE_EXTENSION = /\\.(?:css|js|mjs|cjs|json|wasm|glb|gltf|png|jpe?g|gif|webp|svg|woff2?|ttf|mp3|ogg|wav|mp4|webm|bin|obj|mtl|fbx)$/i;
+const STATIC_FILE_EXTENSION = /\.(?:css|js|mjs|cjs|json|wasm|glb|gltf|png|jpe?g|gif|webp|svg|woff2?|ttf|mp3|ogg|wav|mp4|webm|bin|obj|mtl|fbx)$/i;
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -99,9 +99,9 @@ function isStaticAssetRequest(request) {
   const scopePath = new URL(self.registration.scope).pathname;
   const relativePath = url.pathname.startsWith(scopePath)
     ? url.pathname.slice(scopePath.length)
-    : url.pathname.replace(/^\\/+/, "");
+    : url.pathname.replace(/^\/+/, "");
 
-  if (/^(?:api|socket\\.io|auth|functions)(?:\\/|$)/i.test(relativePath)) {
+  if (/^(?:api|socket\.io|auth|functions)(?:\/|$)/i.test(relativePath)) {
     return false;
   }
 

@@ -19,7 +19,7 @@ test("every service-worker shell URL points to a real repository file", () => {
 
     assert.ok(
       fs.existsSync(path.join(ROOT, target)),
-      `Missing service-worker shell asset: ${entry[1]} (${target})`
+      \`Missing service-worker shell asset: \${entry[1]} (\${target})\`
     );
   }
 });
@@ -46,19 +46,25 @@ test("manifest icons resolve to real local assets", () => {
 
     assert.ok(
       fs.existsSync(path.join(ROOT, relativePath)),
-      `Missing manifest icon: ${icon.src}`
+      \`Missing manifest icon: \${icon.src}\`
     );
   }
 });
 
 test("same-origin game assets are cached while dynamic API endpoints are excluded", () => {
   const source = read("sw.js");
+  const match = source.match(/const STATIC_FILE_EXTENSION = (\/.*\/i);/);
 
-  assert.match(source, /function isStaticAssetRequest/);
-  assert.match(source, /async function updateStaticAssetCache/);
-  assert.match(source, /STATIC_DESTINATIONS/);
-  assert.match(source, /socket\\\\\.io/);
-  assert.match(source, /updateStaticAssetCache\\(request\\)/);
+  assert.ok(match, "A static file extension matcher should be defined");
+  const finalSlash = match[1].lastIndexOf("/");
+  const extensionMatcher = new RegExp(match[1].slice(1, finalSlash), match[1].slice(finalSlash + 1));
+
+  assert.equal(extensionMatcher.test("/minecraft/assets/world.js"), true);
+  assert.equal(extensionMatcher.test("/fortnite/assets/texture.png"), true);
+  assert.equal(extensionMatcher.test("/assets/models/player.glb"), true);
+  assert.equal(extensionMatcher.test("/api/jarvis"), false);
+  assert.match(source, /socket\.io/);
+  assert.match(source, /updateStaticAssetCache\(request\)/);
 });
 
 test("visited HTML pages are stored for offline revisits", () => {
