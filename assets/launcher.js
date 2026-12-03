@@ -195,7 +195,7 @@
     const config=readFakeBrand();
     const title=config.enabled && typeof config.title==="string" && config.title.trim()
       ? config.title.trim()
-      : "Teams";
+      : "VoidForge Studios";
     document.title=title;
     // iPadOS reads this Apple-specific title for Home Screen web apps.
     let appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
