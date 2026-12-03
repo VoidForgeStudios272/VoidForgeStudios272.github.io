@@ -3454,7 +3454,7 @@
 
   async function ensureFirebaseChat() {
     if (chatFirebase?.db && chatFirebase?.user) return chatFirebase;
-    const configModule = await import("./config/firebase-config.js");
+    const configModule = await import("../config/firebase-config.js");
     const config = configModule.firebaseConfig;
     if (!config || !config.apiKey || String(config.apiKey).includes("YOUR_")) {
       throw new Error("Firebase configuration required");
