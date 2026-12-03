@@ -3549,11 +3549,11 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="loadingScreen">
         <div class="loading-box">
             <div class="loading-logo">Block<span>World</span></div>
-            <div class="loading-subtitle">Procedural voxel sandbox</div>
+            <div class="loading-subtitle" data-i18n="loading_subtitle">Procedural voxel sandbox</div>
             <div class="loading-bar">
                 <div id="loadingProgress" class="loading-progress"></div>
             </div>
-            <div id="loadingText" class="loading-text">Starting...</div>
+            <div id="loadingText" class="loading-text" data-i18n="loading_starting">Starting...</div>
             <div id="loadingPercent" class="loading-percent">0%</div>
         </div>
     </div>
@@ -3561,62 +3561,57 @@ body.in-game-ui #inGameShadersButton{display:block}
         <div class="terrain-generator-card">
             <div class="tg-header">
                 <div>
-                    <h2 class="tg-title">Terrain Generator</h2>
-                    <p class="tg-subtitle">Design mountains, plains, islands, deserts and snow worlds. Chunks stream in
+                    <h2 class="tg-title" data-i18n="terrain_generator">Terrain Generator</h2>
+                    <p class="tg-subtitle" data-i18n="terrain_subtitle">Design mountains, plains, islands, deserts and snow worlds. Chunks stream in
                         around you as you explore.</p>
                 </div><button id="tgClose" class="tg-close" type="button">✕</button>
             </div>
             <div class="tg-grid">
                 <section class="tg-section">
-                    <h3>Terrain Preset</h3>
-                    <div class="tg-presets"><button class="tg-preset selected" data-terrain="normal" type="button">🌿
-                            Normal</button><button class="tg-preset" data-terrain="mountains" type="button">⛰
-                            Mountains</button><button class="tg-preset" data-terrain="flat" type="button">▰
-                            Flat</button><button class="tg-preset" data-terrain="islands" type="button">🏝
-                            Islands</button><button class="tg-preset" data-terrain="desert" type="button">🏜
-                            Desert</button><button class="tg-preset" data-terrain="snow" type="button">❄ Snow</button>
+                    <h3 data-i18n="terrain_preset">Terrain Preset</h3>
+                    <div class="tg-presets"><button class="tg-preset selected" data-terrain="normal" type="button">🌿 <span data-i18n="normal">Normal</span></button><button class="tg-preset" data-terrain="mountains" type="button">⛰ <span data-i18n="mountains">Mountains</span></button><button class="tg-preset" data-terrain="flat" type="button">▰ <span data-i18n="flat">Flat</span></button><button class="tg-preset" data-terrain="islands" type="button">🏝 <span data-i18n="islands">Islands</span></button><button class="tg-preset" data-terrain="desert" type="button">🏜 <span data-i18n="desert">Desert</span></button><button class="tg-preset" data-terrain="snow" type="button">❄ <span data-i18n="snowy">Snow</span></button>
                     </div>
-                    <div class="tg-field"><label for="tgSeed">Seed</label><input id="tgSeed" type="number" value="1"
+                    <div class="tg-field"><label for="tgSeed" data-i18n="seed">Seed</label><input id="tgSeed" type="number" value="1"
                             step="1"></div>
-                    <div class="tg-field"><label for="tgHeight">Height <span id="tgHeightValue">32</span></label><input
+                    <div class="tg-field"><label for="tgHeight" data-i18n="height">Height <span id="tgHeightValue">32</span></label><input
                             id="tgHeight" type="range" min="16" max="64" step="4" value="32"></div>
                 </section>
                 <section class="tg-section">
-                    <h3>Generation Settings</h3>
-                    <div class="tg-field"><label for="tgMountain">Mountain Height <span
+                    <h3 data-i18n="generation_settings">Generation Settings</h3>
+                    <div class="tg-field"><label for="tgMountain" data-i18n="mountain_height">Mountain Height <span
                                 id="tgMountainValue">70%</span></label><input id="tgMountain" type="range" min="0"
                             max="100" value="70"></div>
-                    <div class="tg-field"><label for="tgRoughness">Roughness <span
+                    <div class="tg-field"><label for="tgRoughness" data-i18n="roughness">Roughness <span
                                 id="tgRoughnessValue">55%</span></label><input id="tgRoughness" type="range" min="0"
                             max="100" value="55"></div>
-                    <div class="tg-field"><label for="tgWater">Water Level <span
+                    <div class="tg-field"><label for="tgWater" data-i18n="water_level">Water Level <span
                                 id="tgWaterValue">5</span></label><input id="tgWater" type="range" min="0" max="15"
                             value="5"></div>
                     <div class="tg-checks"><label class="tg-check"><input id="tgTrees" type="checkbox"
-                                checked>Trees</label><label class="tg-check"><input id="tgWaterEnabled" type="checkbox"
-                                checked>Water</label><label class="tg-check"><input id="tgCaves"
-                                type="checkbox">Caves</label><label class="tg-check"><input id="tgIslands"
-                                type="checkbox">Extra islands</label></div>
+                                checked><span data-i18n="trees">Trees</span></label><label class="tg-check"><input id="tgWaterEnabled" type="checkbox"
+                                checked><span data-i18n="water">Water</span></label><label class="tg-check"><input id="tgCaves"
+                                type="checkbox"><span data-i18n="caves">Caves</span></label><label class="tg-check"><input id="tgIslands"
+                                type="checkbox"><span data-i18n="extra_islands">Extra islands</span></label></div>
                 </section>
                 <section class="tg-section">
-                    <h3>Preview</h3>
+                    <h3 data-i18n="preview">Preview</h3>
                     <div class="tg-preview"><canvas id="terrainPreviewCanvas" width="700" height="260"></canvas>
-                        <div class="tg-preview-label">Live terrain preview</div>
+                        <div class="tg-preview-label" data-i18n="live_terrain_preview">Live terrain preview</div>
                     </div>
                 </section>
                 <section class="tg-section">
-                    <h3>Quick Controls</h3>
-                    <div class="tg-field"><label for="tgWorldType">World Type</label><select id="tgWorldType">
-                            <option value="normal">Balanced</option>
-                            <option value="highlands">Highlands</option>
-                            <option value="lowlands">Lowlands</option>
-                            <option value="ocean">Ocean World</option>
+                    <h3 data-i18n="quick_controls">Quick Controls</h3>
+                    <div class="tg-field"><label for="tgWorldType" data-i18n="world_type">World Type</label><select id="tgWorldType">
+                            <option value="normal" data-i18n="balanced">Balanced</option>
+                            <option value="highlands" data-i18n="highlands">Highlands</option>
+                            <option value="lowlands" data-i18n="lowlands">Lowlands</option>
+                            <option value="ocean" data-i18n="ocean_world">Ocean World</option>
                         </select></div><button id="tgRandomSeed" class="tg-actions" type="button"
-                        style="width:100%;justify-content:center">🎲 Random Seed</button>
+                        style="width:100%;justify-content:center" data-i18n="random_seed">🎲 Random Seed</button>
                 </section>
             </div>
-            <div class="tg-actions"><button id="tgCancel" type="button">Cancel</button><button id="tgGenerate"
-                    class="tg-generate" type="button">Generate World</button></div>
+            <div class="tg-actions"><button id="tgCancel" type="button" data-i18n="cancel">Cancel</button><button id="tgGenerate"
+                    class="tg-generate" type="button" data-i18n="generate_world">Generate World</button></div>
         </div>
     </div>
     <div id="mainMenu" class="screen hidden minecraft-menu">
@@ -3625,7 +3620,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             <div class="mc-logo" aria-label="Blockcraft">
                 <div class="mc-logo-main">BLOCKCRAFT</div>
                 <div class="mc-logo-shadow">BLOCKCRAFT</div>
-                <div class="mc-logo-sub">A VOXEL ADVENTURE</div>
+                <div class="mc-logo-sub" data-i18n="voxel_adventure">A VOXEL ADVENTURE</div>
             </div>
             <div class="mc-menu-buttons">
                 <button id="continueButton" class="mc-button mc-button-wide" type="button" data-i18n="play">Play</button>
@@ -3634,7 +3629,7 @@ body.in-game-ui #inGameShadersButton{display:block}
                     <button id="realmsButton" class="mc-button" type="button" data-i18n="realms">Realms</button>
                 </div>
                 <button id="marketplaceButton" class="mc-button mc-button-wide" type="button" data-i18n="marketplace">Marketplace</button>
-                <button id="accountButton" class="mc-button mc-button-wide" type="button">Sign in for Online
+                <button id="accountButton" class="mc-button mc-button-wide" type="button" data-i18n="online_services">Sign in for Online
                     Services</button>
             </div>
             <div class="mc-side-left">
@@ -3644,62 +3639,62 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <button id="dressingRoomButton" class="mc-side-button" type="button" data-i18n="dressing_room">Dressing Room</button>
             </div>
             <div class="mc-menu-footer">
-                <span>Blockcraft Survival</span>
-                <span>Desktop + Mobile</span>
+                <span data-i18n="blockcraft_survival">Blockcraft Survival</span>
+                <span data-i18n="desktop_mobile">Desktop + Mobile</span>
             </div>
         </div>
     </div>
     <div id="registerMenu" class="screen hidden">
         <div class="panel auth-panel">
-            <h2>Register</h2>
-            <p class="menu-note">Create your Blockcraft account and choose an available username.</p>
-            <div class="option"><label for="regUsername">Username</label><input id="regUsername" type="text"
-                    autocomplete="username" maxlength="16" placeholder="Choose a unique username"><small
+            <h2 data-i18n="register_title">Register</h2>
+            <p class="menu-note" data-i18n="register_description">Create your Blockcraft account and choose an available username.</p>
+            <div class="option"><label for="regUsername" data-i18n="username">Username</label><input id="regUsername" type="text"
+                    autocomplete="username" maxlength="16" placeholder="Choose a unique username" data-i18n-placeholder="username_placeholder"><small
                     id="regUsernameStatus" class="menu-note"></small></div>
-            <div class="option"><label for="regEmail">Email</label><input id="regEmail" type="email"
+            <div class="option"><label for="regEmail" data-i18n="email">Email</label><input id="regEmail" type="email"
                     autocomplete="email" placeholder="you@example.com"></div>
-            <div class="option"><label for="regPassword">Password</label><input id="regPassword" type="password"
-                    autocomplete="new-password" placeholder="At least 6 characters"></div>
+            <div class="option"><label for="regPassword" data-i18n="password">Password</label><input id="regPassword" type="password"
+                    autocomplete="new-password" placeholder="At least 6 characters" data-i18n-placeholder="password_placeholder"></div>
             <div id="regError" class="auth-error"></div><button id="regSubmit" class="button primary"
-                type="button">REGISTER</button><button id="goLoginButton" class="button" type="button">ALREADY HAVE AN
-                ACCOUNT? LOGIN</button><button id="regBack" class="button" type="button">BACK</button>
+                type="button" data-i18n="register">REGISTER</button><button id="goLoginButton" class="button" type="button" data-i18n="already_have_account">ALREADY HAVE AN
+                ACCOUNT? LOGIN</button><button id="regBack" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="loginMenu" class="screen hidden">
         <div class="panel auth-panel">
-            <h2>Login</h2>
-            <p class="menu-note">Sign in with your email or your Blockcraft username.</p>
-            <div class="option"><label for="loginIdentity">Email or Username</label><input id="loginIdentity"
-                    type="text" autocomplete="username" placeholder="you@example.com or Username"></div>
-            <div class="option"><label for="loginPassword">Password</label><input id="loginPassword" type="password"
+            <h2 data-i18n="login_title">Login</h2>
+            <p class="menu-note" data-i18n="login_description">Sign in with your email or your Blockcraft username.</p>
+            <div class="option"><label for="loginIdentity" data-i18n="email_or_username">Email or Username</label><input id="loginIdentity"
+                    type="text" autocomplete="username" placeholder="you@example.com or Username" data-i18n-placeholder="email_username_placeholder"></div>
+            <div class="option"><label for="loginPassword" data-i18n="password">Password</label><input id="loginPassword" type="password"
                     autocomplete="current-password" placeholder="Your password"></div>
             <div id="loginError" class="auth-error"></div><button id="loginSubmit" class="button primary"
-                type="button">LOGIN</button><button id="goRegisterButton" class="button" type="button">NEED AN ACCOUNT?
-                REGISTER</button><button id="loginBack" class="button" type="button">BACK</button>
+                type="button" data-i18n="login">LOGIN</button><button id="goRegisterButton" class="button" type="button" data-i18n="need_account">NEED AN ACCOUNT?
+                REGISTER</button><button id="loginBack" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="worldMenu" class="screen hidden">
         <div class="panel world-panel">
-            <h2>Worlds</h2>
+            <h2 data-i18n="worlds">Worlds</h2>
             <div id="worldList" class="world-list"></div><button id="newWorldFormButton" class="button primary"
-                type="button">+ CREATE NEW WORLD</button>
+                type="button" data-i18n="create_new_world">+ CREATE NEW WORLD</button>
             <div id="newWorldForm" class="new-world-form hidden">
-                <div class="option"><label for="worldName">World Name</label><input id="worldName" type="text"
-                        value="My World" maxlength="32"></div>
-                <div class="option"><label for="terrainType">Terrain</label><select id="terrainType">
-                        <option value="normal">Normal</option>
-                        <option value="mountains">Mountains</option>
-                        <option value="flat">Flat</option>
-                        <option value="islands">Islands</option>
-                        <option value="desert">Desert</option>
-                        <option value="snow">Snowy</option>
+                <div class="option"><label for="worldName" data-i18n="world_name">World Name</label><input id="worldName" type="text"
+                        value="My World" maxlength="32" data-i18n-placeholder="my_world"></div>
+                <div class="option"><label for="terrainType" data-i18n="terrain">Terrain</label><select id="terrainType">
+                        <option value="normal" data-i18n="normal">Normal</option>
+                        <option value="mountains" data-i18n="mountains">Mountains</option>
+                        <option value="flat" data-i18n="flat">Flat</option>
+                        <option value="islands" data-i18n="islands">Islands</option>
+                        <option value="desert" data-i18n="desert">Desert</option>
+                        <option value="snow" data-i18n="snowy">Snowy</option>
                     </select></div>
-                <div class="option"><label for="seed">World Seed</label>
-                    <div class="seed-row"><input id="seed" type="number" placeholder="Random"><button id="randomSeed"
+                <div class="option"><label for="seed" data-i18n="world_seed">World Seed</label>
+                    <div class="seed-row"><input id="seed" type="number" placeholder="Random" data-i18n-placeholder="random"><button id="randomSeed"
                             class="small-button" type="button">🎲</button></div>
-                </div><button id="generateButton" class="button primary" type="button">CREATE WORLD</button><button
-                    id="cancelNewWorldButton" class="button" type="button">CANCEL</button>
-            </div><button id="backWorldButton" class="button" type="button">BACK</button>
+                </div><button id="generateButton" class="button primary" type="button" data-i18n="create_world">CREATE WORLD</button><button
+                    id="cancelNewWorldButton" class="button" type="button" data-i18n="cancel">CANCEL</button>
+            </div><button id="backWorldButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="settingsMenu" class="screen hidden">
@@ -3713,14 +3708,14 @@ body.in-game-ui #inGameShadersButton{display:block}
                         class="range-value">4</span></label><input id="sensitivity" type="range" min="1" max="10"
                     value="4" style="width:100%"></div>
             <div class="option"><label for="renderDistance" data-i18n="render_distance">Render Distance</label><select id="renderDistance">
-                    <option value="35">Low</option>
-                    <option value="55" selected>Medium</option>
-                    <option value="75">High</option>
+                    <option value="35" data-i18n="low">Low</option>
+                    <option value="55" selected data-i18n="medium">Medium</option>
+                    <option value="75" data-i18n="high">High</option>
                 </select></div>
             <div class="option"><label for="graphicsQuality" data-i18n="graphics_quality">Graphics Quality</label><select id="graphicsQuality">
-                    <option value="low">Low</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="high">High</option>
+                    <option value="low" data-i18n="low">Low</option>
+                    <option value="medium" selected data-i18n="medium">Medium</option>
+                    <option value="high" data-i18n="high">High</option>
                 </select></div>
             <div class="option"><label for="brightness" data-i18n="brightness">Brightness <span id="brightnessValue"
                         class="range-value">100%</span></label><input id="brightness" type="range" min="70" max="130"
@@ -3729,16 +3724,16 @@ body.in-game-ui #inGameShadersButton{display:block}
                         class="range-value">100%</span></label><input id="uiScale" type="range" min="80" max="130"
                     value="100" style="width:100%"></div>
             <div class="option"><label for="invertY" data-i18n="invert_look">Invert Look</label><select id="invertY">
-                    <option value="off" selected>Off</option>
-                    <option value="on">On</option>
+                    <option value="off" selected data-i18n="off">Off</option>
+                    <option value="on" data-i18n="on">On</option>
                 </select></div>
             <div class="option"><label for="autoSave" data-i18n="auto_save">Auto Save</label><select id="autoSave">
-                    <option value="on" selected>On</option>
-                    <option value="off">Off</option>
+                    <option value="on" selected data-i18n="on">On</option>
+                    <option value="off" data-i18n="off">Off</option>
                 </select></div>
             <div class="option"><label for="showHelp" data-i18n="in_game_help">In-game Help</label><select id="showHelp">
-                    <option value="on" selected>Show</option>
-                    <option value="off">Hide</option>
+                    <option value="on" selected data-i18n="show">Show</option>
+                    <option value="off" data-i18n="hide">Hide</option>
                 </select></div>
             <button id="resetSettingsButton" class="button" type="button" data-i18n="reset_settings">RESET SETTINGS</button><button
                 id="backSettingsButton" class="button primary" type="button" data-i18n="done">DONE</button>
@@ -3746,36 +3741,36 @@ body.in-game-ui #inGameShadersButton{display:block}
     </div>
     <div id="realmsMenu" class="screen hidden">
         <div class="panel">
-            <h2>Realms</h2>
-            <div class="menu-note">Play with friends using Blockcraft's peer-to-peer multiplayer. Multiplayer opens only
-                when you enter a world.</div><button id="openRealmsButton" class="button" type="button">OPEN
-                MULTIPLAYER</button><button id="backRealmsButton" class="button" type="button">BACK</button>
+            <h2 data-i18n="realms">Realms</h2>
+            <div class="menu-note" data-i18n="realms_description">Play with friends using Blockcraft's peer-to-peer multiplayer. Multiplayer opens only
+                when you enter a world.</div><button id="openRealmsButton" class="button" type="button" data-i18n="open_multiplayer">OPEN
+                MULTIPLAYER</button><button id="backRealmsButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="marketplaceMenu" class="screen hidden">
         <div class="panel">
-            <h2>Marketplace</h2>
-            <div class="menu-note">The Blockcraft Marketplace is coming soon.</div><button id="backMarketplaceButton"
-                class="button" type="button">BACK</button>
+            <h2 data-i18n="marketplace">Marketplace</h2>
+            <div class="menu-note" data-i18n="marketplace_coming_soon">The Blockcraft Marketplace is coming soon.</div><button id="backMarketplaceButton"
+                class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="profileMenu" class="screen hidden">
         <div class="panel">
-            <h2>Profile</h2>
-            <div class="menu-note">Player profile<br><strong>Player</strong></div><button id="backProfileButton"
-                class="button" type="button">BACK</button>
+            <h2 data-i18n="profile">Profile</h2>
+            <div class="menu-note"><span data-i18n="player_profile">Player profile</span><br><strong>Player</strong></div><button id="backProfileButton"
+                class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="dressingRoomMenu" class="screen hidden">
         <div class="panel">
-            <h2>Dressing Room</h2>
-            <div class="menu-note">Customize your Blockcraft character. More options are coming soon.</div><button
-                id="backDressingButton" class="button" type="button">BACK</button>
+            <h2 data-i18n="dressing_room">Dressing Room</h2>
+            <div class="menu-note" data-i18n="dressing_description">Customize your Blockcraft character. More options are coming soon.</div><button
+                id="backDressingButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="errorScreen">
         <div class="error-box">
-            <h2>Blockcraft could not start</h2>
+            <h2 data-i18n="startup_error">Blockcraft could not start</h2>
             <div id="errorMessage"></div><br><button class="button" type="button"
                 onclick="location.reload()">RELOAD</button>
         </div>
@@ -3796,99 +3791,98 @@ body.in-game-ui #inGameShadersButton{display:block}
             <div id="hungerText" class="survival-text">20 / 20</div>
         </div>
     </div>
-    <div id="worldTime" class="world-time">☀ Day 12:00</div>
+    <div id="worldTime" class="world-time">☀ <span data-i18n="day_label">Day</span> 12:00</div>
     <div id="crosshair">+</div>
-    <div id="status">Blockcraft Survival</div>
+    <div id="status" data-i18n="blockcraft_survival">Blockcraft Survival</div>
     <div id="hotbar"></div>
-    <div id="help"><b>Blockcraft Survival</b><br>Click to play · WASD move · Space jump<br>Shift sprint · Left click attack / mine ·
-        Right click place<br>1–5 select block · R eat food · Mine blocks to collect them · Night brings zombies · Esc unlock</div>
+    <div id="help"><b data-i18n="blockcraft_survival">Blockcraft Survival</b><br><span data-i18n="help_click_to_play">Click to play</span> · WASD <span data-i18n="move">move</span> · Space <span data-i18n="jump">jump</span><br>Shift <span data-i18n="sprint">sprint</span> · <span data-i18n="left_click_attack">Left click attack / mine</span> · <span data-i18n="right_click_place">Right click place</span><br>1–5 <span data-i18n="select_block">select block</span> · R <span data-i18n="eat">eat food</span> · <span data-i18n="mine_collect">Mine blocks to collect them</span> · <span data-i18n="night_zombies">Night brings zombies</span> · Esc <span data-i18n="unlock_mouse">unlock mouse</span></div>
     <div id="deathOverlay">
         <div class="death-card">
-            <div class="death-title">YOU DIED</div>
-            <div class="death-subtitle">Respawning...</div>
+            <div class="death-title" data-i18n="you_died">YOU DIED</div>
+            <div class="death-subtitle" data-i18n="respawning">Respawning...</div>
         </div>
     </div>
     <div id="mobileExtraButtons"><button id="chatButton" class="extra-btn" type="button" title="Chat">💬</button><button
             id="emotesButton" class="extra-btn" type="button" title="Emotes">😀</button><button id="optionsIngameButton"
             class="extra-btn" type="button" title="Options">⚙️</button></div>
     <div id="chatPanel" class="game-panel hidden"><button class="close-x" data-close="chatPanel">✕</button>
-        <h2>💬 Chat</h2>
+        <h2 data-i18n="chat">💬 Chat</h2>
         <div id="chatLog" class="chat-log"></div>
-        <div class="chat-row"><input id="chatInput" maxlength="180" placeholder="Type a message..."><button
-                id="chatSend" type="button">SEND</button></div>
+        <div class="chat-row"><input id="chatInput" maxlength="180" placeholder="Type a message..." data-i18n-placeholder="chat_placeholder"><button
+                id="chatSend" type="button" data-i18n="send">SEND</button></div>
     </div>
     <div id="emotesPanel" class="game-panel hidden"><button class="close-x" data-close="emotesPanel">✕</button>
-        <h2>😀 Emotes</h2>
+        <h2 data-i18n="emotes">😀 Emotes</h2>
         <div id="emoteGrid" class="emote-grid"></div>
     </div>
     <div id="ingameOptionsPanel" class="game-panel hidden"><button class="close-x"
             data-close="ingameOptionsPanel">✕</button>
-        <h2>⚙️ In-game Options</h2>
-        <div class="option"><label for="mpName">Player Name</label><input id="mpName" class="mp-input" maxlength="20"
-                value="Player"></div><button id="openMultiplayerButton" class="mp-button" type="button">👥 Multiplayer /
-            P2P</button><button id="leaveWorldMobileButton" class="mp-button" type="button">🚪 SAVE &amp; LEAVE
-            WORLD</button><button id="resumeButton" class="mp-button secondary" type="button">RESUME GAME</button>
+        <h2 data-i18n="ingame_options">⚙️ In-game Options</h2>
+        <div class="option"><label for="mpName" data-i18n="player_name">Player Name</label><input id="mpName" class="mp-input" maxlength="20"
+                value="Player"></div><button id="openMultiplayerButton" class="mp-button" type="button" data-i18n="multiplayer_p2p">👥 Multiplayer /
+            P2P</button><button id="leaveWorldMobileButton" class="mp-button" type="button" data-i18n="save_leave_world">🚪 SAVE &amp; LEAVE
+            WORLD</button><button id="resumeButton" class="mp-button secondary" type="button" data-i18n="resume_game">RESUME GAME</button>
     </div>
     <div id="multiplayerPanel" class="game-panel hidden">
         <button class="close-x" data-close="multiplayerPanel">✕</button>
-        <h2>👥 Multiplayer Rooms</h2>
+        <h2 data-i18n="multiplayer_rooms">👥 Multiplayer Rooms</h2>
         <div id="mpStatus" class="mp-status">Offline · Create a room or join a friend's room.</div>
-        <div class="option"><label for="mpName2">Player Name</label><input id="mpName2" class="mp-input" maxlength="20"
+        <div class="option"><label for="mpName2" data-i18n="player_name">Player Name</label><input id="mpName2" class="mp-input" maxlength="20"
                 value="Player"></div>
         <div class="mp-actions">
-            <button id="mpCreate" class="mp-button" type="button">🏠 CREATE ROOM</button>
+            <button id="mpCreate" class="mp-button" type="button" data-i18n="create_room">🏠 CREATE ROOM</button>
         </div>
-        <div class="option"><label for="mpRoomCode">Your Room Code</label><input id="mpRoomCode" class="mp-input"
-                readonly placeholder="Create a room first"></div>
+        <div class="option"><label for="mpRoomCode" data-i18n="your_room_code">Your Room Code</label><input id="mpRoomCode" class="mp-input"
+                readonly placeholder="Create a room first" data-i18n-placeholder="create_room_first"></div>
         <div class="mp-actions">
-            <button id="mpCopy" class="mp-button secondary" type="button">📋 COPY INVITE</button>
-            <button id="mpShare" class="mp-button secondary" type="button">🔗 SHARE INVITE</button>
+            <button id="mpCopy" class="mp-button secondary" type="button" data-i18n="copy_invite">📋 COPY INVITE</button>
+            <button id="mpShare" class="mp-button secondary" type="button" data-i18n="share_invite">🔗 SHARE INVITE</button>
         </div>
-        <div class="option"><label for="mpJoinCode">Join Room</label><input id="mpJoinCode" class="mp-input"
-                maxlength="100" placeholder="Paste your friend's room code"></div>
-        <div class="mp-actions"><button id="mpJoin" class="mp-button" type="button">🚪 JOIN ROOM</button><button
-                id="mpDisconnect" class="mp-button secondary" type="button">DISCONNECT</button></div>
+        <div class="option"><label for="mpJoinCode" data-i18n="join_room">Join Room</label><input id="mpJoinCode" class="mp-input"
+                maxlength="100" placeholder="Paste your friend's room code" data-i18n-placeholder="paste_room_code"></div>
+        <div class="mp-actions"><button id="mpJoin" class="mp-button" type="button" data-i18n="join_room_button">🚪 JOIN ROOM</button><button
+                id="mpDisconnect" class="mp-button secondary" type="button" data-i18n="disconnect">DISCONNECT</button></div>
         <div id="mpPlayers" class="mp-status">Players: 1</div>
     </div>
     <div id="pcControls" aria-hidden="true">
         <div class="pc-controls-card">
-            <div class="pc-controls-title">PC Controls</div>
+            <div class="pc-controls-title" data-i18n="pc_controls">PC Controls</div>
             <div class="pc-control-grid">
-                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
-                <span><kbd>Mouse</kbd> Look</span>
-                <span><kbd>Space</kbd> Jump</span>
-                <span><kbd>Shift</kbd> Sprint</span>
-                <span><kbd>LMB</kbd> Break / Attack</span>
-                <span><kbd>RMB</kbd> Place Block</span>
-                <span><kbd>1–4</kbd> Hotbar</span>
-                <span><kbd>Esc</kbd> Pause / Unlock Mouse</span>
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span data-i18n="move">Move</span></span>
+                <span><kbd>Mouse</kbd> <span data-i18n="look">Look</span></span>
+                <span><kbd>Space</kbd> <span data-i18n="jump">Jump</span></span>
+                <span><kbd>Shift</kbd> <span data-i18n="sprint">Sprint</span></span>
+                <span><kbd>LMB</kbd> <span data-i18n="break_attack">Break / Attack</span></span>
+                <span><kbd>RMB</kbd> <span data-i18n="place_block">Place Block</span></span>
+                <span><kbd>1–4</kbd> <span data-i18n="hotbar">Hotbar</span></span>
+                <span><kbd>Esc</kbd> <span data-i18n="pause_unlock_mouse">Pause / Unlock Mouse</span></span>
             </div>
         </div>
     </div>
-    <button id="inGameShadersButton" type="button" aria-label="Open shader settings">✦ Shaders</button>
+    <button id="inGameShadersButton" type="button" aria-label="Open shader settings" data-i18n="shaders">✦ Shaders</button>
     <div id="inGameShadersPanel" class="hidden" role="dialog" aria-modal="false" aria-labelledby="inGameShadersTitle">
-      <div class="shader-panel-head"><h2 id="inGameShadersTitle">Graphics &amp; Shaders</h2><button id="closeShadersButton" type="button" aria-label="Close shader settings">×</button></div>
-      <p class="shader-panel-subtitle">Adjust the look and performance of your world.</p>
-      <div class="option"><label for="brShaderQuality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
-      <div class="option"><label><input id="brShaderBloom" type="checkbox" checked> Bloom &amp; natural light glow</label></div>
-      <div class="option"><label><input id="brShaderVignette" type="checkbox" checked> Cinematic lens shading</label></div>
-      <div class="shader-section-title">LIGHTING &amp; COLOR</div>
-      <div class="option shader-range"><label for="brShaderExposure">Exposure <output id="brShaderExposureValue">1.12</output></label><input id="brShaderExposure" type="range" min="0.6" max="1.6" step="0.01" value="1.12"></div>
-      <div class="option shader-range"><label for="brShaderBloomStrength">Bloom intensity <output id="brShaderBloomStrengthValue">0.48</output></label><input id="brShaderBloomStrength" type="range" min="0" max="1.2" step="0.01" value="0.48"></div>
-      <div class="option shader-range"><label for="brShaderSaturation">Color saturation <output id="brShaderSaturationValue">1.15</output></label><input id="brShaderSaturation" type="range" min="0" max="2" step="0.01" value="1.15"></div>
-      <div class="option shader-range"><label for="brShaderContrast">Contrast <output id="brShaderContrastValue">1.09</output></label><input id="brShaderContrast" type="range" min="0.7" max="1.5" step="0.01" value="1.09"></div>
-      <div class="option shader-range"><label for="brShaderSharpness">Image sharpness <output id="brShaderSharpnessValue">0.26</output></label><input id="brShaderSharpness" type="range" min="0" max="0.8" step="0.01" value="0.26"></div>
-      <div class="option shader-range"><label for="brShaderGrain">Film grain <output id="brShaderGrainValue">0.02</output></label><input id="brShaderGrain" type="range" min="0" max="0.08" step="0.001" value="0.02"></div>
-      <div class="option"><label><input id="brShaderColorGrade" type="checkbox" checked> Cinematic color grading</label></div>
+      <div class="shader-panel-head"><h2 id="inGameShadersTitle" data-i18n="graphics_shaders">Graphics &amp; Shaders</h2><button id="closeShadersButton" type="button" aria-label="Close shader settings">×</button></div>
+      <p class="shader-panel-subtitle" data-i18n="shader_subtitle">Adjust the look and performance of your world.</p>
+      <div class="option"><label for="brShaderQuality" data-i18n="shader_quality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium" data-i18n="balanced">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
+      <div class="option"><label><input id="brShaderBloom" type="checkbox" checked> <span data-i18n="bloom_natural_light">Bloom &amp; natural light glow</span></label></div>
+      <div class="option"><label><input id="brShaderVignette" type="checkbox" checked> <span data-i18n="cinematic_vignette">Cinematic lens shading</span></label></div>
+      <div class="shader-section-title" data-i18n="lighting_color">LIGHTING &amp; COLOR</div>
+      <div class="option shader-range"><label for="brShaderExposure" data-i18n="exposure">Exposure <output id="brShaderExposureValue">1.12</output></label><input id="brShaderExposure" type="range" min="0.6" max="1.6" step="0.01" value="1.12"></div>
+      <div class="option shader-range"><label for="brShaderBloomStrength" data-i18n="bloom_intensity">Bloom intensity <output id="brShaderBloomStrengthValue">0.48</output></label><input id="brShaderBloomStrength" type="range" min="0" max="1.2" step="0.01" value="0.48"></div>
+      <div class="option shader-range"><label for="brShaderSaturation" data-i18n="color_saturation">Color saturation <output id="brShaderSaturationValue">1.15</output></label><input id="brShaderSaturation" type="range" min="0" max="2" step="0.01" value="1.15"></div>
+      <div class="option shader-range"><label for="brShaderContrast" data-i18n="contrast">Contrast <output id="brShaderContrastValue">1.09</output></label><input id="brShaderContrast" type="range" min="0.7" max="1.5" step="0.01" value="1.09"></div>
+      <div class="option shader-range"><label for="brShaderSharpness" data-i18n="image_sharpness">Image sharpness <output id="brShaderSharpnessValue">0.26</output></label><input id="brShaderSharpness" type="range" min="0" max="0.8" step="0.01" value="0.26"></div>
+      <div class="option shader-range"><label for="brShaderGrain" data-i18n="film_grain">Film grain <output id="brShaderGrainValue">0.02</output></label><input id="brShaderGrain" type="range" min="0" max="0.08" step="0.001" value="0.02"></div>
+      <div class="option"><label><input id="brShaderColorGrade" type="checkbox" checked> <span data-i18n="cinematic_color_grade">Cinematic color grading</span></label></div>
 
-      <div class="shader-panel-note">Ultra Realistic uses more GPU power. Performance mode is recommended for phones and tablets.</div>
+      <div class="shader-panel-note" data-i18n="shader_note">Ultra Realistic uses more GPU power. Performance mode is recommended for phones and tablets.</div>
     </div>
     <div id="pauseOverlay" class="screen hidden">
         <div class="pause-card">
-            <div class="pause-title">Game Menu</div>
-            <button id="resumePauseButton" class="mc-button mc-button-wide" type="button">Back to Game</button>
-            <button id="pauseSettingsButton" class="mc-button mc-button-wide" type="button">Settings</button>
-            <button id="quitWorldButton" class="mc-button mc-button-wide" type="button">Save &amp; Quit to Menu</button>
+            <div class="pause-title" data-i18n="game_menu">Game Menu</div>
+            <button id="resumePauseButton" class="mc-button mc-button-wide" type="button" data-i18n="back_to_game">Back to Game</button>
+            <button id="pauseSettingsButton" class="mc-button mc-button-wide" type="button" data-i18n="settings">Settings</button>
+            <button id="quitWorldButton" class="mc-button mc-button-wide" type="button" data-i18n="save_quit_menu">Save &amp; Quit to Menu</button>
         </div>
     </div>
     <div id="mobileControls">
@@ -3937,7 +3931,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         let firebaseAuth = null, firebaseDb = null, currentUser = null, authMode = "register";
         function onlineSignedIn() { return !!currentUser }
         function setAuthError(message) { $("#regError,#loginError").textContent = message || "" }
-        function refreshAuthUI() { const signedIn = onlineSignedIn(); $("#accountButton").textContent = signedIn ? `Online: ${currentUser.displayName || currentUser.email}` : "Sign in for Online Services"; if (signedIn) { $("#registerMenu").classList.add("hidden"); $("#loginMenu").classList.add("hidden"); } }
+        function refreshAuthUI() { const signedIn = onlineSignedIn(); $("#accountButton").textContent = signedIn ? `${tr("online", "Online")}: ${currentUser.displayName || currentUser.email}` : tr("online_services", "Sign in for Online Services"); if (signedIn) { $("#registerMenu").classList.add("hidden"); $("#loginMenu").classList.add("hidden"); } }
         try { if (window.firebase && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY") { firebase.initializeApp(FIREBASE_CONFIG); firebaseAuth = firebase.auth(); firebaseDb = firebase.firestore(); firebaseAuth.onAuthStateChanged(user => { currentUser = user; refreshAuthUI() }) } } catch (e) { console.warn("Firebase authentication unavailable", e) }
         let gameActive = false, generationInProgress = false, generationId = 0, world = new Map();
         const CHUNK_SIZE = 16, INITIAL_CHUNK_RADIUS = 1, LOW_DEVICE = (window.matchMedia("(pointer:coarse)").matches || innerWidth <= 800 || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 4), STREAM_CHUNK_RADIUS = LOW_DEVICE ? 3 : 4, UNLOAD_CHUNK_RADIUS = LOW_DEVICE ? 4 : 6, CHUNK_STREAM_BUDGET_MS = LOW_DEVICE ? 2 : 4, MAX_CHUNKS_PER_TICK = LOW_DEVICE ? 1 : 2, MAX_UNLOADS_PER_TICK = 1;
@@ -3997,15 +3991,16 @@ body.in-game-ui #inGameShadersButton{display:block}
         const dayNight = { time: 12 * 60, duration: 720, skyDay: new THREE.Color(0x87ceeb), skyNight: new THREE.Color(0x071327), fogDay: new THREE.Color(0x87ceeb), fogNight: new THREE.Color(0x0b1630) };
         const mobile = { x: 0, y: 0, jump: false, sprint: false };
         let activeTranslations = {};
+        function tr(key, fallback = "") { return Object.prototype.hasOwnProperty.call(activeTranslations, key) ? activeTranslations[key] : fallback; }
         async function applyLanguage(language) {
-            const code = ["en","de","fr","es"].includes(language) ? language : "en";
+            const code = ["en", "de", "fr", "es"].includes(language) ? language : "en";
             try {
-                const response = await fetch(`../assets/lang/${code}.yml`, { cache: "no-cache" });
+                const response = await fetch("../assets/lang/" + code + ".yml", { cache: "no-cache" });
                 if (!response.ok) throw new Error("Language file unavailable");
                 const parsed = {};
                 for (const line of (await response.text()).split(/\r?\n/)) {
-                    const match = line.match(/^([a-z0-9_]+):\s*"(.*)"\s*$/i);
-                    if (match) { try { parsed[match[1]] = JSON.parse(`"${match[2]}"`) } catch (_) { parsed[match[1]] = match[2] } }
+                    const match = line.match(/^([a-z0-9_]+):\s*("(?:[^"\\]|\\.)*")\s*$/i);
+                    if (match) { try { parsed[match[1]] = JSON.parse(match[2]) } catch (_) { parsed[match[1]] = match[2].slice(1, -1) } }
                 }
                 activeTranslations = parsed;
             } catch (error) {
@@ -4014,12 +4009,16 @@ body.in-game-ui #inGameShadersButton{display:block}
             }
             document.documentElement.lang = code;
             document.querySelectorAll("[data-i18n]").forEach(node => {
-                const value = activeTranslations[node.dataset.i18n];
-                if (typeof value !== "string") return;
+                const value = tr(node.dataset.i18n, "");
+                if (!value) return;
                 const textNode = Array.from(node.childNodes).find(child => child.nodeType === Node.TEXT_NODE && child.nodeValue.trim());
                 if (textNode) textNode.nodeValue = value;
-                else node.textContent = value;
+                else if (!node.children.length) node.textContent = value;
             });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(node => { node.placeholder = tr(node.dataset.i18nPlaceholder, node.placeholder) });
+            document.querySelectorAll("[data-i18n-title]").forEach(node => { node.title = tr(node.dataset.i18nTitle, node.title) });
+            document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", tr(node.dataset.i18nAria, node.getAttribute("aria-label") || "")) });
+            if (typeof refreshAuthUI === "function") refreshAuthUI();
         }
         function setLoading(p, t) { p = Math.max(0, Math.min(100, Number(p) || 0)); loadingProgress.style.width = p + "%"; loadingPercent.textContent = Math.round(p) + "%"; loadingText.textContent = t || ""; }
         function showError(m) { gameActive = false; resetInputs(); try { if (document.pointerLockElement) document.exitPointerLock() } catch (_) { } $("#errorMessage").textContent = String(m || "Unknown error"); loadingScreen.classList.add("hidden"); terrainGenerator.classList.remove("active"); document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden")); $("#errorScreen").style.display = "flex"; }
@@ -4107,7 +4106,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             };
             hotbarElement.innerHTML = hotbar.map((type, i) => {
                 const block = blocks[type] || {};
-                const name = String(block.name || type);
+                const name = tr("block_" + type, String(block.name || type));
                 const color = colorToCss(block.color);
                 return `<div class="slot ${i === selectedBlock ? "selected" : ""}" data-index="${i}" title="${name} · ${inventory[type] || 0} available"><div class="swatch" style="background-color:${color}"></div><span>${i + 1} ${name}</span><small class="stack-count">×${inventory[type] || 0}</small></div>`;
             }).join("");
@@ -4119,15 +4118,15 @@ body.in-game-ui #inGameShadersButton{display:block}
             }));
         } drawHotbar();
         const raycaster = new THREE.Raycaster(); raycaster.far = 7; function rebuildChunksAt(x, z) { const cx = worldToChunkCoord(x), cz = worldToChunkCoord(z), lx = x - cx * CHUNK_SIZE, lz = z - cz * CHUNK_SIZE, set = new Set([chunkKeyFor(cx, cz)]); if (lx === 0) set.add(chunkKeyFor(cx - 1, cz)); if (lx === CHUNK_SIZE - 1) set.add(chunkKeyFor(cx + 1, cz)); if (lz === 0) set.add(chunkKeyFor(cx, cz - 1)); if (lz === CHUNK_SIZE - 1) set.add(chunkKeyFor(cx, cz + 1)); for (const k of set) if (generatedChunks.has(k)) { const [a, b] = k.split(",").map(Number); buildChunkMesh(a, b) } }
-        function eatFood() { if (!gameActive || survival.dead) return; let item = "", restore = 0; if (inventory.raw_meat > 0) { item = "raw meat"; inventory.raw_meat--; restore = 6 } else if (inventory.rotten_flesh > 0) { item = "rotten flesh"; inventory.rotten_flesh--; restore = 3 } if (!item) { status.textContent = "No food — hunt animals or zombies"; return } survival.hunger = Math.min(survival.maxHunger, survival.hunger + restore); updateSurvivalHud(); drawHotbar(); status.textContent = `Ate ${item} · +${restore} hunger`; queueWorldSave() }
-        function interact(button) { if (!gameActive || generationInProgress || survival.dead) return; raycaster.setFromCamera({ x: 0, y: 0 }, camera); const hits = raycaster.intersectObjects(getBlockMeshes(), false); if (!hits.length) return; const hit = hits[0]; if (!hit.face) return; if (button === 0) { const p = hit.point.clone().addScaledVector(hit.face.normal, -.01), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); const t = getBlock(x, y, z); if (t && y > 0) { inventory[t] = (inventory[t] || 0) + 1; setBlock(x, y, z, null); rebuildChunksAt(x, z); drawHotbar(); mpSend({ t: "blockEdit", x, y, z, block: null }); queueWorldSave() } return } if (button === 2) { const p = hit.point.clone().addScaledVector(hit.face.normal, .51), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); if (y < 0 || y >= worldHeight || getBlock(x, y, z)) return; const placeType = hotbar[selectedBlock]; if ((inventory[placeType] || 0) < 1) { status.textContent = `No ${placeType} — mine blocks first`; return } inventory[placeType]--; setBlock(x, y, z, placeType); if (collides(player.position)) { inventory[placeType]++; setBlock(x, y, z, null); rebuildChunksAt(x, z); drawHotbar(); return } rebuildChunksAt(x, z); drawHotbar(); mpSend({ t: "blockEdit", x, y, z, block: hotbar[selectedBlock] }); queueWorldSave() } }
+        function eatFood() { if (!gameActive || survival.dead) return; let item = "", restore = 0; if (inventory.raw_meat > 0) { item = "raw meat"; inventory.raw_meat--; restore = 6 } else if (inventory.rotten_flesh > 0) { item = "rotten flesh"; inventory.rotten_flesh--; restore = 3 } if (!item) { status.textContent = tr("no_food", "No food — hunt animals or zombies"); return } survival.hunger = Math.min(survival.maxHunger, survival.hunger + restore); updateSurvivalHud(); drawHotbar(); status.textContent = `${tr("ate_food", "Ate")} ${tr("block_" + item.replace(/ /g, "_"), item)} · +${restore} ${tr("hunger_restored", "hunger restored")}`; queueWorldSave() }
+        function interact(button) { if (!gameActive || generationInProgress || survival.dead) return; raycaster.setFromCamera({ x: 0, y: 0 }, camera); const hits = raycaster.intersectObjects(getBlockMeshes(), false); if (!hits.length) return; const hit = hits[0]; if (!hit.face) return; if (button === 0) { const p = hit.point.clone().addScaledVector(hit.face.normal, -.01), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); const t = getBlock(x, y, z); if (t && y > 0) { inventory[t] = (inventory[t] || 0) + 1; setBlock(x, y, z, null); rebuildChunksAt(x, z); drawHotbar(); mpSend({ t: "blockEdit", x, y, z, block: null }); queueWorldSave() } return } if (button === 2) { const p = hit.point.clone().addScaledVector(hit.face.normal, .51), x = Math.floor(p.x), y = Math.floor(p.y), z = Math.floor(p.z); if (y < 0 || y >= worldHeight || getBlock(x, y, z)) return; const placeType = hotbar[selectedBlock]; if ((inventory[placeType] || 0) < 1) { status.textContent = tr("no_block_mine", "No {block} — mine blocks first").replace("{block}", tr("block_" + placeType, placeType)); return } inventory[placeType]--; setBlock(x, y, z, placeType); if (collides(player.position)) { inventory[placeType]++; setBlock(x, y, z, null); rebuildChunksAt(x, z); drawHotbar(); return } rebuildChunksAt(x, z); drawHotbar(); mpSend({ t: "blockEdit", x, y, z, block: hotbar[selectedBlock] }); queueWorldSave() } }
         window.addEventListener("keydown", e => { if (!gameActive) return; if (e.code === "KeyR") { e.preventDefault(); eatFood(); return } player.keys.add(e.code); if (["KeyW", "KeyA", "KeyS", "KeyD", "Space", "ShiftLeft", "ShiftRight"].includes(e.code)) e.preventDefault(); const n = Number(e.key); if (n >= 1 && n <= hotbar.length) { selectedBlock = n - 1; drawHotbar() } }); window.addEventListener("keyup", e => player.keys.delete(e.code));
         renderer.domElement.addEventListener("click", () => { if (!gameActive || isMobile()) return; if (document.pointerLockElement !== renderer.domElement) try { renderer.domElement.requestPointerLock() } catch (_) { } }); document.addEventListener("mousemove", e => { if (!gameActive || document.pointerLockElement !== renderer.domElement) return; const s = Number(sensitivityInput.value) * .0005; player.yaw -= e.movementX * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * e.movementY * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); renderer.domElement.addEventListener("contextmenu", e => e.preventDefault());
         const joystick = $("#joystick"), joystickKnob = $("#joystickKnob"), lookArea = $("#lookArea"); let joystickPointer = null, lookPointer = null, lookX = 0, lookY = 0; function updateJoystick(e) { const r = joystick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let x = e.clientX - cx, y = e.clientY - cy, rad = r.width * .34, len = Math.hypot(x, y); if (len > rad) { x = x / len * rad; y = y / len * rad } mobile.x = THREE.MathUtils.clamp(x / rad, -1, 1); mobile.y = THREE.MathUtils.clamp(-y / rad, -1, 1); joystickKnob.style.transform = `translate(calc(-50% + ${x}px),calc(-50% + ${y}px))` } function resetJoystick() { joystickPointer = null; mobile.x = mobile.y = 0; joystickKnob.style.transform = "translate(-50%,-50%)" } joystick.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); joystickPointer = e.pointerId; try { joystick.setPointerCapture(e.pointerId) } catch (_) { } updateJoystick(e) }); joystick.addEventListener("pointermove", e => { if (e.pointerId === joystickPointer) updateJoystick(e) }); joystick.addEventListener("pointerup", resetJoystick); joystick.addEventListener("pointercancel", resetJoystick); lookArea.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); lookPointer = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { lookArea.setPointerCapture(e.pointerId) } catch (_) { } }); lookArea.addEventListener("pointermove", e => { if (!gameActive || e.pointerId !== lookPointer) return; const dx = e.clientX - lookX, dy = e.clientY - lookY; lookX = e.clientX; lookY = e.clientY; const s = Number(sensitivityInput.value) * .001; player.yaw -= dx * s; player.pitch = THREE.MathUtils.clamp(player.pitch - (gameSettings.invertY === "on" ? -1 : 1) * dy * s, -Math.PI / 2 + .01, Math.PI / 2 - .01) }); lookArea.addEventListener("pointerup", () => lookPointer = null); lookArea.addEventListener("pointercancel", () => lookPointer = null); function holdButton(el, prop) { el.addEventListener("pointerdown", e => { if (!gameActive) return; e.preventDefault(); mobile[prop] = true }); const r = () => mobile[prop] = false; el.addEventListener("pointerup", r); el.addEventListener("pointercancel", r); el.addEventListener("pointerleave", r) } holdButton($("#jumpButton"), "jump"); holdButton($("#sprintButton"), "sprint"); $("#breakButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); if (!attackMobAtCrosshair()) interact(0) } }); $("#placeButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); interact(2) } }); $("#eatButton").addEventListener("pointerdown", e => { if (gameActive) { e.preventDefault(); eatFood() } });
         function isMobile() { return window.matchMedia("(pointer:coarse)").matches || innerWidth <= 800 }
         let settingsReturn = "main";
         function setNonGameUI() { gameActive = false; document.body.classList.remove("in-game-ui"); saveShortcut.style.display = "none"; document.getElementById("mobileExtraButtons").style.display = "none"; document.getElementById("mobileControls").style.display = "none"; resetInputs(); try { if (document.pointerLockElement) document.exitPointerLock() } catch (_) { } closePanels() }
-        function showLoading(text = "Loading...") { setNonGameUI(); hideAllMenus(); loadingScreen.classList.remove("hidden"); setLoading(0, text) }
+        function showLoading(text = tr("loading", "Loading") + "...") { setNonGameUI(); hideAllMenus(); loadingScreen.classList.remove("hidden"); setLoading(0, text) }
         function hideAllMenus() { mainMenu.classList.add("hidden"); worldMenu.classList.add("hidden"); settingsMenu.classList.add("hidden"); realmsMenu.classList.add("hidden"); marketplaceMenu.classList.add("hidden"); profileMenu.classList.add("hidden"); dressingRoomMenu.classList.add("hidden"); registerMenu.classList.add("hidden"); loginMenu.classList.add("hidden"); terrainGenerator.classList.remove("active") }
         function showLoginMenu() { setNonGameUI(); loadingScreen.classList.add("hidden"); hideAllMenus(); $("#loginMenu").classList.remove("hidden"); setAuthError(""); setTimeout(() => $("#loginIdentity")?.focus(), 0) }
         function showRegisterMenu() { setNonGameUI(); loadingScreen.classList.add("hidden"); hideAllMenus(); $("#registerMenu").classList.remove("hidden"); setAuthError(""); setTimeout(() => $("#regUsername")?.focus(), 0) }
@@ -4140,7 +4139,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         $("#inGameShadersButton").addEventListener("click", () => shaderPanel.classList.toggle("hidden"));
         $("#closeShadersButton").addEventListener("click", () => shaderPanel.classList.add("hidden"));
         function showGame() { shaderPanel.classList.add("hidden"); loadingScreen.classList.add("hidden"); hideAllMenus(); closePanels(); gameActive = true; document.body.classList.add("in-game-ui"); saveShortcut.style.display = "block"; document.getElementById("mobileExtraButtons").style.display = "flex"; document.getElementById("mobileControls").style.display = isMobile() ? "block" : "none"; camera.position.set(player.position.x, player.position.y + player.eyeHeight, player.position.z) }
-        function updateDayNight(dt) { if (!gameActive) return; dayNight.time = (dayNight.time + dt * (1440 / dayNight.duration)) % 1440; const t = dayNight.time / 1440, angle = t * Math.PI * 2 - Math.PI / 2, s = Math.sin(angle), day = THREE.MathUtils.clamp(s * .5 + .5, 0, 1), night = 1 - day; sun.position.set(Math.cos(angle) * 40, Math.max(6, s * 40), Math.sin(angle) * 40); moon.position.set(-sun.position.x, Math.max(6, -sun.position.y), -sun.position.z); sun.intensity = .15 + 2.1 * day; moon.intensity = .03 + .15 * night; hemi.intensity = .35 + 1.8 * day; scene.background.copy(dayNight.skyNight).lerp(dayNight.skyDay, day); scene.fog.color.copy(dayNight.fogNight).lerp(dayNight.fogDay, day); scene.fog.near = Number(renderDistanceInput.value) * .36 * (.72 + .28 * day); scene.fog.far = Number(renderDistanceInput.value) * (.7 + .3 * day); worldTimeLabel.textContent = (day >= .35 ? "☀ Day " : "🌙 Night ") + formatTime(dayNight.time); worldTimeLabel.classList.toggle("night", day < .35) } function formatTime(m) { const h = Math.floor(m / 60) % 24, mm = Math.floor(m % 60).toString().padStart(2, "0"); return `${h.toString().padStart(2, "0")}:${mm}` }
+        function updateDayNight(dt) { if (!gameActive) return; dayNight.time = (dayNight.time + dt * (1440 / dayNight.duration)) % 1440; const t = dayNight.time / 1440, angle = t * Math.PI * 2 - Math.PI / 2, s = Math.sin(angle), day = THREE.MathUtils.clamp(s * .5 + .5, 0, 1), night = 1 - day; sun.position.set(Math.cos(angle) * 40, Math.max(6, s * 40), Math.sin(angle) * 40); moon.position.set(-sun.position.x, Math.max(6, -sun.position.y), -sun.position.z); sun.intensity = .15 + 2.1 * day; moon.intensity = .03 + .15 * night; hemi.intensity = .35 + 1.8 * day; scene.background.copy(dayNight.skyNight).lerp(dayNight.skyDay, day); scene.fog.color.copy(dayNight.fogNight).lerp(dayNight.fogDay, day); scene.fog.near = Number(renderDistanceInput.value) * .36 * (.72 + .28 * day); scene.fog.far = Number(renderDistanceInput.value) * (.7 + .3 * day); worldTimeLabel.textContent = (day >= .35 ? "☀ " + tr("day_label", "Day") + " " : "🌙 " + tr("night_label", "Night") + " ") + formatTime(dayNight.time); worldTimeLabel.classList.toggle("night", day < .35) } function formatTime(m) { const h = Math.floor(m / 60) % 24, mm = Math.floor(m % 60).toString().padStart(2, "0"); return `${h.toString().padStart(2, "0")}:${mm}` }
         /* MOBS */
         const mobs = []; const mobGroups = new Set(); const mobMaterials = { cow: new THREE.MeshLambertMaterial({ color: 0x6f5a49 }), white: new THREE.MeshLambertMaterial({ color: 0xf0f0eb }), black: new THREE.MeshLambertMaterial({ color: 0x292929 }), pig: new THREE.MeshLambertMaterial({ color: 0xe89aa7 }), zombie: new THREE.MeshLambertMaterial({ color: 0x4d8f62 }), eye: new THREE.MeshBasicMaterial({ color: 0xffefef }) }; const mobBodyGeo = new THREE.BoxGeometry(1, 1, 1), mobHeadGeo = new THREE.BoxGeometry(.62, .62, .62), mobLegGeo = new THREE.BoxGeometry(.22, .62, .22), mobEyeGeo = new THREE.BoxGeometry(.08, .08, .05); const MAX_MOBS = LOW_DEVICE ? 6 : 10; const mobClock = { spawn: 0 };
         function makeMob(type, x, y, z) { const root = new THREE.Group(), body = new THREE.Mesh(mobBodyGeo, type === "cow" ? mobMaterials.cow : type === "pig" ? mobMaterials.pig : mobMaterials.zombie), head = new THREE.Mesh(mobHeadGeo, type === "cow" ? mobMaterials.white : type === "pig" ? mobMaterials.pig : mobMaterials.zombie); body.scale.set(type === "zombie" ? .75 : 1.05, .78, type === "zombie" ? .6 : .62); body.position.y = 1.0; head.position.set(0, 1.72, .08); root.add(body, head); const legMat = type === "cow" ? mobMaterials.black : body.material; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const leg = new THREE.Mesh(mobLegGeo, legMat); leg.position.set(sx * (type === "zombie" ? .22 : .36), .43, sz * .2); root.add(leg) } if (type === "zombie") { for (const sx of [-1, 1]) { const eye = new THREE.Mesh(mobEyeGeo, mobMaterials.eye); eye.position.set(sx * .16, 1.78, .39); root.add(eye) } } root.position.set(x, y, z); scene.add(root); const mob = { type, group: root, velocity: new THREE.Vector3(), dir: Math.random() * Math.PI * 2, wander: 1 + Math.random() * 2, attackCooldown: 0, health: type === "zombie" ? 10 : 6, home: new THREE.Vector3(x, 0, z), dead: false }; mobs.push(mob); mobGroups.add(root); return mob }
@@ -4196,10 +4195,12 @@ body.in-game-ui #inGameShadersButton{display:block}
             return String(v).replace(/[&<>'"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c]));
         }
         function setMPStatus(t) { mpEls.status.textContent = t }
+        setMPStatus(tr("mp_offline", "Offline · Create a room or join a friend's room."));
         function updateMPPlayers() {
             const count = 1 + mp.remotePlayers.size;
-            mpEls.players.textContent = `Players: ${count}`;
+            mpEls.players.textContent = `${tr("players_count", "Players")}: ${count}`;
         }
+        updateMPPlayers();
         function openPanel(id) {
             ["chatPanel", "emotesPanel", "ingameOptionsPanel", "multiplayerPanel"].forEach(x => $("#" + x).classList.toggle("hidden", x !== id));
         }
@@ -4435,19 +4436,19 @@ body.in-game-ui #inGameShadersButton{display:block}
         function initHostPeer() {
             if (!window.Peer) throw new Error("PeerJS failed to load. Check your internet connection.");
             destroyPeer();
-            mp.isHost = true; setMPStatus("🟡 Creating room...");
+            mp.isHost = true; setMPStatus("🟡 " + tr("creating_room", "Creating room..."));
             const peer = new Peer(undefined, PEER_CONFIG);
             mp.peer = peer;
             peer.on("open", id => {
                 mp.peerReady = true; mp.connected = true; mp.hostId = id; mp.roomCode = id; mp.sessionId = id;
                 mpEls.room.value = id;
-                setMPStatus(`🟢 Room created · ${id}`);
+                setMPStatus(`🟢 ${tr("room_created", "Room created")} · ${id}`);
                 updateMPPlayers();
             });
             peer.on("connection", conn => setupConnection(conn));
             peer.on("error", err => {
                 console.error("PeerJS host error", err);
-                setMPStatus("🔴 Room error: " + (err.message || err.type || "unknown error"));
+                setMPStatus("🔴 " + tr("room_error", "Room error") + ": " + (err.message || err.type || tr("unknown_error", "unknown error")));
             });
             peer.on("disconnected", () => { mp.peerReady = false; mp.connected = false; setMPStatus("🟠 Signaling server disconnected"); try { peer.reconnect() } catch (_) { } });
             peer.on("close", () => { mp.peerReady = false; mp.connected = false });
@@ -4455,10 +4456,10 @@ body.in-game-ui #inGameShadersButton{display:block}
         function initGuestPeer(roomId) {
             if (!window.Peer) throw new Error("PeerJS failed to load. Check your internet connection.");
             roomId = String(roomId || "").trim();
-            if (!roomId) throw new Error("Enter a room code first.");
+            if (!roomId) throw new Error(tr("join_room_prompt", "Enter a room code first."));
             destroyPeer();
             mp.isHost = false; mp.hostId = roomId; mp.roomCode = roomId;
-            setMPStatus("🟡 Connecting to room...");
+            setMPStatus("🟡 " + tr("connecting_room", "Connecting to room..."));
             const peer = new Peer(undefined, PEER_CONFIG);
             mp.peer = peer;
             peer.on("open", id => {
@@ -4469,8 +4470,8 @@ body.in-game-ui #inGameShadersButton{display:block}
             });
             peer.on("error", err => {
                 console.error("PeerJS guest error", err);
-                if (err.type === "peer-unavailable") setMPStatus("🔴 Room not found or host is offline.");
-                else setMPStatus("🔴 Join error: " + (err.message || err.type || "unknown error"));
+                if (err.type === "peer-unavailable") setMPStatus("🔴 " + tr("room_not_found", "Room not found or host is offline."));
+                else setMPStatus("🔴 " + tr("join_error", "Join error") + ": " + (err.message || err.type || tr("unknown_error", "unknown error")));
             });
             peer.on("disconnected", () => { mp.peerReady = false; mp.connected = false; setMPStatus("🟠 Signaling server disconnected"); try { peer.reconnect() } catch (_) { } });
             peer.on("close", () => { mp.peerReady = false; mp.connected = false });
@@ -4481,15 +4482,15 @@ body.in-game-ui #inGameShadersButton{display:block}
         }
         async function copyMP() {
             const text = makeInvite();
-            if (!text) { setMPStatus("⚠️ Create or join a room first."); return }
-            try { await navigator.clipboard.writeText(text); setMPStatus("✅ Invite link copied."); }
+            if (!text) { setMPStatus("⚠️ " + tr("create_or_join_first", "Create or join a room first.")); return }
+            try { await navigator.clipboard.writeText(text); setMPStatus("✅ " + tr("invite_copied", "Invite link copied.")); }
             catch (e) { mpEls.room.focus(); mpEls.room.select(); try { document.execCommand("copy"); setMPStatus("✅ Room code selected — copy it manually.") } catch (_) { setMPStatus("⚠️ Copy failed.") } }
         }
         async function shareMP() {
             const text = makeInvite();
-            if (!text) { setMPStatus("⚠️ Create a room first."); return }
+            if (!text) { setMPStatus("⚠️ " + tr("create_room_first_status", "Create a room first.")); return }
             if (navigator.share) {
-                try { await navigator.share({ title: "Blockcraft Multiplayer", text: "Join my Blockcraft room", url: text }); setMPStatus("✅ Invite shared."); return } catch (e) { }
+                try { await navigator.share({ title: "Blockcraft Multiplayer", text: "Join my Blockcraft room", url: text }); setMPStatus("✅ " + tr("invite_shared", "Invite shared.")); return } catch (e) { }
             }
             await copyMP();
         }
@@ -4511,7 +4512,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         $("#chatButton").addEventListener("click", () => openPanel("chatPanel"));
         $("#emotesButton").addEventListener("click", () => openPanel("emotesPanel"));
         $("#optionsIngameButton").addEventListener("click", () => openPanel("ingameOptionsPanel"));
-        $("#leaveWorldMobileButton").addEventListener("click", async () => { if (!gameActive) return; const btn = $("#leaveWorldMobileButton"); btn.disabled = true; btn.textContent = "SAVING..."; try { await saveWorldNow(); closePanels(); showMainMenu(); } finally { btn.disabled = false; btn.textContent = "🚪 SAVE & LEAVE WORLD"; } });
+        $("#leaveWorldMobileButton").addEventListener("click", async () => { if (!gameActive) return; const btn = $("#leaveWorldMobileButton"); btn.disabled = true; btn.textContent = tr("saving", "SAVING..."); try { await saveWorldNow(); closePanels(); showMainMenu(); } finally { btn.disabled = false; btn.textContent = tr("save_leave_world", "🚪 SAVE & LEAVE WORLD"); } });
         document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closePanels));
         $("#chatSend").addEventListener("click", () => { const v = mpEls.input.value.trim(); if (!v) return; addChat(playerName(), v, true); mpEls.input.value = "" });
         mpEls.input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#chatSend").click() } });
@@ -4520,20 +4521,20 @@ body.in-game-ui #inGameShadersButton{display:block}
         mpEls.name.addEventListener("input", () => mpEls.name2.value = mpEls.name.value);
         mpEls.name2.addEventListener("input", () => mpEls.name.value = mpEls.name2.value);
         const initialRoomMatch = location.hash.match(/^#room=(.+)$/);
-        if (initialRoomMatch) { try { mpEls.join.value = decodeURIComponent(initialRoomMatch[1]); setMPStatus("🔗 Room invite detected · press JOIN ROOM") } catch (_) { } }
-        const saveShortcut = document.createElement("button"); saveShortcut.type = "button"; saveShortcut.id = "saveWorldShortcut"; saveShortcut.textContent = "💾"; saveShortcut.title = "Save world"; saveShortcut.style.cssText = "position:fixed;right:18px;top:18px;z-index:90;display:none;width:46px;height:46px;border-radius:14px;border:1px solid #ffffff22;background:#111827cc;color:white;font-size:20px;backdrop-filter:blur(10px);cursor:pointer"; document.body.appendChild(saveShortcut); saveShortcut.addEventListener("click", async () => { saveShortcut.textContent = "⏳"; await saveWorldNow(); saveShortcut.textContent = "✓"; setTimeout(() => saveShortcut.textContent = "💾", 900) });
+        if (initialRoomMatch) { try { mpEls.join.value = decodeURIComponent(initialRoomMatch[1]); setMPStatus("🔗 " + tr("room_invite_detected", "Room invite detected · press JOIN ROOM")) } catch (_) { } }
+        const saveShortcut = document.createElement("button"); saveShortcut.type = "button"; saveShortcut.id = "saveWorldShortcut"; saveShortcut.textContent = "💾"; saveShortcut.title = tr("save_world", "Save world"); saveShortcut.style.cssText = "position:fixed;right:18px;top:18px;z-index:90;display:none;width:46px;height:46px;border-radius:14px;border:1px solid #ffffff22;background:#111827cc;color:white;font-size:20px;backdrop-filter:blur(10px);cursor:pointer"; document.body.appendChild(saveShortcut); saveShortcut.addEventListener("click", async () => { saveShortcut.textContent = "⏳"; await saveWorldNow(); saveShortcut.textContent = "✓"; setTimeout(() => saveShortcut.textContent = "💾", 900) });
 
         /* menus / generator */
         const newWorldButton = $("#newWorldButton");
-        async function refreshWorldList() { const list = $("#worldList"); if (!list) return; list.innerHTML = '<div class="world-empty">Loading worlds...</div>'; const worlds = await listSavedWorlds(); if (!worlds.length) { list.innerHTML = '<div class="world-empty">No worlds yet. Create your first world!</div>'; return } list.innerHTML = ""; for (const w of worlds) { const card = document.createElement("div"); card.className = "world-card"; const date = w.savedAt ? new Date(w.savedAt).toLocaleString() : "Never saved"; card.innerHTML = '<div class="world-card-main"><div class="world-card-name"></div><div class="world-card-info"></div></div><div class="world-card-actions"><button class="button primary load-world" type="button">PLAY</button><button class="button delete-world" type="button">DELETE</button></div>'; card.querySelector(".world-card-name").textContent = w.name || "Unnamed World"; card.querySelector(".world-card-info").textContent = `Seed: ${Number(w.seed) || 0} · ${String(w.terrain || "normal")} · Saved ${date}`; card.querySelector(".load-world").addEventListener("click", () => openSavedWorld(w.name)); card.querySelector(".delete-world").addEventListener("click", () => deleteSavedWorld(w.name)); list.appendChild(card) } }
-        async function openSavedWorld(name) { showLoading("Loading " + name + "..."); try { const ok = await loadSavedWorld(name); if (!ok) throw new Error("That world could not be loaded."); handleResize(); showGame(); if (!isMobile()) setTimeout(() => { try { renderer.domElement.requestPointerLock() } catch (_) { } }, 50) } catch (e) { showError("World loading failed:\n\n" + (e && e.message || String(e))) } }
-        async function deleteSavedWorld(name) { if (!confirm(`Delete world "${name}"? This cannot be undone.`)) return; try { const db = await openWorldDB(); await new Promise((resolve, reject) => { const tx = db.transaction(WORLD_STORE, "readwrite"); tx.objectStore(WORLD_STORE).delete(name); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error) }); db.close(); await refreshWorldList() } catch (e) { alert("Could not delete world: " + (e && e.message || String(e))) } }
+        async function refreshWorldList() { const list = $("#worldList"); if (!list) return; list.innerHTML = '<div class="world-empty">' + tr("loading_worlds", "Loading worlds...") + '</div>'; const worlds = await listSavedWorlds(); if (!worlds.length) { list.innerHTML = '<div class="world-empty">' + tr("no_worlds", "No worlds yet. Create your first world!") + '</div>'; return } list.innerHTML = ""; for (const w of worlds) { const card = document.createElement("div"); card.className = "world-card"; const date = w.savedAt ? new Date(w.savedAt).toLocaleString()  : tr("never_saved", "Never saved"); card.innerHTML = '<div class="world-card-main"><div class="world-card-name"></div><div class="world-card-info"></div></div><div class="world-card-actions"><button class="button primary load-world" type="button">' + tr("play_button", "PLAY") + '</button><button class="button delete-world" type="button">' + tr("delete", "DELETE") + '</button></div>'; card.querySelector(".world-card-name").textContent = w.name || tr("unnamed_world", "Unnamed World"); card.querySelector(".world-card-info").textContent = `${tr("seed_label", "Seed")}: ${Number(w.seed) || 0} · ${tr(String(w.terrain || "normal"), String(w.terrain || "normal"))} · ${tr("saved", "Saved")} ${date}`; card.querySelector(".load-world").addEventListener("click", () => openSavedWorld(w.name)); card.querySelector(".delete-world").addEventListener("click", () => deleteSavedWorld(w.name)); list.appendChild(card) } }
+        async function openSavedWorld(name) { showLoading(tr("loading", "Loading") + " " + name + "..."); try { const ok = await loadSavedWorld(name); if (!ok) throw new Error(tr("world_load_failed", "That world could not be loaded.")); handleResize(); showGame(); if (!isMobile()) setTimeout(() => { try { renderer.domElement.requestPointerLock() } catch (_) { } }, 50) } catch (e) { showError(tr("world_loading_failed", "World loading failed") + ":\n\n" + (e && e.message || String(e))) } }
+        async function deleteSavedWorld(name) { if (!confirm(`${tr("delete_world_confirm", "Delete world")} "${name}"? ${tr("delete_world_warning", "This cannot be undone.")}`)) return; try { const db = await openWorldDB(); await new Promise((resolve, reject) => { const tx = db.transaction(WORLD_STORE, "readwrite"); tx.objectStore(WORLD_STORE).delete(name); tx.oncomplete = resolve; tx.onerror = () => reject(tx.error) }); db.close(); await refreshWorldList() } catch (e) { alert("Could not delete world: " + (e && e.message || String(e))) } }
         if (newWorldButton) newWorldButton.addEventListener("click", showWorldMenu);
         $("#newWorldFormButton").addEventListener("click", () => { $("#newWorldForm").classList.remove("hidden"); $("#newWorldFormButton").classList.add("hidden"); $("#worldName").focus() });
         $("#cancelNewWorldButton").addEventListener("click", () => { $("#newWorldForm").classList.add("hidden"); $("#newWorldFormButton").classList.remove("hidden") });
         $("#backWorldButton").addEventListener("click", showMainMenu);
         $("#randomSeed").addEventListener("click", () => seedInput.value = String(Math.floor(Math.random() * 2147483646) + 1));
-        $("#generateButton").addEventListener("click", async () => { let name = $("#worldName").value.trim().replace(/[\\/:*?"<>|]/g, "").slice(0, 32); if (!name) name = "My World"; const existing = await listSavedWorlds(); if (existing.some(w => w.name === name)) { alert("A world with that name already exists. Choose another name."); return } activeWorldName = name; const seed = Number(seedInput.value) || Math.floor(Math.random() * 2147483646) + 1; const terrain = terrainInput.value || "normal"; showLoading("Creating " + name + "..."); try { await generateWorld(terrain, seed, { terrainHeight: 32, mountainHeight: 45, roughness: 55, waterLevel: 6, water: true, trees: true, caves: true, extraIslands: false, worldType: "normal" }); showGame(); if (!isMobile()) try { renderer.domElement.requestPointerLock() } catch (_) { } } catch (e) { showError("World creation failed:\n\n" + (e && e.message || String(e))) } });
+        $("#generateButton").addEventListener("click", async () => { let name = $("#worldName").value.trim().replace(/[\\/:*?"<>|]/g, "").slice(0, 32); if (!name) name = "My World"; const existing = await listSavedWorlds(); if (existing.some(w => w.name === name)) { alert("A world with that name already exists. Choose another name."); return } activeWorldName = name; const seed = Number(seedInput.value) || Math.floor(Math.random() * 2147483646) + 1; const terrain = terrainInput.value || "normal"; showLoading(tr("creating", "Creating") + " " + name + "..."); try { await generateWorld(terrain, seed, { terrainHeight: 32, mountainHeight: 45, roughness: 55, waterLevel: 6, water: true, trees: true, caves: true, extraIslands: false, worldType: "normal" }); showGame(); if (!isMobile()) try { renderer.domElement.requestPointerLock() } catch (_) { } } catch (e) { showError(tr("world_creation_failed", "World creation failed") + ":\n\n" + (e && e.message || String(e))) } });
         function playNow() {
             if (gameActive) return;
             // Play always opens the world selection screen so the player can choose
@@ -4556,10 +4557,10 @@ body.in-game-ui #inGameShadersButton{display:block}
         let usernameCheckTimer = null, usernameAvailable = false;
         function normalizeUsername(v) { return v.trim().toLowerCase() }
         function setAuthError(msg) { $("#regError").textContent = msg || ""; $("#loginError").textContent = msg || ""; }
-        async function checkUsernameAvailability() { const input = $("#regUsername"), status = $("#regUsernameStatus"); const name = input.value.trim(); usernameAvailable = false; if (!name) { status.textContent = "Choose a username."; return false } if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) { status.textContent = "3–16 characters: letters, numbers, or _."; return false } if (!firebaseDb) { status.textContent = "Username service unavailable."; return false } try { const snap = await firebaseDb.collection("usernames").doc(normalizeUsername(name)).get(); usernameAvailable = !snap.exists; status.textContent = usernameAvailable ? "✓ Username available" : "✕ Username already used"; return usernameAvailable } catch (e) { status.textContent = "Could not check username availability."; return false } }
+        async function checkUsernameAvailability() { const input = $("#regUsername"), status = $("#regUsernameStatus"); const name = input.value.trim(); usernameAvailable = false; if (!name) { status.textContent = tr("choose_username", "Choose a username."); return false } if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) { status.textContent = tr("username_format_error", "3–16 characters: letters, numbers, or _."); return false } if (!firebaseDb) { status.textContent = tr("username_service_unavailable", "Username service unavailable."); return false } try { const snap = await firebaseDb.collection("usernames").doc(normalizeUsername(name)).get(); usernameAvailable = !snap.exists; status.textContent = usernameAvailable ? tr("username_available", "✓ Username available") : tr("username_used", "✕ Username already used"); return usernameAvailable } catch (e) { status.textContent = tr("username_check_failed", "Could not check username availability."); return false } }
         $("#regUsername").addEventListener("input", () => { clearTimeout(usernameCheckTimer); usernameCheckTimer = setTimeout(checkUsernameAvailability, 250) });
-        $("#regSubmit").addEventListener("click", async () => { const email = $("#regEmail").value.trim(), password = $("#regPassword").value, username = $("#regUsername").value.trim(); setAuthError(""); if (!firebaseAuth) { setAuthError("Online account service is unavailable."); return } if (!firebaseDb) { setAuthError("Username service is unavailable. Enable Firestore in Firebase Console."); return } if (!email || !password) { setAuthError("Enter your email and password."); return } if (password.length < 6) { setAuthError("Password must be at least 6 characters."); return } if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) { setAuthError("Choose a valid username: 3–16 letters, numbers, or _."); return } const button = $("#regSubmit"); button.disabled = true; button.textContent = "CREATING..."; let reserved = false; try { const usernameRef = firebaseDb.collection("usernames").doc(normalizeUsername(username)); await firebaseDb.runTransaction(async tx => { const snap = await tx.get(usernameRef); if (snap.exists) throw new Error("USERNAME_TAKEN"); tx.set(usernameRef, { username: username, createdAt: firebase.firestore.FieldValue.serverTimestamp() }) }); reserved = true; try { const cred = await firebaseAuth.createUserWithEmailAndPassword(email, password); await cred.user.updateProfile({ displayName: username }); await firebaseDb.collection("users").doc(cred.user.uid).set({ username, usernameLower: normalizeUsername(username), email, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); await firebaseDb.collection("usernames").doc(normalizeUsername(username)).set({ username, usernameLower: normalizeUsername(username), email, uid: cred.user.uid }, { merge: true }); } catch (e) { if (reserved) try { await firebaseDb.collection("usernames").doc(normalizeUsername(username)).delete() } catch (_) { } throw e } $("#regPassword").value = ""; refreshAuthUI(); showMainMenu(); } catch (e) { const code = e && e.code || "", msg = e && e.message || ""; const messages = { "auth/email-already-in-use": "That email is already registered. Login instead.", "auth/invalid-email": "Enter a valid email address.", "auth/weak-password": "Choose a stronger password.", "auth/operation-not-allowed": "Email/password authentication is not enabled in Firebase Console.", "auth/network-request-failed": "Network error. Check your internet connection." }; setAuthError(msg === "USERNAME_TAKEN" ? "That username is already used. Choose another." : messages[code] || msg || "Registration failed.") } finally { button.disabled = false; button.textContent = "REGISTER"; checkUsernameAvailability() } });
-        $("#loginSubmit").addEventListener("click", async () => { const identity = $("#loginIdentity").value.trim(), password = $("#loginPassword").value; setAuthError(""); if (!firebaseAuth) { setAuthError("Online account service is unavailable."); return } if (!identity || !password) { setAuthError("Enter your email/username and password."); return } const button = $("#loginSubmit"); button.disabled = true; button.textContent = "LOGGING IN..."; try { let loginEmail = identity; if (!identity.includes("@")) { if (!firebaseDb) throw new Error("USERNAME_LOGIN_UNAVAILABLE"); const snap = await firebaseDb.collection("usernames").doc(normalizeUsername(identity)).get(); if (!snap.exists) throw new Error("USERNAME_NOT_FOUND"); loginEmail = (snap.data() || {}).email || ""; if (!loginEmail) throw new Error("USERNAME_NOT_LINKED") } await firebaseAuth.signInWithEmailAndPassword(loginEmail, password); $("#loginPassword").value = ""; refreshAuthUI(); showMainMenu(); } catch (e) { const code = e && e.code || "", msg = e && e.message || ""; const messages = { "auth/user-not-found": "No account was found.", "auth/wrong-password": "Incorrect password.", "auth/invalid-credential": "Email/username or password is incorrect.", "auth/network-request-failed": "Network error. Check your internet connection.", USERNAME_NOT_FOUND: "That username does not exist.", USERNAME_NOT_LINKED: "That username is not linked to an email account yet.", USERNAME_LOGIN_UNAVAILABLE: "Username login requires the online database to be enabled." }; setAuthError(messages[code] || msg || "Login failed.") } finally { button.disabled = false; button.textContent = "LOGIN" } });
+        $("#regSubmit").addEventListener("click", async () => { const email = $("#regEmail").value.trim(), password = $("#regPassword").value, username = $("#regUsername").value.trim(); setAuthError(""); if (!firebaseAuth) { setAuthError(tr("online_account_unavailable", "Online account service is unavailable.")); return } if (!firebaseDb) { setAuthError(tr("firestore_required", "Username service is unavailable. Enable Firestore in Firebase Console.")); return } if (!email || !password) { setAuthError(tr("enter_email_password", "Enter your email and password.")); return } if (password.length < 6) { setAuthError(tr("password_minimum", "Password must be at least 6 characters.")); return } if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) { setAuthError(tr("valid_username", "Choose a valid username: 3–16 letters, numbers, or _.")); return } const button = $("#regSubmit"); button.disabled = true; button.textContent = tr("registration_creating", "CREATING..."); let reserved = false; try { const usernameRef = firebaseDb.collection("usernames").doc(normalizeUsername(username)); await firebaseDb.runTransaction(async tx => { const snap = await tx.get(usernameRef); if (snap.exists) throw new Error("USERNAME_TAKEN"); tx.set(usernameRef, { username: username, createdAt: firebase.firestore.FieldValue.serverTimestamp() }) }); reserved = true; try { const cred = await firebaseAuth.createUserWithEmailAndPassword(email, password); await cred.user.updateProfile({ displayName: username }); await firebaseDb.collection("users").doc(cred.user.uid).set({ username, usernameLower: normalizeUsername(username), email, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); await firebaseDb.collection("usernames").doc(normalizeUsername(username)).set({ username, usernameLower: normalizeUsername(username), email, uid: cred.user.uid }, { merge: true }); } catch (e) { if (reserved) try { await firebaseDb.collection("usernames").doc(normalizeUsername(username)).delete() } catch (_) { } throw e } $("#regPassword").value = ""; refreshAuthUI(); showMainMenu(); } catch (e) { const code = e && e.code || "", msg = e && e.message || ""; const messages = { "auth/email-already-in-use": tr("email_already_registered", "That email is already registered. Login instead."), "auth/invalid-email": tr("valid_email", "Enter a valid email address."), "auth/weak-password": tr("stronger_password", "Choose a stronger password."), "auth/operation-not-allowed": tr("auth_not_enabled", "Email/password authentication is not enabled in Firebase Console."), "auth/network-request-failed": tr("network_error", "Network error. Check your internet connection.") }; setAuthError(msg === "USERNAME_TAKEN" ? tr("username_used", "That username is already used. Choose another.") : messages[code] || msg || tr("registration_failed", "Registration failed.")) } finally { button.disabled = false; button.textContent = tr("register", "REGISTER"); checkUsernameAvailability() } });
+        $("#loginSubmit").addEventListener("click", async () => { const identity = $("#loginIdentity").value.trim(), password = $("#loginPassword").value; setAuthError(""); if (!firebaseAuth) { setAuthError(tr("online_account_unavailable", "Online account service is unavailable.")); return } if (!identity || !password) { setAuthError(tr("enter_email_password", "Enter your email/username and password.")); return } const button = $("#loginSubmit"); button.disabled = true; button.textContent = tr("logging_in", "LOGGING IN..."); try { let loginEmail = identity; if (!identity.includes("@")) { if (!firebaseDb) throw new Error("USERNAME_LOGIN_UNAVAILABLE"); const snap = await firebaseDb.collection("usernames").doc(normalizeUsername(identity)).get(); if (!snap.exists) throw new Error("USERNAME_NOT_FOUND"); loginEmail = (snap.data() || {}).email || ""; if (!loginEmail) throw new Error("USERNAME_NOT_LINKED") } await firebaseAuth.signInWithEmailAndPassword(loginEmail, password); $("#loginPassword").value = ""; refreshAuthUI(); showMainMenu(); } catch (e) { const code = e && e.code || "", msg = e && e.message || ""; const messages = { "auth/user-not-found": tr("no_account_found", "No account was found."), "auth/wrong-password": tr("incorrect_password", "Incorrect password."), "auth/invalid-credential": tr("credentials_invalid", "Email/username or password is incorrect."), "auth/network-request-failed": tr("network_error", "Network error. Check your internet connection."), USERNAME_NOT_FOUND: tr("username_not_found", "That username does not exist."), USERNAME_NOT_LINKED: tr("username_not_linked", "That username is not linked to an email account yet."), USERNAME_LOGIN_UNAVAILABLE: tr("username_login_unavailable", "Username login requires the online database to be enabled.") }; setAuthError(messages[code] || msg || tr("login_failed", "Login failed.")) } finally { button.disabled = false; button.textContent = tr("login", "LOGIN") } });
         $("#backRealmsButton").addEventListener("click", showMainMenu); $("#backMarketplaceButton").addEventListener("click", showMainMenu); $("#backProfileButton").addEventListener("click", showMainMenu); $("#backDressingButton").addEventListener("click", showMainMenu);
         $("#openRealmsButton").addEventListener("click", () => { if (world.size) { showGame(); openPanel("multiplayerPanel") } else { showMainMenu() } });
         function pauseGame() {
@@ -4604,13 +4605,13 @@ body.in-game-ui #inGameShadersButton{display:block}
             }
         }); document.addEventListener("visibilitychange", () => { if (document.hidden) { resetInputs(); try { document.exitPointerLock() } catch (_) { } } });
         let selectedTerrainPreset = "normal"; document.querySelectorAll(".tg-preset").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".tg-preset").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); selectedTerrainPreset = b.dataset.terrain; updateTerrainPreview() })); function updateTGLabels() { $("#tgHeightValue").textContent = tgHeight.value; $("#tgMountainValue").textContent = tgMountain.value + "%"; $("#tgRoughnessValue").textContent = tgRoughness.value + "%"; $("#tgWaterValue").textContent = tgWaterLevel.value } function tgHash(x, y, seed) { let n = Math.imul(x + seed, 374761393) ^ Math.imul(y + seed * 31, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295 } function tgNoise(x, y, seed) { const x0 = Math.floor(x), y0 = Math.floor(y), xf = x - x0, yf = y - y0, fade = t => t * t * (3 - 2 * t), a = tgHash(x0, y0, seed), b = tgHash(x0 + 1, y0, seed), c = tgHash(x0, y0 + 1, seed), d = tgHash(x0 + 1, y0 + 1, seed), u = fade(xf), v = fade(yf), ab = a + (b - a) * u, cd = c + (d - c) * u; return ab + (cd - ab) * v } function tgTerrainHeight(x, z, size, seed) { const p = selectedTerrainPreset, rough = +tgRoughness.value / 100, mountain = +tgMountain.value / 100, water = +tgWaterLevel.value, half = size / 2, nx = (x - half) / half, nz = (z - half) / half, large = tgNoise(x * .035, z * .035, seed), medium = tgNoise(x * .085, z * .085, seed + 91), small = tgNoise(x * .2, z * .2, seed + 177), base = Math.max(4, +tgHeight.value * .23); let h; switch (p) { case "flat": h = base + (medium - .5) * 2; break; case "mountains": h = base + large * (+tgHeight.value) * (.55 + mountain) + medium * 10 * rough + small * 3; break; case "islands": { const e = Math.sqrt(nx * nx + nz * nz), island = Math.max(0, 1 - Math.pow(e, 1.45)); h = water - 3 + island * (+tgHeight.value) * .65 + large * 5; if (tgIslands.checked) h += Math.max(0, medium - .7) * 16; break } case "desert": h = base + large * (+tgHeight.value) * .28 + medium * 4 * rough; break; case "snow": h = base + large * (+tgHeight.value) * .48 + medium * 8 * rough + small * 3; break; default: h = base + large * (+tgHeight.value) * .36 + medium * 7 * rough + small * 2 }if (tgWorldType.value === "highlands") h += 5; else if (tgWorldType.value === "lowlands") h -= 4; else if (tgWorldType.value === "ocean") h = Math.min(h, water - 2); return Math.max(1, Math.floor(h)) } function updateTerrainPreview() { updateTGLabels(); const c = terrainPreviewCanvas, ctx = c.getContext("2d", { alpha: false }), W = c.width, H = c.height, seed = +tgSeed.value || 1, size = 48, water = +tgWaterLevel.value, img = ctx.createImageData(W, H); for (let py = 0; py < H; py++)for (let px = 0; px < W; px++) { const h = tgTerrainHeight(px / W * size, py / H * size, size, seed); let r = 72, g = 150, b = 80; if (tgWaterEnabled.checked && h <= water) { r = 45; g = 105; b = 190 } else if (selectedTerrainPreset === "desert") { r = 190; g = 155; b = 82 } else if (selectedTerrainPreset === "snow" && h > 10) { r = 220; g = 230; b = 238 } else if (h > 14) { r = g = b = 105 } else if (h > 9) { r = 75; g = 125; b = 65 } const i = (py * W + px) * 4; img.data[i] = r; img.data[i + 1] = g; img.data[i + 2] = b; img.data[i + 3] = 255 } ctx.putImageData(img, 0, 0) } [tgHeight, tgMountain, tgRoughness, tgWaterLevel, tgSeed, tgWorldType, tgWaterEnabled, tgTrees, tgCaves, tgIslands].forEach(e => { e.addEventListener("input", updateTerrainPreview); e.addEventListener("change", updateTerrainPreview) }); $("#tgRandomSeed").addEventListener("click", () => { tgSeed.value = String(Math.floor(Math.random() * 2147483646) + 1); updateTerrainPreview() });
-        async function generateWorld(type = "normal", seed = 1, options = {}) { if (generationInProgress) return; generationInProgress = true; const id = ++generationId; try { generationOptions = { ...generationOptions, ...options }; generationOptions.terrainHeight = Math.max(16, +generationOptions.terrainHeight || 32); worldHeight = Math.max(40, Math.ceil(generationOptions.terrainHeight * 1.8) + 12); currentTerrain = type; worldSeed = Number.isFinite(+seed) ? Math.trunc(+seed) : 1; world.clear(); clearAllChunkMeshes(); generatedChunks.clear(); chunkGenQueue = []; lastPlayerChunk = { cx: null, cz: null }; mobs.splice(0, mobs.length); for (const g of [...mobGroups]) scene.remove(g); mobGroups.clear(); survival.health = 20; survival.hunger = 20; survival.dead = false; for (const key of Object.keys(inventory)) inventory[key] = 0; drawHotbar(); updateSurvivalHud(); setLoading(10, "Generating terrain..."); await new Promise(r => setTimeout(r, 0)); const coords = []; for (let cx = -INITIAL_CHUNK_RADIUS; cx <= INITIAL_CHUNK_RADIUS; cx++)for (let cz = -INITIAL_CHUNK_RADIUS; cz <= INITIAL_CHUNK_RADIUS; cz++)coords.push([cx, cz]); for (let i = 0; i < coords.length; i++) { if (id !== generationId) return; generateChunk(coords[i][0], coords[i][1]); setLoading(10 + i / coords.length * 55, "Generating terrain..."); await new Promise(r => setTimeout(r, 0)) } for (let i = 0; i < coords.length; i++) { if (id !== generationId) return; buildChunkMesh(coords[i][0], coords[i][1]); setLoading(68 + i / coords.length * 22, "Building voxel mesh..."); await new Promise(r => setTimeout(r, 0)) } setLoading(94, "Finding spawn point..."); findSpawn(); lastPlayerChunk = { cx: null, cz: null }; await saveWorldNow(); setLoading(100, "World ready!"); await new Promise(r => setTimeout(r, 160)) } finally { generationInProgress = false } }
-        $("#tgGenerate").addEventListener("click", async () => { const opts = { terrainHeight: +tgHeight.value, mountainHeight: +tgMountain.value, roughness: +tgRoughness.value, waterLevel: +tgWaterLevel.value, water: tgWaterEnabled.checked, trees: tgTrees.checked, caves: tgCaves.checked, extraIslands: tgIslands.checked, worldType: tgWorldType.value }; let seed = +tgSeed.value; if (!Number.isFinite(seed)) seed = Math.floor(Math.random() * 2147483646) + 1; showTerrainGenerator(); showLoading("Starting terrain generator..."); try { await generateWorld(selectedTerrainPreset, seed, opts); handleResize(); showGame(); if (!isMobile()) try { renderer.domElement.requestPointerLock() } catch (_) { } } catch (e) { showError("Terrain generation failed:\n\n" + (e && e.message || String(e))) } });
+        async function generateWorld(type = "normal", seed = 1, options = {}) { if (generationInProgress) return; generationInProgress = true; const id = ++generationId; try { generationOptions = { ...generationOptions, ...options }; generationOptions.terrainHeight = Math.max(16, +generationOptions.terrainHeight || 32); worldHeight = Math.max(40, Math.ceil(generationOptions.terrainHeight * 1.8) + 12); currentTerrain = type; worldSeed = Number.isFinite(+seed) ? Math.trunc(+seed) : 1; world.clear(); clearAllChunkMeshes(); generatedChunks.clear(); chunkGenQueue = []; lastPlayerChunk = { cx: null, cz: null }; mobs.splice(0, mobs.length); for (const g of [...mobGroups]) scene.remove(g); mobGroups.clear(); survival.health = 20; survival.hunger = 20; survival.dead = false; for (const key of Object.keys(inventory)) inventory[key] = 0; drawHotbar(); updateSurvivalHud(); setLoading(10, tr("generating_terrain", "Generating terrain...")); await new Promise(r => setTimeout(r, 0)); const coords = []; for (let cx = -INITIAL_CHUNK_RADIUS; cx <= INITIAL_CHUNK_RADIUS; cx++)for (let cz = -INITIAL_CHUNK_RADIUS; cz <= INITIAL_CHUNK_RADIUS; cz++)coords.push([cx, cz]); for (let i = 0; i < coords.length; i++) { if (id !== generationId) return; generateChunk(coords[i][0], coords[i][1]); setLoading(10 + i / coords.length * 55, tr("generating_terrain", "Generating terrain...")); await new Promise(r => setTimeout(r, 0)) } for (let i = 0; i < coords.length; i++) { if (id !== generationId) return; buildChunkMesh(coords[i][0], coords[i][1]); setLoading(68 + i / coords.length * 22, tr("building_voxel_mesh", "Building voxel mesh...")); await new Promise(r => setTimeout(r, 0)) } setLoading(94, tr("finding_spawn", "Finding spawn point...")); findSpawn(); lastPlayerChunk = { cx: null, cz: null }; await saveWorldNow(); setLoading(100, tr("world_ready", "World ready!")); await new Promise(r => setTimeout(r, 160)) } finally { generationInProgress = false } }
+        $("#tgGenerate").addEventListener("click", async () => { const opts = { terrainHeight: +tgHeight.value, mountainHeight: +tgMountain.value, roughness: +tgRoughness.value, waterLevel: +tgWaterLevel.value, water: tgWaterEnabled.checked, trees: tgTrees.checked, caves: tgCaves.checked, extraIslands: tgIslands.checked, worldType: tgWorldType.value }; let seed = +tgSeed.value; if (!Number.isFinite(seed)) seed = Math.floor(Math.random() * 2147483646) + 1; showTerrainGenerator(); showLoading(tr("starting_generator", "Starting terrain generator...")); try { await generateWorld(selectedTerrainPreset, seed, opts); handleResize(); showGame(); if (!isMobile()) try { renderer.domElement.requestPointerLock() } catch (_) { } } catch (e) { showError(tr("terrain_generation_failed", "Terrain generation failed") + ":\n\n" + (e && e.message || String(e))) } });
         window.addEventListener("mousedown", e => { if (!gameActive || document.pointerLockElement !== renderer.domElement) return; if (e.button === 0) { const mobsBefore = mobs.length; attackMobAtCrosshair(); if (mobs.length === mobsBefore) interact(0) } else if (e.button === 2) interact(2) });
-        function handleResize() { const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(LOW_DEVICE ? Math.min(window.devicePixelRatio || 1, 1) : Math.min(window.devicePixelRatio || 1, 1.5)); if (postFX) postFX.setSize(w, h); else renderer.setSize(w, h, false) } window.addEventListener("resize", handleResize); if (window.visualViewport) visualViewport.addEventListener("resize", handleResize); renderer.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); showError("WebGL context was lost. Reload Blockcraft to continue.") });
+        function handleResize() { const w = Math.max(1, innerWidth), h = Math.max(1, innerHeight); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setPixelRatio(LOW_DEVICE ? Math.min(window.devicePixelRatio || 1, 1) : Math.min(window.devicePixelRatio || 1, 1.5)); if (postFX) postFX.setSize(w, h); else renderer.setSize(w, h, false) } window.addEventListener("resize", handleResize); if (window.visualViewport) visualViewport.addEventListener("resize", handleResize); renderer.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); showError(tr("reload_blockcraft", "Reload Blockcraft to continue.")) });
         let last = performance.now(), frameCounter = 0, qualityTimer = 0; function adaptiveQuality(dt) { qualityTimer += dt; if (qualityTimer < 2) return; qualityTimer = 0; const fps = frameCounter / 2; frameCounter = 0; if (!LOW_DEVICE && fps > 58 && renderer.getPixelRatio() < 1.5) renderer.setPixelRatio(Math.min(1.5, renderer.getPixelRatio() + .1)); if (fps < 35 && renderer.getPixelRatio() > 0.7) renderer.setPixelRatio(Math.max(.7, renderer.getPixelRatio() - .1)) }
-        async function startGame() { setLoading(5, "Starting Blockcraft..."); await new Promise(r => setTimeout(r, 100)); setLoading(20, "Loading Blocks.json..."); try { await loadBlocks() } catch (e) { showError("Block list could not be loaded:\n\n" + (e && e.message || String(e)) + "\n\nMake sure Blocks.json is in the same folder as index.html."); return; } setLoading(35, "Loading voxel engine..."); await new Promise(r => setTimeout(r, 100)); setLoading(70, "Preparing survival systems..."); await new Promise(r => setTimeout(r, 100)); setLoading(100, "Ready!"); await new Promise(r => setTimeout(r, 220)); showMainMenu() }
-        function animate(now) { requestAnimationFrame(animate); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; for (const material of materialCache.values()) if (material.userData.waterUniforms) material.userData.waterUniforms.uTime.value += dt; updatePlayer(dt); updateSurvival(dt); updateDayNight(dt); updateChunkStreaming(dt); updateMobSpawning(dt); updateMobs(dt); updateMultiplayer(dt); updateRemoteVisuals(dt); frameCounter++; if (frameCounter % 30 === 0) status.textContent = world.size ? `Blockcraft · HP ${Math.ceil(survival.health)} · Food ${Math.floor(survival.hunger)} · Meat ${inventory.raw_meat} · Rotten ${inventory.rotten_flesh} · Mobs ${mobs.length}` : "Blockcraft Survival"; adaptiveQuality(dt); if (gameActive && gameSettings.autoSave === "on" && frameCounter % 300 === 0) queueWorldSave(); if (postFX) postFX.render(dt); else renderer.render(scene, camera) }
+        async function startGame() { setLoading(5, tr("starting_blockcraft", "Starting Blockcraft...")); await new Promise(r => setTimeout(r, 100)); setLoading(20, tr("loading_blocks", "Loading blocks...")); try { await loadBlocks() } catch (e) { showError("Block list could not be loaded:\n\n" + (e && e.message || String(e)) + "\n\nMake sure Blocks.json is in the same folder as index.html."); return; } setLoading(35, tr("loading_engine", "Loading voxel engine...")); await new Promise(r => setTimeout(r, 100)); setLoading(70, tr("preparing_survival", "Preparing survival systems...")); await new Promise(r => setTimeout(r, 100)); setLoading(100, tr("ready", "Ready!")); await new Promise(r => setTimeout(r, 220)); showMainMenu() }
+        function animate(now) { requestAnimationFrame(animate); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; for (const material of materialCache.values()) if (material.userData.waterUniforms) material.userData.waterUniforms.uTime.value += dt; updatePlayer(dt); updateSurvival(dt); updateDayNight(dt); updateChunkStreaming(dt); updateMobSpawning(dt); updateMobs(dt); updateMultiplayer(dt); updateRemoteVisuals(dt); frameCounter++; if (frameCounter % 30 === 0) status.textContent = world.size ? `Blockcraft · ${tr("hp_label", "HP")} ${Math.ceil(survival.health)} · ${tr("food_label", "Food")} ${Math.floor(survival.hunger)} · ${tr("meat_label", "Meat")} ${inventory.raw_meat} · ${tr("rotten_label", "Rotten")} ${inventory.rotten_flesh} · ${tr("mobs_label", "Mobs")} ${mobs.length}` : tr("blockcraft_survival", "Blockcraft Survival"); adaptiveQuality(dt); if (gameActive && gameSettings.autoSave === "on" && frameCounter % 300 === 0) queueWorldSave(); if (postFX) postFX.render(dt); else renderer.render(scene, camera) }
         camera.fov = 75; camera.updateProjectionMatrix(); scene.fog.near = 19.8; scene.fog.far = 55; updateSurvivalHud(); updateTerrainPreview(); handleResize(); startGame(); requestAnimationFrame(animate);
     </script>
     <div id="clientModeBadge" aria-hidden="true">SURVIVAL MODE · V0.6</div>
