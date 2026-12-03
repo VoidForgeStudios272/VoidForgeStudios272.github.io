@@ -51,6 +51,16 @@ test("manifest icons resolve to real local assets", () => {
   }
 });
 
+test("same-origin game assets are cached while dynamic API endpoints are excluded", () => {
+  const source = read("sw.js");
+
+  assert.match(source, /function isStaticAssetRequest/);
+  assert.match(source, /async function updateStaticAssetCache/);
+  assert.match(source, /STATIC_DESTINATIONS/);
+  assert.match(source, /socket\\\\\.io/);
+  assert.match(source, /updateStaticAssetCache\\(request\\)/);
+});
+
 test("visited HTML pages are stored for offline revisits", () => {
   const source = read("sw.js");
 

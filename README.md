@@ -33,9 +33,10 @@ for every registered game rather than applying special handling to Minecraft.
 ## Offline support
 
 The service worker pre-caches the launcher shell, game registry, translations,
-manifest, and core icons. It also stores successfully visited HTML pages, so
-games you've already opened can be revisited while offline. A first visit to a
-game still requires a network connection.
+manifest, and core icons. It also stores successfully visited HTML pages and
+same-origin static game assets (scripts, styles, images, fonts, and data files)
+for offline reuse. External CDN and backend-dependent features still require a
+connection, and a first visit to a game still requires the network.
 
 The cache version is advanced when shell assets change. If an update appears
 stuck, close old VoidForge tabs and reopen the site so the new worker can take

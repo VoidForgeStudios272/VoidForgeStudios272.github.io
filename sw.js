@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v15";
+const CACHE_NAME = "voidforge-shell-v16";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -24,6 +24,10 @@ const SHELL = [
 ];
 
 const SHELL_URLS = new Set(SHELL);
+const STATIC_DESTINATIONS = new Set([
+  "script", "style", "image", "font", "audio", "video", "worker", "sharedworker"
+]);
+const STATIC_FILE_EXTENSION = /\\.(?:css|js|mjs|cjs|json|wasm|glb|gltf|png|jpe?g|gif|webp|svg|woff2?|ttf|mp3|ogg|wav|mp4|webm|bin|obj|mtl|fbx)$/i;
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -88,6 +92,38 @@ async function updateNavigationCache(request) {
   return response;
 }
 
+// Cache same-origin game resources after their first successful request. API
+// and realtime endpoints are deliberately excluded to avoid storing dynamic data.
+function isStaticAssetRequest(request) {
+  const url = new URL(request.url);
+  const scopePath = new URL(self.registration.scope).pathname;
+  const relativePath = url.pathname.startsWith(scopePath)
+    ? url.pathname.slice(scopePath.length)
+    : url.pathname.replace(/^\\/+/, "");
+
+  if (/^(?:api|socket\\.io|auth|functions)(?:\\/|$)/i.test(relativePath)) {
+    return false;
+  }
+
+  return STATIC_DESTINATIONS.has(request.destination) || STATIC_FILE_EXTENSION.test(url.pathname);
+}
+
+async function updateStaticAssetCache(request) {
+  const response = await fetch(request, { cache: "no-store" });
+
+  if (response.ok) {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
+    } catch (error) {
+      // A quota or cache-write failure must not block a successful network load.
+      console.warn("[VoidForge] Static asset could not be cached:", request.url, error);
+    }
+  }
+
+  return response;
+}
+
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -127,6 +163,25 @@ self.addEventListener("fetch", event => {
           status: 200,
           headers: { "Content-Type": "application/json; charset=utf-8" }
         });
+      })
+    );
+    return;
+  }
+
+  if (!isShellRequest(request) && isStaticAssetRequest(request)) {
+    event.respondWith(
+      caches.match(request).then(cached => {
+        const refresh = updateStaticAssetCache(request).catch(() => null);
+
+        if (cached) {
+          event.waitUntil(refresh);
+          return cached;
+        }
+
+        return refresh.then(response => response || new Response("Offline asset unavailable", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        }));
       })
     );
     return;
