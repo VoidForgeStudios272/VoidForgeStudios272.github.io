@@ -706,17 +706,27 @@
       );
     }
 
+    const seenIds = new Set();
+    const seenEntries = new Set();
+
     return list.filter((game) => {
-      return (
-        game &&
-        typeof game === "object" &&
-        game.id !== undefined &&
-        game.id !== null &&
-        String(game.id).trim() !== "" &&
-        game.entry !== undefined &&
-        game.entry !== null &&
-        normalizeFolder(game.entry) !== ""
-      );
+      if (
+        !game ||
+        typeof game !== "object" ||
+        game.id === undefined ||
+        game.id === null ||
+        String(game.id).trim() === "" ||
+        game.entry === undefined ||
+        game.entry === null
+      ) return false;
+
+      const id = String(game.id).trim().toLowerCase();
+      const entry = normalizeFolder(game.entry);
+      if (!entry || seenIds.has(id) || seenEntries.has(entry.toLowerCase())) return false;
+
+      seenIds.add(id);
+      seenEntries.add(entry.toLowerCase());
+      return true;
     });
   }
 
@@ -2833,7 +2843,6 @@
       ["invertY","Invert look","toggle",false],["autoSave","Auto save","toggle",true],["showHelp","In-game help","toggle",true]
     ]},
     snake:{title:"Multiplayer Snake",fields:[["cameraZoom","Camera zoom","range",1,4,2.15,"×",0.05],["interpolationMs","Movement smoothing","range",50,200,90," ms",5]]},
-    jarvis:{title:"J.A.R.V.I.S",fields:[["chatScale","Chat text size","range",80,130,100,"%"],["compactMessages","Compact messages","toggle",false]]},
     pong:{title:"Pong",fields:[["ballSpeed","Ball speed","range",2,10,5,"×",0.5],["paddleSpeed","Paddle speed","range",2,12,6,"×",0.5]]},
     breakout:{title:"Breakout",fields:[["ballSpeed","Ball speed","range",2,8,4,"×",0.5],["paddleSpeed","Paddle speed","range",10,60,30," px",2]]},
     flappy:{title:"Flappy",fields:[["gravity","Gravity","range",0.15,0.6,0.35,"",0.01],["flapStrength","Flap strength","range",5,12,8,"",0.1],["pipeSpeed","Pipe speed","range",1,6,3,"×",0.25]]},
