@@ -1952,9 +1952,52 @@
     section.appendChild(
       createViewHeading(
         "Library",
-        "Your VoidForge games."
+        "Welcome back to VoidForge. Your gaming space starts here."
       )
     );
+
+    const dashboard = createElement("section", "vf-dashboard");
+    const dashHero = createElement("div", "vf-dashboard-hero");
+    const dashCopy = createElement("div", "vf-dashboard-copy");
+    dashCopy.appendChild(createElement("span", "vf-dashboard-kicker", "VOIDFORGE PLAYER DASHBOARD"));
+    dashCopy.appendChild(createElement("h2", "", "Your next adventure starts here."));
+    dashCopy.appendChild(createElement("p", "", "Jump into your games, customize your player identity, or discover something new."));
+    const dashActions = createElement("div", "vf-dashboard-actions");
+    [
+      { label: "Player Hub", href: "player.html", icon: "🪪" },
+      { label: "Marketplace", href: "shop.html", icon: "🛒" },
+      { label: "Inventory", href: "inventory.html", icon: "🎒" },
+      { label: "Daily rewards", href: "advent-calendar-2026.html", icon: "🎁" }
+    ].forEach(item => {
+      const link = createElement("a", "vf-dashboard-link", item.icon + " " + item.label);
+      link.href = item.href;
+      dashActions.appendChild(link);
+    });
+    dashHero.append(dashCopy, dashActions);
+    dashboard.appendChild(dashHero);
+
+    const rewardData = (() => {
+      try { return JSON.parse(localStorage.getItem("voidforgeAdventRewards2026") || "{}"); }
+      catch { return {}; }
+    })();
+    const localTitles = Array.isArray(rewardData.titles) ? rewardData.titles.length : 0;
+    const localItems = Array.isArray(rewardData.items) ? rewardData.items.length : 0;
+    const localCoins = Math.max(0, Number(rewardData.coins) || 0);
+    const metricGrid = createElement("div", "vf-dashboard-metrics");
+    [
+      { value: localCoins.toLocaleString(), label: "COINS", icon: "◈" },
+      { value: String(localTitles), label: "OWNED TITLES", icon: "✦" },
+      { value: String(localItems), label: "COLLECTIBLES", icon: "◇" },
+      { value: String(games.length), label: "GAMES AVAILABLE", icon: "▦" }
+    ].forEach(metric => {
+      const card = createElement("article", "vf-dashboard-metric");
+      card.appendChild(createElement("span", "vf-dashboard-metric-icon", metric.icon));
+      card.appendChild(createElement("strong", "", metric.value));
+      card.appendChild(createElement("small", "", metric.label));
+      metricGrid.appendChild(card);
+    });
+    dashboard.appendChild(metricGrid);
+    section.appendChild(dashboard);
 
     const grid = createElement(
       "div",
@@ -3804,6 +3847,29 @@
     );
   }
 
+  function setupCrossTabSync() {
+    window.addEventListener("storage", event => {
+      if (event.key === PROFILE_STORAGE_KEY || event.key === ACTIVE_PROFILE_KEY) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "[]");
+          if (Array.isArray(saved)) profiles = saved.filter(p => p && typeof p.id === "string" && typeof p.name === "string");
+          const active = localStorage.getItem(ACTIVE_PROFILE_KEY);
+          if (active && profiles.some(p => p.id === active)) activeProfileId = active;
+          updateProfileHeader();
+          const root = $("#viewRoot");
+          if (root && root.querySelector(".profiles-view")) renderProfilesView(root);
+        } catch (error) {
+          console.warn("[VoidForge] Cross-tab profile refresh failed:", error);
+        }
+      }
+      if (event.key === PLAYER_REWARDS_KEY) {
+        readPlayerRewardsCache();
+        const root = $("#viewRoot");
+        if (root && root.querySelector(".profiles-view")) renderProfilesView(root);
+      }
+    });
+  }
+
   /* =========================================================
      CONNECTION STATUS
   ========================================================= */
@@ -3944,6 +4010,7 @@
     setupHardReset();
     setupLauncherFullscreen();
     setupMobileMenu();
+    setupCrossTabSync();
     setupConnectionStatus();
     applyFakeBrand();
 
