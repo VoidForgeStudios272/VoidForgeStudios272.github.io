@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Set your App Name here",
-  "short_name": "Set Your App Name here",
-  "description": "Stay connected and collaborate with Teams. Chat, meet, call, and share with everyone in one place.",
+  "name": "VoidForge Studios",
+  "short_name": "VoidForge",
+  "description": "VoidForge Studios — gaming launcher, marketplace, player profiles and community.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
