@@ -3549,11 +3549,11 @@ body.in-game-ui #inGameShadersButton{display:block}
     <div id="loadingScreen">
         <div class="loading-box">
             <div class="loading-logo">Block<span>World</span></div>
-            <div class="loading-subtitle">Procedural voxel sandbox</div>
+            <div class="loading-subtitle" data-i18n="loading_subtitle">Procedural voxel sandbox</div>
             <div class="loading-bar">
                 <div id="loadingProgress" class="loading-progress"></div>
             </div>
-            <div id="loadingText" class="loading-text">Starting...</div>
+            <div id="loadingText" class="loading-text" data-i18n="loading_starting">Starting...</div>
             <div id="loadingPercent" class="loading-percent">0%</div>
         </div>
     </div>
@@ -3561,14 +3561,14 @@ body.in-game-ui #inGameShadersButton{display:block}
         <div class="terrain-generator-card">
             <div class="tg-header">
                 <div>
-                    <h2 class="tg-title">Terrain Generator</h2>
+                    <h2 class="tg-title" data-i18n="terrain_generator">Terrain Generator</h2>
                     <p class="tg-subtitle">Design mountains, plains, islands, deserts and snow worlds. Chunks stream in
                         around you as you explore.</p>
                 </div><button id="tgClose" class="tg-close" type="button">✕</button>
             </div>
             <div class="tg-grid">
                 <section class="tg-section">
-                    <h3>Terrain Preset</h3>
+                    <h3 data-i18n="terrain_preset">Terrain Preset</h3>
                     <div class="tg-presets"><button class="tg-preset selected" data-terrain="normal" type="button">🌿
                             Normal</button><button class="tg-preset" data-terrain="mountains" type="button">⛰
                             Mountains</button><button class="tg-preset" data-terrain="flat" type="button">▰
@@ -3576,20 +3576,20 @@ body.in-game-ui #inGameShadersButton{display:block}
                             Islands</button><button class="tg-preset" data-terrain="desert" type="button">🏜
                             Desert</button><button class="tg-preset" data-terrain="snow" type="button">❄ Snow</button>
                     </div>
-                    <div class="tg-field"><label for="tgSeed">Seed</label><input id="tgSeed" type="number" value="1"
+                    <div class="tg-field"><label for="tgSeed" data-i18n="seed">Seed</label><input id="tgSeed" type="number" value="1"
                             step="1"></div>
-                    <div class="tg-field"><label for="tgHeight">Height <span id="tgHeightValue">32</span></label><input
+                    <div class="tg-field"><label for="tgHeight" data-i18n="height">Height <span id="tgHeightValue">32</span></label><input
                             id="tgHeight" type="range" min="16" max="64" step="4" value="32"></div>
                 </section>
                 <section class="tg-section">
-                    <h3>Generation Settings</h3>
-                    <div class="tg-field"><label for="tgMountain">Mountain Height <span
+                    <h3 data-i18n="generation_settings">Generation Settings</h3>
+                    <div class="tg-field"><label for="tgMountain" data-i18n="mountain_height">Mountain Height <span
                                 id="tgMountainValue">70%</span></label><input id="tgMountain" type="range" min="0"
                             max="100" value="70"></div>
-                    <div class="tg-field"><label for="tgRoughness">Roughness <span
+                    <div class="tg-field"><label for="tgRoughness" data-i18n="roughness">Roughness <span
                                 id="tgRoughnessValue">55%</span></label><input id="tgRoughness" type="range" min="0"
                             max="100" value="55"></div>
-                    <div class="tg-field"><label for="tgWater">Water Level <span
+                    <div class="tg-field"><label for="tgWater" data-i18n="water_level">Water Level <span
                                 id="tgWaterValue">5</span></label><input id="tgWater" type="range" min="0" max="15"
                             value="5"></div>
                     <div class="tg-checks"><label class="tg-check"><input id="tgTrees" type="checkbox"
@@ -3599,24 +3599,24 @@ body.in-game-ui #inGameShadersButton{display:block}
                                 type="checkbox">Extra islands</label></div>
                 </section>
                 <section class="tg-section">
-                    <h3>Preview</h3>
+                    <h3 data-i18n="preview">Preview</h3>
                     <div class="tg-preview"><canvas id="terrainPreviewCanvas" width="700" height="260"></canvas>
-                        <div class="tg-preview-label">Live terrain preview</div>
+                        <div class="tg-preview-label" data-i18n="live_terrain_preview">Live terrain preview</div>
                     </div>
                 </section>
                 <section class="tg-section">
-                    <h3>Quick Controls</h3>
-                    <div class="tg-field"><label for="tgWorldType">World Type</label><select id="tgWorldType">
+                    <h3 data-i18n="quick_controls">Quick Controls</h3>
+                    <div class="tg-field"><label for="tgWorldType" data-i18n="world_type">World Type</label><select id="tgWorldType">
                             <option value="normal">Balanced</option>
                             <option value="highlands">Highlands</option>
                             <option value="lowlands">Lowlands</option>
                             <option value="ocean">Ocean World</option>
                         </select></div><button id="tgRandomSeed" class="tg-actions" type="button"
-                        style="width:100%;justify-content:center">🎲 Random Seed</button>
+                        style="width:100%;justify-content:center" data-i18n="random_seed">🎲 Random Seed</button>
                 </section>
             </div>
-            <div class="tg-actions"><button id="tgCancel" type="button">Cancel</button><button id="tgGenerate"
-                    class="tg-generate" type="button">Generate World</button></div>
+            <div class="tg-actions"><button id="tgCancel" type="button" data-i18n="cancel">Cancel</button><button id="tgGenerate"
+                    class="tg-generate" type="button" data-i18n="generate_world">Generate World</button></div>
         </div>
     </div>
     <div id="mainMenu" class="screen hidden minecraft-menu">
@@ -3625,7 +3625,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             <div class="mc-logo" aria-label="Blockcraft">
                 <div class="mc-logo-main">BLOCKCRAFT</div>
                 <div class="mc-logo-shadow">BLOCKCRAFT</div>
-                <div class="mc-logo-sub">A VOXEL ADVENTURE</div>
+                <div class="mc-logo-sub" data-i18n="voxel_adventure">A VOXEL ADVENTURE</div>
             </div>
             <div class="mc-menu-buttons">
                 <button id="continueButton" class="mc-button mc-button-wide" type="button" data-i18n="play">Play</button>
@@ -3634,7 +3634,7 @@ body.in-game-ui #inGameShadersButton{display:block}
                     <button id="realmsButton" class="mc-button" type="button" data-i18n="realms">Realms</button>
                 </div>
                 <button id="marketplaceButton" class="mc-button mc-button-wide" type="button" data-i18n="marketplace">Marketplace</button>
-                <button id="accountButton" class="mc-button mc-button-wide" type="button">Sign in for Online
+                <button id="accountButton" class="mc-button mc-button-wide" type="button" data-i18n="online_services">Sign in for Online
                     Services</button>
             </div>
             <div class="mc-side-left">
@@ -3644,49 +3644,49 @@ body.in-game-ui #inGameShadersButton{display:block}
                 <button id="dressingRoomButton" class="mc-side-button" type="button" data-i18n="dressing_room">Dressing Room</button>
             </div>
             <div class="mc-menu-footer">
-                <span>Blockcraft Survival</span>
-                <span>Desktop + Mobile</span>
+                <span data-i18n="blockcraft_survival">Blockcraft Survival</span>
+                <span data-i18n="desktop_mobile">Desktop + Mobile</span>
             </div>
         </div>
     </div>
     <div id="registerMenu" class="screen hidden">
         <div class="panel auth-panel">
-            <h2>Register</h2>
+            <h2 data-i18n="register_title">Register</h2>
             <p class="menu-note">Create your Blockcraft account and choose an available username.</p>
-            <div class="option"><label for="regUsername">Username</label><input id="regUsername" type="text"
-                    autocomplete="username" maxlength="16" placeholder="Choose a unique username"><small
+            <div class="option"><label for="regUsername" data-i18n="username">Username</label><input id="regUsername" type="text"
+                    autocomplete="username" maxlength="16" placeholder="Choose a unique username" data-i18n-placeholder="username_placeholder"><small
                     id="regUsernameStatus" class="menu-note"></small></div>
-            <div class="option"><label for="regEmail">Email</label><input id="regEmail" type="email"
+            <div class="option"><label for="regEmail" data-i18n="email">Email</label><input id="regEmail" type="email"
                     autocomplete="email" placeholder="you@example.com"></div>
-            <div class="option"><label for="regPassword">Password</label><input id="regPassword" type="password"
-                    autocomplete="new-password" placeholder="At least 6 characters"></div>
+            <div class="option"><label for="regPassword" data-i18n="password">Password</label><input id="regPassword" type="password"
+                    autocomplete="new-password" placeholder="At least 6 characters" data-i18n-placeholder="password_placeholder"></div>
             <div id="regError" class="auth-error"></div><button id="regSubmit" class="button primary"
-                type="button">REGISTER</button><button id="goLoginButton" class="button" type="button">ALREADY HAVE AN
-                ACCOUNT? LOGIN</button><button id="regBack" class="button" type="button">BACK</button>
+                type="button" data-i18n="register">REGISTER</button><button id="goLoginButton" class="button" type="button" data-i18n="already_have_account">ALREADY HAVE AN
+                ACCOUNT? LOGIN</button><button id="regBack" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="loginMenu" class="screen hidden">
         <div class="panel auth-panel">
-            <h2>Login</h2>
+            <h2 data-i18n="login_title">Login</h2>
             <p class="menu-note">Sign in with your email or your Blockcraft username.</p>
-            <div class="option"><label for="loginIdentity">Email or Username</label><input id="loginIdentity"
-                    type="text" autocomplete="username" placeholder="you@example.com or Username"></div>
-            <div class="option"><label for="loginPassword">Password</label><input id="loginPassword" type="password"
+            <div class="option"><label for="loginIdentity" data-i18n="email_or_username">Email or Username</label><input id="loginIdentity"
+                    type="text" autocomplete="username" placeholder="you@example.com or Username" data-i18n-placeholder="email_username_placeholder"></div>
+            <div class="option"><label for="loginPassword" data-i18n="password">Password</label><input id="loginPassword" type="password"
                     autocomplete="current-password" placeholder="Your password"></div>
             <div id="loginError" class="auth-error"></div><button id="loginSubmit" class="button primary"
-                type="button">LOGIN</button><button id="goRegisterButton" class="button" type="button">NEED AN ACCOUNT?
-                REGISTER</button><button id="loginBack" class="button" type="button">BACK</button>
+                type="button" data-i18n="login">LOGIN</button><button id="goRegisterButton" class="button" type="button" data-i18n="need_account">NEED AN ACCOUNT?
+                REGISTER</button><button id="loginBack" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="worldMenu" class="screen hidden">
         <div class="panel world-panel">
-            <h2>Worlds</h2>
+            <h2 data-i18n="worlds">Worlds</h2>
             <div id="worldList" class="world-list"></div><button id="newWorldFormButton" class="button primary"
-                type="button">+ CREATE NEW WORLD</button>
+                type="button" data-i18n="create_new_world">+ CREATE NEW WORLD</button>
             <div id="newWorldForm" class="new-world-form hidden">
-                <div class="option"><label for="worldName">World Name</label><input id="worldName" type="text"
-                        value="My World" maxlength="32"></div>
-                <div class="option"><label for="terrainType">Terrain</label><select id="terrainType">
+                <div class="option"><label for="worldName" data-i18n="world_name">World Name</label><input id="worldName" type="text"
+                        value="My World" maxlength="32" data-i18n-placeholder="my_world"></div>
+                <div class="option"><label for="terrainType" data-i18n="terrain">Terrain</label><select id="terrainType">
                         <option value="normal">Normal</option>
                         <option value="mountains">Mountains</option>
                         <option value="flat">Flat</option>
@@ -3694,12 +3694,12 @@ body.in-game-ui #inGameShadersButton{display:block}
                         <option value="desert">Desert</option>
                         <option value="snow">Snowy</option>
                     </select></div>
-                <div class="option"><label for="seed">World Seed</label>
-                    <div class="seed-row"><input id="seed" type="number" placeholder="Random"><button id="randomSeed"
+                <div class="option"><label for="seed" data-i18n="world_seed">World Seed</label>
+                    <div class="seed-row"><input id="seed" type="number" placeholder="Random" data-i18n-placeholder="random"><button id="randomSeed"
                             class="small-button" type="button">🎲</button></div>
-                </div><button id="generateButton" class="button primary" type="button">CREATE WORLD</button><button
-                    id="cancelNewWorldButton" class="button" type="button">CANCEL</button>
-            </div><button id="backWorldButton" class="button" type="button">BACK</button>
+                </div><button id="generateButton" class="button primary" type="button" data-i18n="create_world">CREATE WORLD</button><button
+                    id="cancelNewWorldButton" class="button" type="button" data-i18n="cancel">CANCEL</button>
+            </div><button id="backWorldButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="settingsMenu" class="screen hidden">
@@ -3746,36 +3746,36 @@ body.in-game-ui #inGameShadersButton{display:block}
     </div>
     <div id="realmsMenu" class="screen hidden">
         <div class="panel">
-            <h2>Realms</h2>
+            <h2 data-i18n="realms">Realms</h2>
             <div class="menu-note">Play with friends using Blockcraft's peer-to-peer multiplayer. Multiplayer opens only
-                when you enter a world.</div><button id="openRealmsButton" class="button" type="button">OPEN
-                MULTIPLAYER</button><button id="backRealmsButton" class="button" type="button">BACK</button>
+                when you enter a world.</div><button id="openRealmsButton" class="button" type="button" data-i18n="open_multiplayer">OPEN
+                MULTIPLAYER</button><button id="backRealmsButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="marketplaceMenu" class="screen hidden">
         <div class="panel">
-            <h2>Marketplace</h2>
+            <h2 data-i18n="marketplace">Marketplace</h2>
             <div class="menu-note">The Blockcraft Marketplace is coming soon.</div><button id="backMarketplaceButton"
-                class="button" type="button">BACK</button>
+                class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="profileMenu" class="screen hidden">
         <div class="panel">
-            <h2>Profile</h2>
+            <h2 data-i18n="profile">Profile</h2>
             <div class="menu-note">Player profile<br><strong>Player</strong></div><button id="backProfileButton"
-                class="button" type="button">BACK</button>
+                class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="dressingRoomMenu" class="screen hidden">
         <div class="panel">
-            <h2>Dressing Room</h2>
+            <h2 data-i18n="dressing_room">Dressing Room</h2>
             <div class="menu-note">Customize your Blockcraft character. More options are coming soon.</div><button
-                id="backDressingButton" class="button" type="button">BACK</button>
+                id="backDressingButton" class="button" type="button" data-i18n="back">BACK</button>
         </div>
     </div>
     <div id="errorScreen">
         <div class="error-box">
-            <h2>Blockcraft could not start</h2>
+            <h2 data-i18n="startup_error">Blockcraft could not start</h2>
             <div id="errorMessage"></div><br><button class="button" type="button"
                 onclick="location.reload()">RELOAD</button>
         </div>
@@ -3804,55 +3804,55 @@ body.in-game-ui #inGameShadersButton{display:block}
         Right click place<br>1–5 select block · R eat food · Mine blocks to collect them · Night brings zombies · Esc unlock</div>
     <div id="deathOverlay">
         <div class="death-card">
-            <div class="death-title">YOU DIED</div>
-            <div class="death-subtitle">Respawning...</div>
+            <div class="death-title" data-i18n="you_died">YOU DIED</div>
+            <div class="death-subtitle" data-i18n="respawning">Respawning...</div>
         </div>
     </div>
     <div id="mobileExtraButtons"><button id="chatButton" class="extra-btn" type="button" title="Chat">💬</button><button
             id="emotesButton" class="extra-btn" type="button" title="Emotes">😀</button><button id="optionsIngameButton"
             class="extra-btn" type="button" title="Options">⚙️</button></div>
     <div id="chatPanel" class="game-panel hidden"><button class="close-x" data-close="chatPanel">✕</button>
-        <h2>💬 Chat</h2>
+        <h2 data-i18n="chat">💬 Chat</h2>
         <div id="chatLog" class="chat-log"></div>
-        <div class="chat-row"><input id="chatInput" maxlength="180" placeholder="Type a message..."><button
-                id="chatSend" type="button">SEND</button></div>
+        <div class="chat-row"><input id="chatInput" maxlength="180" placeholder="Type a message..." data-i18n-placeholder="chat_placeholder"><button
+                id="chatSend" type="button" data-i18n="send">SEND</button></div>
     </div>
     <div id="emotesPanel" class="game-panel hidden"><button class="close-x" data-close="emotesPanel">✕</button>
-        <h2>😀 Emotes</h2>
+        <h2 data-i18n="emotes">😀 Emotes</h2>
         <div id="emoteGrid" class="emote-grid"></div>
     </div>
     <div id="ingameOptionsPanel" class="game-panel hidden"><button class="close-x"
             data-close="ingameOptionsPanel">✕</button>
-        <h2>⚙️ In-game Options</h2>
-        <div class="option"><label for="mpName">Player Name</label><input id="mpName" class="mp-input" maxlength="20"
-                value="Player"></div><button id="openMultiplayerButton" class="mp-button" type="button">👥 Multiplayer /
-            P2P</button><button id="leaveWorldMobileButton" class="mp-button" type="button">🚪 SAVE &amp; LEAVE
-            WORLD</button><button id="resumeButton" class="mp-button secondary" type="button">RESUME GAME</button>
+        <h2 data-i18n="ingame_options">⚙️ In-game Options</h2>
+        <div class="option"><label for="mpName" data-i18n="player_name">Player Name</label><input id="mpName" class="mp-input" maxlength="20"
+                value="Player"></div><button id="openMultiplayerButton" class="mp-button" type="button" data-i18n="multiplayer_p2p">👥 Multiplayer /
+            P2P</button><button id="leaveWorldMobileButton" class="mp-button" type="button" data-i18n="save_leave_world">🚪 SAVE &amp; LEAVE
+            WORLD</button><button id="resumeButton" class="mp-button secondary" type="button" data-i18n="resume_game">RESUME GAME</button>
     </div>
     <div id="multiplayerPanel" class="game-panel hidden">
         <button class="close-x" data-close="multiplayerPanel">✕</button>
-        <h2>👥 Multiplayer Rooms</h2>
-        <div id="mpStatus" class="mp-status">Offline · Create a room or join a friend's room.</div>
-        <div class="option"><label for="mpName2">Player Name</label><input id="mpName2" class="mp-input" maxlength="20"
+        <h2 data-i18n="multiplayer_rooms">👥 Multiplayer Rooms</h2>
+        <div id="mpStatus" class="mp-status" data-i18n="mp_offline">Offline · Create a room or join a friend's room.</div>
+        <div class="option"><label for="mpName2" data-i18n="player_name">Player Name</label><input id="mpName2" class="mp-input" maxlength="20"
                 value="Player"></div>
         <div class="mp-actions">
-            <button id="mpCreate" class="mp-button" type="button">🏠 CREATE ROOM</button>
+            <button id="mpCreate" class="mp-button" type="button" data-i18n="create_room">🏠 CREATE ROOM</button>
         </div>
-        <div class="option"><label for="mpRoomCode">Your Room Code</label><input id="mpRoomCode" class="mp-input"
-                readonly placeholder="Create a room first"></div>
+        <div class="option"><label for="mpRoomCode" data-i18n="your_room_code">Your Room Code</label><input id="mpRoomCode" class="mp-input"
+                readonly placeholder="Create a room first" data-i18n-placeholder="create_room_first"></div>
         <div class="mp-actions">
-            <button id="mpCopy" class="mp-button secondary" type="button">📋 COPY INVITE</button>
-            <button id="mpShare" class="mp-button secondary" type="button">🔗 SHARE INVITE</button>
+            <button id="mpCopy" class="mp-button secondary" type="button" data-i18n="copy_invite">📋 COPY INVITE</button>
+            <button id="mpShare" class="mp-button secondary" type="button" data-i18n="share_invite">🔗 SHARE INVITE</button>
         </div>
-        <div class="option"><label for="mpJoinCode">Join Room</label><input id="mpJoinCode" class="mp-input"
-                maxlength="100" placeholder="Paste your friend's room code"></div>
-        <div class="mp-actions"><button id="mpJoin" class="mp-button" type="button">🚪 JOIN ROOM</button><button
-                id="mpDisconnect" class="mp-button secondary" type="button">DISCONNECT</button></div>
+        <div class="option"><label for="mpJoinCode" data-i18n="join_room">Join Room</label><input id="mpJoinCode" class="mp-input"
+                maxlength="100" placeholder="Paste your friend's room code" data-i18n-placeholder="paste_room_code"></div>
+        <div class="mp-actions"><button id="mpJoin" class="mp-button" type="button" data-i18n="join_room_button">🚪 JOIN ROOM</button><button
+                id="mpDisconnect" class="mp-button secondary" type="button" data-i18n="disconnect">DISCONNECT</button></div>
         <div id="mpPlayers" class="mp-status">Players: 1</div>
     </div>
     <div id="pcControls" aria-hidden="true">
         <div class="pc-controls-card">
-            <div class="pc-controls-title">PC Controls</div>
+            <div class="pc-controls-title" data-i18n="pc_controls">PC Controls</div>
             <div class="pc-control-grid">
                 <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
                 <span><kbd>Mouse</kbd> Look</span>
@@ -3865,30 +3865,30 @@ body.in-game-ui #inGameShadersButton{display:block}
             </div>
         </div>
     </div>
-    <button id="inGameShadersButton" type="button" aria-label="Open shader settings">✦ Shaders</button>
+    <button id="inGameShadersButton" type="button" aria-label="Open shader settings" data-i18n="shaders">✦ Shaders</button>
     <div id="inGameShadersPanel" class="hidden" role="dialog" aria-modal="false" aria-labelledby="inGameShadersTitle">
-      <div class="shader-panel-head"><h2 id="inGameShadersTitle">Graphics &amp; Shaders</h2><button id="closeShadersButton" type="button" aria-label="Close shader settings">×</button></div>
-      <p class="shader-panel-subtitle">Adjust the look and performance of your world.</p>
-      <div class="option"><label for="brShaderQuality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
-      <div class="option"><label><input id="brShaderBloom" type="checkbox" checked> Bloom &amp; natural light glow</label></div>
-      <div class="option"><label><input id="brShaderVignette" type="checkbox" checked> Cinematic lens shading</label></div>
-      <div class="shader-section-title">LIGHTING &amp; COLOR</div>
-      <div class="option shader-range"><label for="brShaderExposure">Exposure <output id="brShaderExposureValue">1.12</output></label><input id="brShaderExposure" type="range" min="0.6" max="1.6" step="0.01" value="1.12"></div>
-      <div class="option shader-range"><label for="brShaderBloomStrength">Bloom intensity <output id="brShaderBloomStrengthValue">0.48</output></label><input id="brShaderBloomStrength" type="range" min="0" max="1.2" step="0.01" value="0.48"></div>
-      <div class="option shader-range"><label for="brShaderSaturation">Color saturation <output id="brShaderSaturationValue">1.15</output></label><input id="brShaderSaturation" type="range" min="0" max="2" step="0.01" value="1.15"></div>
-      <div class="option shader-range"><label for="brShaderContrast">Contrast <output id="brShaderContrastValue">1.09</output></label><input id="brShaderContrast" type="range" min="0.7" max="1.5" step="0.01" value="1.09"></div>
-      <div class="option shader-range"><label for="brShaderSharpness">Image sharpness <output id="brShaderSharpnessValue">0.26</output></label><input id="brShaderSharpness" type="range" min="0" max="0.8" step="0.01" value="0.26"></div>
-      <div class="option shader-range"><label for="brShaderGrain">Film grain <output id="brShaderGrainValue">0.02</output></label><input id="brShaderGrain" type="range" min="0" max="0.08" step="0.001" value="0.02"></div>
-      <div class="option"><label><input id="brShaderColorGrade" type="checkbox" checked> Cinematic color grading</label></div>
+      <div class="shader-panel-head"><h2 id="inGameShadersTitle" data-i18n="graphics_shaders">Graphics &amp; Shaders</h2><button id="closeShadersButton" type="button" aria-label="Close shader settings">×</button></div>
+      <p class="shader-panel-subtitle" data-i18n="shader_subtitle">Adjust the look and performance of your world.</p>
+      <div class="option"><label for="brShaderQuality" data-i18n="shader_quality">Shader Quality</label><select id="brShaderQuality"><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">Realistic</option><option value="ultra">Ultra Realistic</option></select></div>
+      <div class="option"><label><input id="brShaderBloom" type="checkbox" checked> <span data-i18n="bloom_natural_light">Bloom &amp; natural light glow</span></label></div>
+      <div class="option"><label><input id="brShaderVignette" type="checkbox" checked> <span data-i18n="cinematic_vignette">Cinematic lens shading</span></label></div>
+      <div class="shader-section-title" data-i18n="lighting_color">LIGHTING &amp; COLOR</div>
+      <div class="option shader-range"><label for="brShaderExposure" data-i18n="exposure">Exposure <output id="brShaderExposureValue">1.12</output></label><input id="brShaderExposure" type="range" min="0.6" max="1.6" step="0.01" value="1.12"></div>
+      <div class="option shader-range"><label for="brShaderBloomStrength" data-i18n="bloom_intensity">Bloom intensity <output id="brShaderBloomStrengthValue">0.48</output></label><input id="brShaderBloomStrength" type="range" min="0" max="1.2" step="0.01" value="0.48"></div>
+      <div class="option shader-range"><label for="brShaderSaturation" data-i18n="color_saturation">Color saturation <output id="brShaderSaturationValue">1.15</output></label><input id="brShaderSaturation" type="range" min="0" max="2" step="0.01" value="1.15"></div>
+      <div class="option shader-range"><label for="brShaderContrast" data-i18n="contrast">Contrast <output id="brShaderContrastValue">1.09</output></label><input id="brShaderContrast" type="range" min="0.7" max="1.5" step="0.01" value="1.09"></div>
+      <div class="option shader-range"><label for="brShaderSharpness" data-i18n="image_sharpness">Image sharpness <output id="brShaderSharpnessValue">0.26</output></label><input id="brShaderSharpness" type="range" min="0" max="0.8" step="0.01" value="0.26"></div>
+      <div class="option shader-range"><label for="brShaderGrain" data-i18n="film_grain">Film grain <output id="brShaderGrainValue">0.02</output></label><input id="brShaderGrain" type="range" min="0" max="0.08" step="0.001" value="0.02"></div>
+      <div class="option"><label><input id="brShaderColorGrade" type="checkbox" checked> <span data-i18n="cinematic_color_grade">Cinematic color grading</span></label></div>
 
-      <div class="shader-panel-note">Ultra Realistic uses more GPU power. Performance mode is recommended for phones and tablets.</div>
+      <div class="shader-panel-note" data-i18n="shader_note">Ultra Realistic uses more GPU power. Performance mode is recommended for phones and tablets.</div>
     </div>
     <div id="pauseOverlay" class="screen hidden">
         <div class="pause-card">
-            <div class="pause-title">Game Menu</div>
-            <button id="resumePauseButton" class="mc-button mc-button-wide" type="button">Back to Game</button>
-            <button id="pauseSettingsButton" class="mc-button mc-button-wide" type="button">Settings</button>
-            <button id="quitWorldButton" class="mc-button mc-button-wide" type="button">Save &amp; Quit to Menu</button>
+            <div class="pause-title" data-i18n="game_menu">Game Menu</div>
+            <button id="resumePauseButton" class="mc-button mc-button-wide" type="button" data-i18n="back_to_game">Back to Game</button>
+            <button id="pauseSettingsButton" class="mc-button mc-button-wide" type="button" data-i18n="settings">Settings</button>
+            <button id="quitWorldButton" class="mc-button mc-button-wide" type="button" data-i18n="save_quit_menu">Save &amp; Quit to Menu</button>
         </div>
     </div>
     <div id="mobileControls">
