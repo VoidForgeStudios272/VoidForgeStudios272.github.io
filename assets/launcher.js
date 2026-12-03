@@ -816,6 +816,7 @@
       );
 
       renderGames();
+      renderRecentGamesShelf();
 
       return games;
     } catch (error) {
@@ -837,6 +838,7 @@
         );
 
         renderGames();
+        renderRecentGamesShelf();
 
         showToast(
           "Using the embedded game registry because the game registry could not be loaded."
@@ -848,6 +850,7 @@
       games = [];
 
       renderGames();
+      renderRecentGamesShelf();
 
       showToast(
         "Unable to load the game library."
@@ -905,6 +908,14 @@
     );
 
     card.dataset.gameId = String(game.id);
+    card.setAttribute("aria-label", "Game: " + String(title));
+    card.tabIndex = 0;
+    card.addEventListener("keydown", event => {
+      if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+        event.preventDefault();
+        launchGame(game.id);
+      }
+    });
 
     /* -------------------------------------------------------
        IMAGE
@@ -972,6 +983,14 @@
         )
       );
     }
+
+    const overlayBadges = createElement("div", "vf-game-badges");
+    const statusBadge = createElement("span", "vf-game-status-pill", status);
+    overlayBadges.appendChild(statusBadge);
+    if (readRecentGameIds().includes(String(game.id))) {
+      overlayBadges.appendChild(createElement("span", "vf-game-recent-pill", "RECENT"));
+    }
+    imageWrapper.appendChild(overlayBadges);
 
     const favoriteButton=document.createElement("button");
     favoriteButton.type="button";
@@ -1110,13 +1129,9 @@
       "game-card-footer"
     );
 
-    footer.appendChild(
-      createElement(
-        "span",
-        "game-platform",
-        platform
-      )
-    );
+    const platformLabel = createElement("span", "game-platform", platform);
+    platformLabel.setAttribute("aria-label", "Platform: " + platform);
+    footer.appendChild(platformLabel);
 
     const playButton = createElement(
       "button",
@@ -1291,6 +1306,30 @@
     container._vfLibraryTools={category,sort,count};
   }
 
+  function renderRecentGamesShelf() {
+    const shelf = $("#vfRecentGames");
+    if (!shelf) return;
+    shelf.replaceChildren();
+    const recent = readRecentGameIds().map(id => games.find(game => String(game.id) === id)).filter(Boolean).slice(0, 4);
+    if (!recent.length) {
+      shelf.appendChild(createElement("p", "vf-recent-empty", "Your recently played games will appear here."));
+      return;
+    }
+    recent.forEach(game => {
+      const title = game.name || game.title || game.id || "Game";
+      const card = createElement("button", "vf-recent-game");
+      card.type = "button";
+      card.addEventListener("click", () => launchGame(game.id));
+      const icon = createElement("span", "vf-recent-icon", String(title).slice(0, 1).toUpperCase());
+      const copy = createElement("span", "vf-recent-copy");
+      copy.appendChild(createElement("strong", "", title));
+      copy.appendChild(createElement("small", "", game.platform || "Browser"));
+      const play = createElement("span", "vf-recent-play", "▶");
+      card.append(icon, copy, play);
+      shelf.appendChild(card);
+    });
+  }
+
   function renderGameList(
     container,
     searchTerm = ""
@@ -1397,6 +1436,7 @@
     try { localStorage.setItem(VF_RECENT_GAMES_KEY, JSON.stringify(recentIds.slice(0,30))); } catch {}
     latestGameFps = null; latestGameSize = ""; gameSessionStartedAt = Date.now(); ensureGameStatsOverlay();
     renderGames();
+    renderRecentGamesShelf();
 
     setText(
       gameTitle,
@@ -1999,6 +2039,13 @@
     dashboard.appendChild(metricGrid);
     section.appendChild(dashboard);
 
+    const recentSection = createElement("section", "vf-recent-section");
+    recentSection.appendChild(createElement("div", "vf-recent-heading", "Continue playing"));
+    const recentShelf = createElement("div", "vf-recent-games");
+    recentShelf.id = "vfRecentGames";
+    recentSection.appendChild(recentShelf);
+    section.appendChild(recentSection);
+
     const grid = createElement(
       "div",
       "games-grid"
@@ -2015,6 +2062,7 @@
     );
 
     renderGameList(grid);
+    renderRecentGamesShelf();
     const gameMetric = section.querySelector(".vf-dashboard-metric:nth-child(4) strong");
     if (gameMetric) gameMetric.textContent = String(games.length);
   }
