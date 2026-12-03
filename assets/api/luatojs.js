@@ -8,6 +8,23 @@ const LuaToJS = (() => {
   const keywords=new Set("and break do else elseif end false for function if in local nil not or repeat return then true until while".split(" "));
   const multi=["...","==","~=","<=",">=","//","..","::","+=","-=","*=","/="];
   const fail=(message,line,col)=>{const e=new SyntaxError(message+" at "+line+":"+col);e.line=line;e.column=col;throw e;};
+  function decodeString(raw){
+    let out="";
+    for(let i=0;i<raw.length;i++){
+      const c=raw[i];
+      if(c!=="\\"){out+=c;continue;}
+      const n=raw[++i];
+      if(n===undefined)break;
+      const escapes={a:"\\x07",b:"\\b",f:"\\f",n:"\\n",r:"\\r",t:"\\t",v:"\\x0b","\\":"\\\\",'"':'"',"'":"'"}; 
+      if(Object.prototype.hasOwnProperty.call(escapes,n)){out+=escapes[n];continue;}
+      if(n==="z"){while(i+1<raw.length&&/\\s/.test(raw[i+1]))i++;continue;}
+      if(n==="x"&&/^[0-9a-fA-F]{2}$/.test(raw.slice(i+1,i+3))){out+=String.fromCharCode(parseInt(raw.slice(i+1,i+3),16));i+=2;continue;}
+      if(/[0-9]/.test(n)){let digits=n;while(digits.length<3&&/[0-9]/.test(raw[i+1]||""))digits+=raw[++i];out+=String.fromCharCode(Number(digits)%256);continue;}
+      if(n==="\n")continue;
+      out+=n;
+    }
+    return out;
+  }
   function tokenize(source){
     const s=String(source??"").replace(/\r\n?/g,"\n"),out=[];let i=0,line=1,col=1;
     const advance=()=>{const c=s[i++];if(c==="\n"){line++;col=1}else col++;return c;};
@@ -25,8 +42,7 @@ const LuaToJS = (() => {
         const q=advance();let raw="";
         while(i<s.length&&s[i]!==q){if(s[i]==="\\"){raw+=advance();if(i<s.length)raw+=advance();}else raw+=advance();}
         if(i>=s.length)fail("Unterminated string",l,k);advance();
-        let value;try{value=JSON.parse(q==='"'?'"'+raw+'"':'"'+raw.replace(/"/g,'\\"').replace(/\\'/g,"'")+'"');}
-        catch{value=raw.replace(/\\n/g,"\n").replace(/\\t/g,"\t").replace(/\\r/g,"\r").replace(/\\(['"\\])/g,"$1");}
+        const value=decodeString(raw);
         add("string",value,l,k);continue;
       }
       if(c==="["&&s[i+1]==="["){
@@ -137,7 +153,7 @@ const LuaToJS = (() => {
       while(true){
         if(this.eat("."))out+="."+this.name();
         else if(this.eat("[")){const k=this.expression();this.need("]");out="__luaGet("+out+", "+k+")";}
-        else if(this.eat(":")){const m=this.name();out+="."+m+"("+this.args().join(", ")+")";}
+        else if(this.eat(":")){const m=this.name(),a=this.args();out+="."+m+"("+[out,...a].join(", ")+")";}
         else if(this.is("("))out+="("+this.args().join(", ")+")";
         else if(this.peek().type==="string")out+="("+JSON.stringify(this.take().value)+")";
         else if(this.is("{"))out+="("+this.table()+")";
