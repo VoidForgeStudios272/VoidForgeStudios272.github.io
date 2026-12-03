@@ -18,7 +18,7 @@
   {
     "id": "minecraft",
     "name": "Blockcraft",
-    "subtitle": "Survival Craft • Voxel Adventure",
+    "subtitle": "Survival Adventure • Voxel World",
     "entry": "minecraft",
     "version": "1.0.0",
     "platform": "Browser",
@@ -26,7 +26,6 @@
     "tags": [
       "Voxel",
       "Survival",
-      "Crafting",
       "3D"
     ],
     "description": "A first-person voxel survival game. Gather blocks, hunt animals for food, survive hunger and hostile night mobs, and save your world."
