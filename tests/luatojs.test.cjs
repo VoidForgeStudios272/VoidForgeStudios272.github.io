@@ -1,0 +1,45 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+
+async function loadLuaToJS() {
+  const { LuaToJS } = await import("../assets/api/luatojs.js");
+  return LuaToJS;
+}
+async function run(source) {
+  const LuaToJS = await loadLuaToJS();
+  const logs = [];
+  vm.runInNewContext(LuaToJS.transpile(source), { console: { log: (...args) => logs.push(args) } });
+  return logs;
+}
+
+test("converts locals, conditions and function calls", async () => {
+  assert.deepEqual(await run('local score = 10\nif score > 5 then print("Good") else print("Bad") end'), [["Good"]]);
+});
+test("preserves Lua truthiness for zero and empty strings", async () => {
+  assert.deepEqual(await run('if 0 then print("zero") end\nif "" then print("empty") end'), [["zero"], ["empty"]]);
+});
+test("and/or return operands rather than forced booleans", async () => {
+  assert.deepEqual(await run('print(0 or 9, false or "fallback", "ok" and 7)'), [[0, "fallback", 7]]);
+});
+test("supports tables, indexing and ipairs loops", async () => {
+  assert.deepEqual(await run('local items = {"a", "b"}\nprint(items[1], items[2])\nfor i, v in ipairs(items) do print(i, v) end'), [["a", "b"], [1, "a"], [2, "b"]]);
+});
+test("supports numeric loops and repeat-until", async () => {
+  assert.deepEqual(await run('local total = 0\nfor i = 1, 4 do total = total + i end\nprint(total)\nlocal n = 0\nrepeat n = n + 1 until n == 2\nprint(n)'), [[10], [2]]);
+});
+test("supports colon methods with implicit self", async () => {
+  assert.deepEqual(await run('local box = {value = 4}\nfunction box:add(n) self.value = self.value + n end\nbox:add(3)\nprint(box.value)'), [[7]]);
+});
+test("decodes escaped Lua strings and tokenizes decimal ranges", async () => {
+  assert.deepEqual(await run('print("line\\nnext", 1..2, .5, 1e+2)'), [["line\nnext", "12", 0.5, 100]]);
+});
+test("reports useful syntax locations", async () => {
+  const LuaToJS = await loadLuaToJS();
+  assert.throws(() => LuaToJS.convert("if true\n print(1)\nend"), error => Number.isInteger(error.line) && Number.isInteger(error.column));
+});
+test("exposes a stable API and runtime-free mode", async () => {
+  const LuaToJS = await loadLuaToJS();
+  assert.equal(LuaToJS.version, "1.1.0");
+  assert.ok(LuaToJS.convert("local x = 1", { runtime: false }).code.startsWith("\nlet x = 1;"));
+});
