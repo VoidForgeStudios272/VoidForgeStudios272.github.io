@@ -2,9 +2,56 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+ 
+function createFetchHandler(cachePut) {
+  const listeners = new Map();
+  const cache = {
+    addAll: async () => {},
+    put: cachePut
+  };
+  const cacheStore = {
+    open: async () => cache,
+    match: async () => null,
+    keys: async () => [],
+    delete: async () => true
+  };
+  const self = {
+    registration: { scope: "https://voidforge.invalid/" },
+    location: { origin: "https://voidforge.invalid" },
+    addEventListener: (type, callback) => listeners.set(type, callback),
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} }
+  };
+  const sandbox = {
+    self,
+    caches: cacheStore,
+    fetch: async () => new Response("fresh network response", { status: 200 }),
+    URL,
+    Response,
+    Promise,
+    Set,
+    console: { warn: () => {} }
+  };
+
+  vm.runInNewContext(read("sw.js"), sandbox, { filename: "sw.js" });
+  return listeners.get("fetch");
+}
+
+async function dispatchFetch(request, cachePut) {
+  const handler = createFetchHandler(cachePut);
+  let responsePromise;
+  handler({
+    request,
+    respondWith(value) { responsePromise = Promise.resolve(value); },
+    waitUntil() {}
+  });
+  return responsePromise;
+}
+
 
 test("every service-worker shell URL points to a real repository file", () => {
   const source = read("sw.js");
@@ -93,4 +140,29 @@ test("PWA manifest includes standard install icons and iOS uses a PNG touch icon
   assert.ok(icons.some(icon => icon.src === "./assets/icons/voidforge-mark-512.png" && icon.sizes === "512x512" && icon.type === "image/png"));
   const index = read("index.html");
   assert.ok(index.includes("<link rel=\"apple-touch-icon\" href=\"./assets/icons/voidforge-mark-192.png\">"));
+});
+
+
+test("successful page navigations survive cache write failures", async () => {
+  const response = await dispatchFetch({
+    url: "https://voidforge.invalid/asteroids/",
+    method: "GET",
+    mode: "navigate",
+    destination: "document"
+  }, async () => { throw new Error("QuotaExceededError"); });
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "fresh network response");
+});
+
+test("the latest game registry survives cache write failures", async () => {
+  const response = await dispatchFetch({
+    url: "https://voidforge.invalid/games.json",
+    method: "GET",
+    mode: "cors",
+    destination: ""
+  }, async () => { throw new Error("QuotaExceededError"); });
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "fresh network response");
 });
