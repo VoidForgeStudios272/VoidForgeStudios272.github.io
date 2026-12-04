@@ -8,7 +8,7 @@ body.vf-wallpaper-enabled .sidebar,body.vf-wallpaper-enabled .topbar{backdrop-fi
 .vf-wallpaper-choice{display:grid;gap:7px;text-align:left;padding:8px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035);color:inherit;cursor:pointer;min-width:0}
 .vf-wallpaper-choice.is-selected{border-color:var(--vf-wallpaper-accent,#a78bfa);box-shadow:0 0 0 1px var(--vf-wallpaper-accent,#a78bfa)}
 .vf-wallpaper-thumb{height:65px;border-radius:8px;background-size:cover;background-position:center;display:block}
-.vf-wallpaper-thumb[data-preset=nebula]{background-image:url("../wallpapers/voidforge-nebula.png")}
+.vf-wallpaper-thumb[data-preset=nebula]{background-image:radial-gradient(ellipse at 75% 15%,#263d85 0%,#11162f 48%,#050610 82%)}
 .vf-wallpaper-thumb[data-preset=aurora]{background-image:linear-gradient(135deg,#07152a,#102b46,#30205b)}
 .vf-wallpaper-thumb[data-preset=midnight]{background-image:radial-gradient(ellipse at 75% 15%,#6045a0,#10152f 60%,#050610)}
 .vf-wallpaper-thumb[data-preset=ocean]{background-image:radial-gradient(ellipse at 20% 85%,#075985,#10152f 65%,#050610)}
