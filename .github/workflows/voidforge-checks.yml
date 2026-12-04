@@ -108,3 +108,35 @@ jobs:
           fi
 
           echo "PASS: All JavaScript files."
+
+      - name: Validate Python and SVG assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' PYTHON_FILES < <(
+            find . -type f -name '*.py' \
+              -not -path './.git/*' \
+              -not -path '*/__pycache__/*' \
+              -print0
+          )
+
+          if (("${#PYTHON_FILES[@]}" > 0)); then
+            python3 -m py_compile "${PYTHON_FILES[@]}"
+            echo "PASS: All Python files."
+          else
+            echo "No Python files found."
+          fi
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          svg_files = sorted(Path(".").rglob("*.svg"))
+          for svg_file in svg_files:
+              if ".git" in svg_file.parts or "node_modules" in svg_file.parts:
+                  continue
+              ET.parse(svg_file)
+
+          print(f"PASS: {len(svg_files)} SVG files are well-formed.")
+          PY
