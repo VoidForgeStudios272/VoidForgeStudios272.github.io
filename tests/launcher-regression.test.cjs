@@ -47,6 +47,6 @@ test("the retired Crosshair setting is no longer exposed or restored", () => {
 
 test("project support link points to the canonical VoidForge repository", () => {
   const html = read("index.html");
-  assert.match(html, /href=["\']https:\/\/github\\.com\/VoidForgeStudios272\/VoidForgeStudios272\\.github\\.io["\']/);
-  assert.doesNotMatch(html, /github\\.com\/VoidForgeStudios\/VoidForgeStudios\\.github\\.io/);
+  assert.ok(html.includes('href="https://github.com/VoidForgeStudios272/VoidForgeStudios272.github.io"'));
+  assert.equal(html.includes('href="https://github.com/VoidForgeStudios/VoidForgeStudios.github.io"'), false);
 });
