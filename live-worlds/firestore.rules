@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isHost(roomId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/liveWorldRooms/$(roomId))
+        && get(/databases/$(database)/documents/liveWorldRooms/$(roomId)).data.hostUid == request.auth.uid;
+    }
+
+    function isGuest(roomId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/liveWorldRooms/$(roomId))
+        && get(/databases/$(database)/documents/liveWorldRooms/$(roomId)).data.guestUid == request.auth.uid;
+    }
+
+    function isParticipant(roomId) {
+      return isHost(roomId) || isGuest(roomId);
+    }
+
+    function validOffer() {
+      return request.resource.data.offer is map
+        && request.resource.data.offer.keys().hasOnly(['type', 'sdp'])
+        && request.resource.data.offer.type == 'offer'
+        && request.resource.data.offer.sdp is string
+        && request.resource.data.offer.sdp.size() > 0
+        && request.resource.data.offer.sdp.size() <= 20000;
+    }
+
+    function validAnswer() {
+      return request.resource.data.answer is map
+        && request.resource.data.answer.keys().hasOnly(['type', 'sdp'])
+        && request.resource.data.answer.type == 'answer'
+        && request.resource.data.answer.sdp is string
+        && request.resource.data.answer.sdp.size() > 0
+        && request.resource.data.answer.sdp.size() <= 20000;
+    }
+
+    function validCandidate() {
+      return request.resource.data.keys().hasOnly([
+          'candidate', 'sdpMid', 'sdpMLineIndex', 'usernameFragment'
+        ])
+        && request.resource.data.candidate is string
+        && request.resource.data.candidate.size() <= 4096
+        && (!('sdpMid' in request.resource.data)
+          || request.resource.data.sdpMid == null
+          || (request.resource.data.sdpMid is string
+            && request.resource.data.sdpMid.size() <= 128))
+        && (!('sdpMLineIndex' in request.resource.data)
+          || request.resource.data.sdpMLineIndex == null
+          || (request.resource.data.sdpMLineIndex is int
+            && request.resource.data.sdpMLineIndex >= 0))
+        && (!('usernameFragment' in request.resource.data)
+          || request.resource.data.usernameFragment == null
+          || (request.resource.data.usernameFragment is string
+            && request.resource.data.usernameFragment.size() <= 128));
+    }
+
+    match /liveWorldRooms/{roomId} {
+      // Room codes are eight characters from an alphabet that avoids ambiguous glyphs.
+      allow create: if signedIn()
+        && roomId.matches('^[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly([
+          'hostUid', 'hostName', 'status', 'offer', 'createdAt'
+        ])
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.hostName is string
+        && request.resource.data.hostName.size() > 0
+        && request.resource.data.hostName.size() <= 18
+        && request.resource.data.status == 'waiting'
+        && validOffer()
+        && request.resource.data.createdAt == request.time;
+
+      // A signed-in guest can read a room only when they already know its code.
+      // Listing all room codes is deliberately disabled.
+      allow get: if signedIn();
+      allow list: if false;
+
+      // The first guest may claim a waiting room exactly once.
+      allow update: if signedIn()
+        && resource.data.status == 'waiting'
+        && !('guestUid' in resource.data)
+        && resource.data.hostUid != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'guestUid', 'guestName', 'answer', 'status'
+        ])
+        && request.resource.data.hostUid == resource.data.hostUid
+        && request.resource.data.hostName == resource.data.hostName
+        && request.resource.data.offer == resource.data.offer
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.guestUid == request.auth.uid
+        && request.resource.data.guestName is string
+        && request.resource.data.guestName.size() > 0
+        && request.resource.data.guestName.size() <= 18
+        && request.resource.data.status == 'active'
+        && validAnswer();
+
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      match /hostCandidates/{candidateId} {
+        allow create: if isHost(roomId) && validCandidate();
+        allow get, list: if isParticipant(roomId);
+        allow update, delete: if false;
+      }
+
+      match /guestCandidates/{candidateId} {
+        allow create: if isGuest(roomId) && validCandidate();
+        allow get, list: if isParticipant(roomId);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
