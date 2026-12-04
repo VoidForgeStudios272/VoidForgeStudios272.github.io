@@ -84,3 +84,13 @@ test("visited HTML pages are stored for offline revisits", () => {
     /async function updateNavigationCache[\s\S]*?cache\.put\(request, response\.clone\(\)\)/
   );
 });
+
+
+test("PWA manifest includes standard install icons and iOS uses a PNG touch icon", () => {
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  const icons = manifest.icons || [];
+  assert.ok(icons.some(icon => icon.src === "./assets/icons/voidforge-mark-192.png" && icon.sizes === "192x192" && icon.type === "image/png"));
+  assert.ok(icons.some(icon => icon.src === "./assets/icons/voidforge-mark-512.png" && icon.sizes === "512x512" && icon.type === "image/png"));
+  const index = read("index.html");
+  assert.match(index, /<link rel=["\']apple-touch-icon["\'] href=["\']\\.\/assets\/icons\/voidforge-mark-192\\.png["\']>/i);
+});
