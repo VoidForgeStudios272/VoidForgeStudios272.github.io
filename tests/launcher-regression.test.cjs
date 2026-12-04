@@ -43,3 +43,10 @@ test("the retired Crosshair setting is no longer exposed or restored", () => {
   assert.doesNotMatch(launcher, /Crosshair appearance/i);
   assert.match(launcher, /delete settings\.crosshairStyle/);
 });
+
+
+test("project support link points to the canonical VoidForge repository", () => {
+  const html = read("index.html");
+  assert.match(html, /href=["\']https:\/\/github\\.com\/VoidForgeStudios272\/VoidForgeStudios272\\.github\\.io["\']/);
+  assert.doesNotMatch(html, /github\\.com\/VoidForgeStudios\/VoidForgeStudios\\.github\\.io/);
+});
