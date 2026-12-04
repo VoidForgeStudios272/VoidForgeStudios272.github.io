@@ -165,7 +165,7 @@ service cloud.firestore {
       allow create, update: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly([
           'coins', 'claimed', 'titles', 'items', 'equipped',
-          'equippedTitleName', 'updatedAt'
+          'equippedTitleName', 'equippedBadge', 'updatedAt'
         ])
         && request.resource.data.coins is int
         && request.resource.data.coins >= 0
@@ -179,7 +179,10 @@ service cloud.firestore {
         && request.resource.data.equipped is string
         && request.resource.data.equipped.size() <= 80
         && request.resource.data.equippedTitleName is string
-        && request.resource.data.equippedTitleName.size() <= 32;
+        && request.resource.data.equippedTitleName.size() <= 32
+        && (!('equippedBadge' in request.resource.data)
+          || (request.resource.data.equippedBadge is string
+            && request.resource.data.equippedBadge.size() <= 80));
       allow delete: if false;
     }
     match /playerRewards/{uid} {
