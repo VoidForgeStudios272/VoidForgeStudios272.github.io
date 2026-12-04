@@ -24,7 +24,16 @@ const m=getMetrics();const payload={displayName:profile.displayName.slice(0,24),
 
 
 function cleanVault(){const r=rewards();return {coins:Math.max(0,Math.floor(Number(r.coins)||0)),claimed:Array.isArray(r.claimed)?r.claimed.filter(x=>typeof x==="string").slice(0,24):[],titles:Array.isArray(r.titles)?r.titles.filter(x=>typeof x==="string").slice(0,300):[],items:Array.isArray(r.items)?r.items.filter(x=>typeof x==="string").slice(0,300):[],equipped:typeof r.equipped==="string"?r.equipped.slice(0,80):"",equippedTitleName:typeof r.equippedTitleName==="string"?r.equippedTitleName.slice(0,32):"",equippedBadge:typeof r.equippedBadge==="string"?r.equippedBadge.slice(0,80):""};}
-function mergeAdminRewards(data){if(!syncedAdminRewards)return data;const adminCoins=Number(syncedAdminRewards.coins),adminTitles=Array.isArray(syncedAdminRewards.titles)?syncedAdminRewards.titles.filter(x=>typeof x==="string").slice(0,300):[];return {...data,coins:Number.isFinite(adminCoins)?Math.max(0,Math.floor(adminCoins)):data.coins,titles:[...new Set([...(Array.isArray(data.titles)?data.titles:[]),...adminTitles])].slice(0,300)};}
+function mergeAdminRewards(data){
+const cacheKey="voidforgeAdminRewardTitlesV1:"+user.uid;
+let previousAdminTitles=[];
+try{const saved=JSON.parse(localStorage.getItem(cacheKey)||"[]");if(Array.isArray(saved))previousAdminTitles=saved.filter(x=>typeof x==="string");}catch{}
+const playerTitles=(Array.isArray(data.titles)?data.titles:[]).filter(id=>typeof id==="string"&&!previousAdminTitles.includes(id));
+const adminTitles=Array.isArray(syncedAdminRewards?.titles)?syncedAdminRewards.titles.filter(x=>typeof x==="string").slice(0,300):[];
+try{localStorage.setItem(cacheKey,JSON.stringify(adminTitles));}catch{}
+const adminCoins=Number(syncedAdminRewards?.coins);
+return {...data,coins:syncedAdminRewards&&Number.isFinite(adminCoins)?Math.max(0,Math.floor(adminCoins)):data.coins,titles:[...new Set([...playerTitles,...adminTitles])].slice(0,300)};
+}
 function applyVault(data){data=mergeAdminRewards(data);const safe={coins:Math.max(0,Math.floor(Number(data.coins)||0)),claimed:Array.isArray(data.claimed)?data.claimed.filter(x=>typeof x==="string").slice(0,24):[],titles:Array.isArray(data.titles)?data.titles.filter(x=>typeof x==="string").slice(0,300):[],items:Array.isArray(data.items)?data.items.filter(x=>typeof x==="string").slice(0,300):[],equipped:typeof data.equipped==="string"?data.equipped.slice(0,80):"",equippedTitleName:typeof data.equippedTitleName==="string"?data.equippedTitleName.slice(0,32):"",equippedBadge:typeof data.equippedBadge==="string"?data.equippedBadge.slice(0,80):""};localStorage.setItem(KEY,JSON.stringify(safe));render();}
 async function syncVaultFromCloud(){if(!db||!user)return;const ref=doc(db,"playerVault",user.uid);const snap=await getDoc(ref);if(snap.exists()){applyVault(snap.data());}else{await setDoc(ref,{...cleanVault(),updatedAt:serverTimestamp()});}}
 async function syncAdminRewardsFromCloud(){if(!db||!user)return;const snap=await getDoc(doc(db,"playerRewards",user.uid));syncedAdminRewards=snap.exists()?snap.data():null;if(syncedAdminRewards)applyVault(cleanVault());}
