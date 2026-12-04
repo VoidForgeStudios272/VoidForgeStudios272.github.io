@@ -1,5 +1,22 @@
 [
   {
+    "id": "live-worlds",
+    "name": "Live Worlds",
+    "subtitle": "Multiplayer Social Sandbox",
+    "entry": "live-worlds",
+    "version": "0.1.0",
+    "platform": "Browser · 3D · Keyboard & Touch",
+    "status": "Beta",
+    "tags": [
+      "3D",
+      "Multiplayer",
+      "Social",
+      "Sandbox",
+      "Adventure"
+    ],
+    "description": "Explore Sunset Island in a 3D social sandbox. Collect energy crystals, create a P2P room and invite a friend to explore together."
+  },
+  {
     "id": "fifa-26",
     "name": "FIFA 26",
     "subtitle": "Football • Matchday Experience",
