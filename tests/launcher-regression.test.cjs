@@ -61,7 +61,7 @@ test("Player Hub syncs admin-issued coins and titles from the protected reward r
   assert.ok(player.includes("function watchAdminRewards"));
   assert.ok(player.includes("voidforgeAdminRewardTitlesV1:"));
   assert.ok(player.includes("!previousAdminTitles.includes(id)"));
-  assert.equal((player.match(/await syncAdminRewardsFromCloud\\(\\)/g) || []).length, 3);
+  assert.equal(player.split("await syncAdminRewardsFromCloud()").length - 1, 3);
 });
 
 
