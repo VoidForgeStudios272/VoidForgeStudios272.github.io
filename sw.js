@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v17";
+const CACHE_NAME = "voidforge-shell-v18";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -74,8 +74,13 @@ async function updateShellCache(request) {
   const response = await fetch(request, { cache: "no-store" });
 
   if (response.ok && isShellRequest(request)) {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.put(request, response.clone());
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
+    } catch (error) {
+      // Keep a successful network response usable even when storage is full.
+      console.warn("[VoidForge] Shell asset could not be cached:", request.url, error);
+    }
   }
 
   return response;
@@ -87,8 +92,13 @@ async function updateNavigationCache(request) {
   const response = await fetch(request, { cache: "no-store" });
 
   if (response.ok) {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.put(request, response.clone());
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
+    } catch (error) {
+      // A quota or cache-write failure must not turn a live page into an offline page.
+      console.warn("[VoidForge] Navigation could not be cached:", request.url, error);
+    }
   }
 
   return response;
