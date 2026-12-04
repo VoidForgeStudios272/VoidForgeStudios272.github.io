@@ -92,3 +92,8 @@ that browser, so clearing browser storage removes the shortcut to the room.
 Keep the invite code private: anyone who obtains it before the room is full can
 attempt to join. Firebase anonymous identities are browser/device identities,
 not verified accounts, and are not automatically recoverable on another device.
+
+
+## Live Worlds beta
+
+Live Worlds is an optional two-player 3D sandbox. Firestore is used only for room signaling; movement and chat travel over a WebRTC data channel. It uses a separate Firebase project and rules file from the main VoidForge chat backend. See [Live Worlds setup and Firestore rules](live-worlds/README.md) before enabling multiplayer.
