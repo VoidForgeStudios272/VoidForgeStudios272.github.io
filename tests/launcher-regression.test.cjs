@@ -50,3 +50,11 @@ test("project support link points to the canonical VoidForge repository", () => 
   assert.ok(html.includes('href="https://github.com/VoidForgeStudios272/VoidForgeStudios272.github.io"'));
   assert.equal(html.includes('href="https://github.com/VoidForgeStudios/VoidForgeStudios.github.io"'), false);
 });
+
+
+test("Player Hub syncs admin-issued coins and titles from the protected reward record", () => {
+  const player = read("player.html");
+  assert.ok(player.includes('doc(db,"playerRewards",user.uid)'));
+  assert.ok(player.includes("function mergeAdminRewards"));
+  assert.ok(player.includes("function watchAdminRewards"));
+});
