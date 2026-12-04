@@ -1355,7 +1355,7 @@
       const matchesQuery = !query || searchable.includes(query);
       const tags = [...(Array.isArray(game.tags)?game.tags:[]),game.category].filter(Boolean).map(String);
       const isFavorite=readFavoriteGameIds().has(String(game.id));
-      return matchesQuery && (!categoryFilter || tags.includes(categoryFilter)) && (container.dataset.vfFavoritesOnly!=="true" || isFavorite);
+      return (game.id !== "live-worlds" || !!readBetaSettings().liveWorlds) && matchesQuery && (!categoryFilter || tags.includes(categoryFilter)) && (container.dataset.vfFavoritesOnly!=="true" || isFavorite);
     });
     const sortMode = tools.sort?.value || "featured";
     const recentIds = readRecentGameIds();
