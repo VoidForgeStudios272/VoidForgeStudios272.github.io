@@ -37,11 +37,13 @@ test("every registered game has a unique ID and a real entry page", () => {
 
 test("the retired Crosshair setting is no longer exposed or restored", () => {
   const launcher = read("assets/js/launcher.js");
+  const bridge = read("assets/js/game-settings.js");
 
   assert.doesNotMatch(launcher, /crosshairStyle\s*:/);
   assert.doesNotMatch(launcher, /\["crosshairStyle"/);
   assert.doesNotMatch(launcher, /Crosshair appearance/i);
   assert.match(launcher, /delete settings\.crosshairStyle/);
+  assert.doesNotMatch(bridge, /vfCrosshair|crosshairStyle/);
 });
 
 
@@ -57,4 +59,12 @@ test("Player Hub syncs admin-issued coins and titles from the protected reward r
   assert.ok(player.includes('doc(db,"playerRewards",user.uid)'));
   assert.ok(player.includes("function mergeAdminRewards"));
   assert.ok(player.includes("function watchAdminRewards"));
+});
+
+
+test("player vault rules accept the profile badge field used by Player Hub", () => {
+  const rules = read("firestore.rules");
+  assert.match(rules, /'equippedBadge'/);
+  assert.match(rules, /request\.resource\.data\.equippedBadge is string/);
+  assert.match(rules, /request\.resource\.data\.equippedBadge\.size\(\) <= 80/);
 });
