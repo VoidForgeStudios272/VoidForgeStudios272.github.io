@@ -140,3 +140,15 @@ jobs:
 
           print(f"PASS: {len(svg_files)} SVG files are well-formed.")
           PY
+
+      - name: Validate YAML workflows and locale files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' YAML_FILES < <(git ls-files -z '*.yml' '*.yaml')
+          if (("${#YAML_FILES[@]}" > 0)); then
+            ruby -e 'require "yaml"; ARGV.each { |file| YAML.parse_file(file) }' "${YAML_FILES[@]}"
+            echo "PASS: ${#YAML_FILES[@]} YAML files are well-formed."
+          else
+            echo "No YAML files found."
+          fi
