@@ -1,0 +1,26 @@
+body.vf-wallpaper-enabled{background-image:linear-gradient(rgba(5,5,16,var(--vf-wallpaper-dim,.28)),rgba(5,5,16,var(--vf-wallpaper-dim,.28))),var(--vf-wallpaper-image)!important;background-size:var(--vf-wallpaper-fit,cover)!important;background-position:var(--vf-wallpaper-position,center)!important;background-attachment:fixed!important;background-repeat:no-repeat!important}
+body.vf-wallpaper-enabled .app-shell{background:transparent!important}
+body.vf-wallpaper-enabled .sidebar,body.vf-wallpaper-enabled .topbar{backdrop-filter:blur(calc(18px + var(--vf-wallpaper-blur,0px)))}
+.vf-wallpaper-panel{overflow:hidden}.vf-wallpaper-preview{height:170px;border:1px solid rgba(255,255,255,.14);border-radius:16px;margin:18px 0;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.vf-preview-label{position:absolute;left:14px;bottom:12px;padding:6px 9px;border-radius:7px;background:rgba(0,0,0,.42);font-size:10px;font-weight:800;letter-spacing:1.5px;color:#fff}
+.vf-wallpaper-subtitle{font-size:13px;margin:20px 0 12px;color:var(--vf-wallpaper-accent,#a78bfa)}
+.vf-wallpaper-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vf-wallpaper-choice{display:grid;gap:7px;text-align:left;padding:8px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035);color:inherit;cursor:pointer;min-width:0}
+.vf-wallpaper-choice.is-selected{border-color:var(--vf-wallpaper-accent,#a78bfa);box-shadow:0 0 0 1px var(--vf-wallpaper-accent,#a78bfa)}
+.vf-wallpaper-thumb{height:65px;border-radius:8px;background-size:cover;background-position:center;display:block}
+.vf-wallpaper-thumb[data-preset=nebula]{background-image:url("../wallpapers/voidforge-nebula.png")}
+.vf-wallpaper-thumb[data-preset=aurora]{background-image:linear-gradient(135deg,#07152a,#102b46,#30205b)}
+.vf-wallpaper-thumb[data-preset=midnight]{background-image:radial-gradient(ellipse at 75% 15%,#6045a0,#10152f 60%,#050610)}
+.vf-wallpaper-thumb[data-preset=ocean]{background-image:radial-gradient(ellipse at 20% 85%,#075985,#10152f 65%,#050610)}
+.vf-wallpaper-choice strong{font-size:12px}.vf-wallpaper-choice small{font-size:10px;opacity:.65}
+.vf-wallpaper-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.vf-wallpaper-upload{display:inline-flex;align-items:center;justify-content:center;margin-top:13px;padding:11px 15px;border:1px dashed rgba(167,139,250,.55);border-radius:10px;color:var(--vf-wallpaper-accent,#a78bfa);font-size:12px;font-weight:700;cursor:pointer}
+.vf-wallpaper-controls{display:grid;gap:0}.vf-wallpaper-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.vf-wallpaper-copy{display:grid;gap:4px;min-width:0}.vf-wallpaper-copy strong{font-size:12px}.vf-wallpaper-copy small{font-size:11px;opacity:.65;line-height:1.45}
+.vf-wallpaper-row>.studio-select{width:min(230px,48%)}.vf-wallpaper-range{width:min(220px,42%);accent-color:var(--vf-wallpaper-accent,#a78bfa)}
+.vf-wallpaper-output{min-width:42px;text-align:right;font-size:11px;font-variant-numeric:tabular-nums;opacity:.75}.vf-wallpaper-color{width:44px;height:30px;border:0;background:transparent;cursor:pointer}.vf-wallpaper-toggle{width:19px;height:19px;accent-color:var(--vf-wallpaper-accent,#a78bfa)}
+.vf-wallpaper-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.vf-wallpaper-note{font-size:11px;line-height:1.6;opacity:.6;margin:14px 0 0}
+body.vf-wallpaper-animated{background-size:120% 120%,120% 120%!important;animation:vfWallpaperDrift 35s ease-in-out infinite alternate}
+@keyframes vfWallpaperDrift{from{background-position:0% 50%,0% 50%}to{background-position:100% 50%,100% 50%}}
+@media(max-width:700px){.vf-wallpaper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-wallpaper-preview{height:135px}.vf-wallpaper-row{gap:10px}.vf-wallpaper-copy small{max-width:210px}.vf-wallpaper-row>.studio-select{width:44%}.vf-wallpaper-range{width:35%}.vf-wallpaper-actions>*{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){body.vf-wallpaper-animated{animation:none!important}}
