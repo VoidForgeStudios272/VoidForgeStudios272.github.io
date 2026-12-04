@@ -92,5 +92,5 @@ test("PWA manifest includes standard install icons and iOS uses a PNG touch icon
   assert.ok(icons.some(icon => icon.src === "./assets/icons/voidforge-mark-192.png" && icon.sizes === "192x192" && icon.type === "image/png"));
   assert.ok(icons.some(icon => icon.src === "./assets/icons/voidforge-mark-512.png" && icon.sizes === "512x512" && icon.type === "image/png"));
   const index = read("index.html");
-  assert.ok(index.includes('<link rel="apple-touch-icon" href="./assets/icons/voidforge-mark-192.png">));
+  assert.ok(index.includes("<link rel=\"apple-touch-icon\" href=\"./assets/icons/voidforge-mark-192.png\">"));
 });
