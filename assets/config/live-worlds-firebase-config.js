@@ -1,4 +1,4 @@
-export const firebaseConfig = {
+export const liveWorldsFirebaseConfig = {
   apiKey: "AIzaSyB00bS16F26ShHSHvlMHP5l2zzOubLdUyA",
   authDomain: "liveworlds-73cf6.firebaseapp.com",
   projectId: "liveworlds-73cf6",
