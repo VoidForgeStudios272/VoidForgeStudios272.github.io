@@ -2,7 +2,7 @@
 "use strict";
 const KEY="voidforge.wallpaperStudio.v1";
 const defaults={preset:"nebula",image:"",fit:"cover",position:"center",dim:28,blur:0,accent:"#8b5cf6",animated:false};
-const presets={nebula:'url("./assets/wallpapers/voidforge-nebula.png")',aurora:"linear-gradient(135deg,#07152a,#102b46 34%,#30205b 68%,#090817)",midnight:"radial-gradient(ellipse at 75% 15%,#30205b,#10152f 36%,#050610 78%)",ocean:"radial-gradient(ellipse at 20% 85%,#075985,#10152f 42%,#050610 80%)"};
+const presets={nebula:"radial-gradient(ellipse at 75% 15%,#263d85 0%,#11162f 40%,#050610 82%)",aurora:"linear-gradient(135deg,#07152a,#102b46 34%,#30205b 68%,#090817)",midnight:"radial-gradient(ellipse at 75% 15%,#30205b,#10152f 36%,#050610 78%)",ocean:"radial-gradient(ellipse at 20% 85%,#075985,#10152f 42%,#050610 80%)"};
 const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return {...defaults}}};
 let state=read();
 const toast=message=>{const region=document.getElementById("toastRegion");if(region){const item=document.createElement("div");item.className="toast";item.textContent=message;region.append(item);setTimeout(()=>item.remove(),3200)}else console.info("[VoidForge]",message)};
@@ -11,6 +11,7 @@ const apply=()=>{const root=document.documentElement;root.style.setProperty("--v
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const field=(title,desc,control)=>{const row=el("div","vf-wallpaper-row"),copy=el("div","vf-wallpaper-copy");copy.append(el("strong","",title));if(desc)copy.append(el("small","",desc));row.append(copy,control);return row};
 const button=(label,cls,fn)=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
+function downloadPng(){const canvas=document.createElement("canvas");canvas.width=1920;canvas.height=1080;const ctx=canvas.getContext("2d");const g=ctx.createLinearGradient(0,0,1920,1080);g.addColorStop(0,"#030611");g.addColorStop(.48,"#10152f");g.addColorStop(1,"#090719");ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);const glow=ctx.createRadialGradient(1430,260,30,1430,260,900);glow.addColorStop(0,"rgba(92,75,220,.58)");glow.addColorStop(1,"rgba(20,40,120,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,1920,1080);for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(-100,680+i*36);ctx.bezierCurveTo(400,450+i*40,1050,1000-i*22,2050,530+i*35);ctx.strokeStyle="rgba(90,135,255,"+(.12+i*.018)+")";ctx.lineWidth=28-i*2;ctx.shadowColor="#536cff";ctx.shadowBlur=26;ctx.stroke()}ctx.shadowBlur=0;for(let i=0;i<240;i++){const x=Math.random()*1920,y=Math.random()*1080;ctx.fillStyle="rgba(190,210,255,"+(Math.random()*.55+.12)+")";ctx.fillRect(x,y,Math.random()*2+1,Math.random()*2+1)}canvas.toBlob(blob=>{if(!blob){toast("PNG export failed.");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="voidforge-nebula-wallpaper.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("PNG wallpaper exported.")},"image/png")}
 function render(host){
 if(host.querySelector("#vfWallpaperStudio"))return;
 const panel=el("section","studio-settings-group vf-wallpaper-panel");panel.id="vfWallpaperStudio";
@@ -34,7 +35,7 @@ controls.append(field("Wallpaper scaling","Choose how the image fills your scree
 controls.children[2].append(dimOut);controls.children[3].append(blurOut);
 panel.append(el("h3","vf-wallpaper-subtitle","Appearance controls"),controls);
 const actions=el("div","vf-wallpaper-actions");
-actions.append(button("Download PNG wallpaper","secondary-button",()=>{const a=document.createElement("a");a.href="./assets/wallpapers/voidforge-nebula.png";a.download="voidforge-nebula.png";a.click()}),button("Remove custom wallpaper","secondary-button",()=>{state.image="";state.preset="nebula";save();apply();renderAgain()}),button("Reset appearance","secondary-button",()=>{state={...defaults};save();apply();renderAgain();toast("Wallpaper and appearance reset.")}));
+actions.append(button("Download PNG wallpaper","secondary-button",downloadPng),button("Remove custom wallpaper","secondary-button",()=>{state.image="";state.preset="nebula";save();apply();renderAgain()}),button("Reset appearance","secondary-button",()=>{state={...defaults};save();apply();renderAgain();toast("Wallpaper and appearance reset.")}));
 panel.append(actions,el("p","vf-wallpaper-note","Custom images are stored locally in this browser. Use PNG for the best wallpaper quality. Uploads are limited to 2 MB to protect browser storage."));
 host.prepend(panel);
 function renderAgain(){panel.remove();render(host)}
