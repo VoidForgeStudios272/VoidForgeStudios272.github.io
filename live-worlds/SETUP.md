@@ -1,40 +1,17 @@
-# Live Worlds game backend
+# Live Worlds Firebase setup
 
-This game is separate from VoidForge's main Firebase project.
+The original starter rules in this file have been retired because they were too permissive for room signaling.
 
-1. Create a dedicated Firebase project for the game.
-2. Register a Web App and copy its web configuration into `assets/config/live-worlds-firebase-config.js` (copy the example file first).
-3. Enable **Authentication → Anonymous**.
-4. Create **Cloud Firestore**.
-5. Apply the starter rules below. Before a public launch, add App Check, rate limits, room expiry/cleanup and review the rules.
+Use the maintained setup guide instead:
 
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    match /liveWorldRooms/{roomId} {
-      allow create: if signedIn()
-        && request.resource.data.hostUid == request.auth.uid;
-      allow read: if signedIn()
-        && (resource.data.hostUid == request.auth.uid
-          || resource.data.guestUid == request.auth.uid
-          || resource.data.status == 'waiting');
-      allow update: if signedIn()
-        && (resource.data.hostUid == request.auth.uid
-          || (resource.data.status == 'waiting'
-            && !('guestUid' in resource.data)
-            && request.resource.data.guestUid == request.auth.uid));
-      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
-      match /{signalCollection}/{candidateId} {
-        allow read, write: if signedIn()
-          && signalCollection in ['hostCandidates','guestCandidates']
-          && (get(/databases/$(database)/documents/liveWorldRooms/$(roomId)).data.hostUid == request.auth.uid
-            || get(/databases/$(database)/documents/liveWorldRooms/$(roomId)).data.guestUid == request.auth.uid);
-      }
-    }
-  }
-}
+- [Live Worlds setup and troubleshooting](README.md)
+- [Dedicated Live Worlds Firestore rules](firestore.rules)
+- [Firebase CLI configuration](../firebase.live-worlds.json)
+
+Deploy the dedicated rules from the repository root with:
+
+```bash
+npx firebase-tools deploy --only firestore:rules --project liveworlds-73cf6 --config firebase.live-worlds.json
 ```
 
-WebRTC carries player position and chat directly between peers after Firestore signaling. One guest per room is supported in this first playable build. Public STUN servers are used; a TURN server is needed for reliable connectivity across restrictive NATs. A room may fail to connect on some networks without TURN.
+These rules belong to the separate `liveworlds-73cf6` Firebase project. Do not deploy them to VoidForge's main Firebase project.
