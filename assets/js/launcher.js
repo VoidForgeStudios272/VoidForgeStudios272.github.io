@@ -2192,7 +2192,7 @@
   const BETA_STORAGE_KEY = "voidforgeBetaLabV1";
 
   function readBetaSettings() {
-    const defaults = { channel: "beta", glow: true, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, accent: "blue" };
+    const defaults = { channel: "beta", glow: true, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, liveWorlds: false, accent: "blue" };
     try {
       return { ...defaults, ...(JSON.parse(localStorage.getItem(BETA_STORAGE_KEY) || "{}")) };
     } catch {
@@ -2253,6 +2253,7 @@
 
     const grid = createElement("div", "beta-lab-grid");
     const experiments = [
+      { key: "liveWorlds", title: "Live Worlds multiplayer sandbox", desc: "Unlock the experimental 3D Live Worlds game in the Arcade library. The game uses a separate Firebase project for signaling and WebRTC for peer-to-peer gameplay.", tag: "3D GAME PREVIEW" },
       { key: "glow", title: "Aurora interface", desc: "Adds a subtle animated glow to supported launcher surfaces.", tag: "VISUAL PREVIEW" },
       { key: "compact", title: "Compact library", desc: "Reduces game-card spacing to fit more titles on screen.", tag: "LAYOUT PREVIEW" },
       { key: "debug", title: "Developer HUD", desc: "Shows a small live diagnostics panel while the Beta Lab is open.", tag: "DEV TOOL" },
@@ -2352,7 +2353,7 @@
     });
     reset.addEventListener("click", () => {
       try { localStorage.removeItem(BETA_STORAGE_KEY); } catch {}
-      saveBetaSettings({ channel: "beta", glow: false, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, accent: "blue" });
+      saveBetaSettings({ channel: "beta", glow: false, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, liveWorlds: false, accent: "blue" });
       showToast("Beta experiments reset.");
       renderBetaView(root);
     });
