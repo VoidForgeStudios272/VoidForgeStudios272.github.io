@@ -1,7 +1,7 @@
 name: VoidForge Weekly Repair
 
 on:
-  # GitHub Actions cron uses UTC. 06:00 UTC is 07:00 in Germany during CET.
+  # GitHub Actions cron is UTC and does not follow DST: 06:00 UTC is 07:00 CET / 08:00 CEST.
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -41,9 +41,21 @@ jobs:
             [ -f "$directory/package.json" ] || continue
             echo "Checking dependencies in $directory"
             if ! npm audit fix --package-lock-only --ignore-scripts --no-fund --prefix "$directory"; then
-              echo "::warning::Could not automatically repair dependencies in $directory; leaving its lockfile unchanged where possible."
+              # npm may have written a partial lockfile before returning a failure.
+              # Restore only this lockfile so a failed repair can never be committed.
+              git restore --source=HEAD -- "$lockfile"
+              echo "::warning::Could not automatically repair dependencies in $directory; restored its original lockfile."
             fi
           done < <(git ls-files ':(glob)**/package-lock.json')
+
+      - name: Verify dependency lockfiles and production build
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix among-us/backend --ignore-scripts --no-audit --no-fund
+          npm ci --prefix among-us/frontend --no-audit --no-fund
+          npm run build --prefix among-us/frontend
 
       - name: Run complete repository test suite
         run: npm test
