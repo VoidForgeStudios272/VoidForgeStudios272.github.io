@@ -18,8 +18,8 @@ body:
     id: idea
     attributes:
       label: Describe your idea
-      validations:
-        required: true
+    validations:
+      required: true
   - type: textarea
     id: value
     attributes:
