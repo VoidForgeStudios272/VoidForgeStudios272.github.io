@@ -88,7 +88,6 @@
     root.dataset.vfUiDensity = current.uiDensity || "comfortable";
     root.dataset.vfOrientation = current.screenOrientation || "auto";
     root.dataset.vfColorBlindMode = current.colorBlindMode || "off";
-    root.dataset.vfCrosshair = current.crosshairStyle || "default";
     root.dataset.vfHudOpacity = String(current.hudOpacity ?? 100);
     root.dataset.vfDisplayBrightness = String(current.displayBrightness ?? 100);
     root.dataset.vfDisplayContrast = String(current.displayContrast ?? 100);
