@@ -3,26 +3,161 @@
 const KEY="voidforge.wallpaperStudio.v1";
 const defaults={preset:"nebula",image:"",fit:"cover",position:"center",dim:28,blur:0,accent:"#8b5cf6",animated:false};
 const presets={nebula:"radial-gradient(ellipse at 75% 15%,#263d85 0%,#11162f 40%,#050610 82%)",aurora:"linear-gradient(135deg,#07152a,#102b46 34%,#30205b 68%,#090817)",midnight:"radial-gradient(ellipse at 75% 15%,#30205b,#10152f 36%,#050610 78%)",ocean:"radial-gradient(ellipse at 20% 85%,#075985,#10152f 42%,#050610 80%)"};
-const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return {...defaults}}};
+const clampNumber=(value,min,max,fallback)=>{if(value===null||value===undefined||value==="")return fallback;const number=Number(value);return Number.isFinite(number)?Math.min(max,Math.max(min,number)):fallback};
+const normalizeState=value=>{
+const saved=value&&typeof value==="object"&&!Array.isArray(value)?value:{};
+const image=typeof saved.image==="string"&&/^data:image\/(?:png|jpeg|webp);base64,/i.test(saved.image)&&saved.image.length<=2800000?saved.image:"";
+return {
+preset:Object.prototype.hasOwnProperty.call(presets,saved.preset)?saved.preset:defaults.preset,
+image,
+fit:["cover","contain","100% 100%"].includes(saved.fit)?saved.fit:defaults.fit,
+position:["center","top","bottom","left","right"].includes(saved.position)?saved.position:defaults.position,
+dim:clampNumber(saved.dim,0,75,defaults.dim),
+blur:clampNumber(saved.blur,0,12,defaults.blur),
+accent:typeof saved.accent==="string"&&/^#[0-9a-f]{6}$/i.test(saved.accent)?saved.accent:defaults.accent,
+animated:saved.animated===true
+};
+};
+const read=()=>{try{return normalizeState(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{return {...defaults}}};
 let state=read();
+let activePreview=null;
 const toast=message=>{const region=document.getElementById("toastRegion");if(region){const item=document.createElement("div");item.className="toast";item.textContent=message;region.append(item);setTimeout(()=>item.remove(),3200)}else console.info("[VoidForge]",message)};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast("Wallpaper could not be saved. Try a smaller image.")}};
-const apply=()=>{const root=document.documentElement;root.style.setProperty("--vf-wallpaper-image",state.image?'url("'+state.image+'")':(presets[state.preset]||presets.nebula));root.style.setProperty("--vf-wallpaper-dim",String(Number(state.dim)/100));root.style.setProperty("--vf-wallpaper-blur",Number(state.blur)+"px");root.style.setProperty("--vf-wallpaper-fit",state.fit);root.style.setProperty("--vf-wallpaper-position",state.position);root.style.setProperty("--vf-wallpaper-accent",state.accent);document.body.classList.add("vf-wallpaper-enabled");document.body.classList.toggle("vf-wallpaper-animated",!!state.animated)};
+const save=()=>{state=normalizeState(state);try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast("Wallpaper could not be saved. Try a smaller image.")}};
+const apply=()=>{
+const root=document.documentElement;
+const wallpaper=state.image?'url("'+state.image+'")':(presets[state.preset]||presets.nebula);
+root.style.setProperty("--vf-wallpaper-image",wallpaper);
+root.style.setProperty("--vf-wallpaper-dim",String(state.dim/100));
+root.style.setProperty("--vf-wallpaper-blur",state.blur+"px");
+root.style.setProperty("--vf-wallpaper-fit",state.fit);
+root.style.setProperty("--vf-wallpaper-position",state.position);
+root.style.setProperty("--vf-wallpaper-accent",state.accent);
+document.body.classList.add("vf-wallpaper-enabled");
+document.body.classList.toggle("vf-wallpaper-animated",state.animated);
+if(activePreview){
+activePreview.style.setProperty("--vf-preview-image",wallpaper);
+activePreview.style.setProperty("--vf-preview-fit",state.fit);
+activePreview.style.setProperty("--vf-preview-position",state.position);
+activePreview.style.setProperty("--vf-preview-dim",String(state.dim/100));
+activePreview.style.setProperty("--vf-preview-blur",state.blur+"px");
+}
+};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const field=(title,desc,control)=>{const row=el("div","vf-wallpaper-row"),copy=el("div","vf-wallpaper-copy");copy.append(el("strong","",title));if(desc)copy.append(el("small","",desc));row.append(copy,control);return row};
 const button=(label,cls,fn)=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
-function downloadPng(){const canvas=document.createElement("canvas");canvas.width=1920;canvas.height=1080;const ctx=canvas.getContext("2d");const g=ctx.createLinearGradient(0,0,1920,1080);g.addColorStop(0,"#030611");g.addColorStop(.48,"#10152f");g.addColorStop(1,"#090719");ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);const glow=ctx.createRadialGradient(1430,260,30,1430,260,900);glow.addColorStop(0,"rgba(92,75,220,.58)");glow.addColorStop(1,"rgba(20,40,120,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,1920,1080);for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(-100,680+i*36);ctx.bezierCurveTo(400,450+i*40,1050,1000-i*22,2050,530+i*35);ctx.strokeStyle="rgba(90,135,255,"+(.12+i*.018)+")";ctx.lineWidth=28-i*2;ctx.shadowColor="#536cff";ctx.shadowBlur=26;ctx.stroke()}ctx.shadowBlur=0;for(let i=0;i<240;i++){const x=Math.random()*1920,y=Math.random()*1080;ctx.fillStyle="rgba(190,210,255,"+(Math.random()*.55+.12)+")";ctx.fillRect(x,y,Math.random()*2+1,Math.random()*2+1)}canvas.toBlob(blob=>{if(!blob){toast("PNG export failed.");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="voidforge-nebula-wallpaper.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("PNG wallpaper exported.")},"image/png")}
+function drawPresetBackground(ctx,width,height){
+const palettes={
+nebula:{x:.75,y:.15,stops:[[0,"#263d85"],[.4,"#11162f"],[1,"#050610"]]},
+midnight:{x:.75,y:.15,stops:[[0,"#30205b"],[.36,"#10152f"],[1,"#050610"]]},
+ocean:{x:.2,y:.85,stops:[[0,"#075985"],[.42,"#10152f"],[1,"#050610"]]}
+};
+let gradient;
+if(state.preset==="aurora"){
+gradient=ctx.createLinearGradient(0,0,width,height);
+[[0,"#07152a"],[.34,"#102b46"],[.68,"#30205b"],[1,"#090817"]].forEach(([stop,color])=>gradient.addColorStop(stop,color));
+}else{
+const palette=palettes[state.preset]||palettes.nebula;
+const x=width*palette.x,y=height*palette.y;
+gradient=ctx.createRadialGradient(x,y,0,x,y,Math.max(width,height)*.95);
+palette.stops.forEach(([stop,color])=>gradient.addColorStop(stop,color));
+}
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,width,height);
+for(let index=0;index<180;index++){
+const x=(index*271+91)%width;
+const y=(index*137+43)%height;
+const alpha=(index%5===0?.48:.18)+(index%7)*.035;
+const size=index%9===0?2.5:1.2;
+ctx.fillStyle="rgba(210,225,255,"+alpha+")";
+ctx.fillRect(x,y,size,size);
+}
+}
+function loadWallpaperImage(source){
+return new Promise((resolve,reject)=>{
+const image=new Image();
+image.onload=()=>resolve(image);
+image.onerror=()=>reject(new Error("The selected wallpaper image could not be decoded."));
+image.src=source;
+if(image.complete&&image.naturalWidth)resolve(image);
+});
+}
+function drawImageToCanvas(ctx,image,width,height){
+const imageWidth=image.naturalWidth||image.width;
+const imageHeight=image.naturalHeight||image.height;
+if(!imageWidth||!imageHeight)throw new Error("The selected wallpaper has no usable dimensions.");
+let drawWidth=width,drawHeight=height,x=0,y=0;
+if(state.fit!=="100% 100%"){
+const scale=state.fit==="contain"?Math.min(width/imageWidth,height/imageHeight):Math.max(width/imageWidth,height/imageHeight);
+drawWidth=imageWidth*scale;
+drawHeight=imageHeight*scale;
+x=(width-drawWidth)/2;
+y=(height-drawHeight)/2;
+if(state.position==="top")y=0;
+if(state.position==="bottom")y=height-drawHeight;
+if(state.position==="left")x=0;
+if(state.position==="right")x=width-drawWidth;
+}
+ctx.save();
+ctx.filter=state.blur>0?"blur("+state.blur+"px)":"none";
+ctx.drawImage(image,x,y,drawWidth,drawHeight);
+ctx.restore();
+}
+function drawAccentGlow(ctx,width,height){
+const x=width*.78,y=height*.18;
+const glow=ctx.createRadialGradient(x,y,0,x,y,width*.58);
+glow.addColorStop(0,state.accent);
+glow.addColorStop(1,"rgba(0,0,0,0)");
+ctx.save();
+ctx.globalAlpha=.16;
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,width,height);
+ctx.restore();
+}
+async function downloadPng(){
+const canvas=document.createElement("canvas");
+canvas.width=1920;
+canvas.height=1080;
+const ctx=canvas.getContext("2d");
+if(!ctx){toast("PNG export is not available in this browser.");return}
+try{
+if(state.image){
+const image=await loadWallpaperImage(state.image);
+drawImageToCanvas(ctx,image,canvas.width,canvas.height);
+}else{
+drawPresetBackground(ctx,canvas.width,canvas.height);
+}
+drawAccentGlow(ctx,canvas.width,canvas.height);
+if(state.dim>0){
+ctx.fillStyle="rgba(5,5,16,"+(state.dim/100)+")";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+if(!blob){toast("PNG export failed.");return}
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="voidforge-"+(state.image?"custom":state.preset)+"-wallpaper.png";
+document.body.appendChild(a);
+a.click();
+a.remove();
+window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+toast("Current wallpaper exported as PNG.");
+}catch(error){
+console.error("[VoidForge] Wallpaper export failed:",error);
+toast("Could not export this wallpaper. Try re-uploading your image.");
+}
+}
 function render(host){
 if(host.querySelector("#vfWallpaperStudio"))return;
 const panel=el("section","studio-settings-group vf-wallpaper-panel");panel.id="vfWallpaperStudio";
 const head=el("div","studio-settings-heading");head.append(el("h2","","Personalization & Wallpapers"),el("p","","Make the VoidForge launcher yours. Changes are saved on this device and apply immediately."));panel.append(head);
-const preview=el("div","vf-wallpaper-preview");preview.setAttribute("aria-label","Wallpaper preview");preview.append(el("span","vf-preview-label","LIVE PREVIEW"));
+const preview=el("div","vf-wallpaper-preview");preview.setAttribute("aria-label","Wallpaper preview");activePreview=preview;preview.append(el("span","vf-preview-label","LIVE PREVIEW"));
 const grid=el("div","vf-wallpaper-grid");
-[["nebula","Void Nebula"],["aurora","Aurora Glass"],["midnight","Midnight"],["ocean","Deep Ocean"]].forEach(([id,label])=>{const card=button("","vf-wallpaper-choice",()=>{state.image="";state.preset=id;save();apply();renderAgain()});card.dataset.preset=id;const thumb=el("span","vf-wallpaper-thumb");thumb.dataset.preset=id;card.append(thumb,el("strong","",label),el("small","",id==="nebula"?"Included PNG wallpaper":"Built-in gradient"));grid.append(card)});
+[["nebula","Void Nebula"],["aurora","Aurora Glass"],["midnight","Midnight"],["ocean","Deep Ocean"]].forEach(([id,label])=>{const card=button("","vf-wallpaper-choice",()=>{state.image="";state.preset=id;save();apply();renderAgain()});card.dataset.preset=id;const thumb=el("span","vf-wallpaper-thumb");thumb.dataset.preset=id;card.append(thumb,el("strong","",label),el("small","","Built-in gradient preset"));grid.append(card)});
 panel.append(preview,el("h3","vf-wallpaper-subtitle","Wallpaper gallery"),grid);
 const upload=document.createElement("input");upload.className="vf-wallpaper-file";upload.type="file";upload.accept="image/png,image/jpeg,image/webp";upload.id="vfWallpaperUpload";
 const uploadLabel=el("label","vf-wallpaper-upload","＋ Upload PNG / JPG / WEBP");uploadLabel.htmlFor=upload.id;
-upload.addEventListener("change",()=>{const file=upload.files&&upload.files[0];if(!file)return;if(file.size>2*1024*1024){toast("Please choose an image smaller than 2 MB.");upload.value="";return}const reader=new FileReader();reader.onload=()=>{state.image=String(reader.result);state.preset="custom";save();apply();renderAgain();toast("Custom wallpaper applied.")};reader.onerror=()=>toast("Could not read that image.");reader.readAsDataURL(file)});
+upload.addEventListener("change",()=>{const file=upload.files&&upload.files[0];if(!file)return;if(!/^image\/(?:png|jpeg|webp)$/i.test(file.type)){toast("Use a PNG, JPG or WEBP image.");upload.value="";return}if(file.size>2*1024*1024){toast("Please choose an image smaller than 2 MB.");upload.value="";return}const reader=new FileReader();reader.onload=()=>{const image=String(reader.result||"");if(!/^data:image\/(?:png|jpeg|webp);base64,/i.test(image)){toast("That image could not be imported.");upload.value="";return}state.image=image;state.preset="nebula";save();apply();renderAgain();toast("Custom wallpaper applied.")};reader.onerror=()=>toast("Could not read that image.");reader.readAsDataURL(file)});
 panel.append(upload,uploadLabel);
 const fit=el("select","studio-select");[["cover","Fill screen"],["contain","Fit entire image"],["100% 100%","Stretch"]].forEach(([v,l])=>fit.add(new Option(l,v)));fit.value=state.fit;fit.addEventListener("change",()=>{state.fit=fit.value;save();apply()});
 const position=el("select","studio-select");[["center","Center"],["top","Top"],["bottom","Bottom"],["left","Left"],["right","Right"]].forEach(([v,l])=>position.add(new Option(l,v)));position.value=state.position;position.addEventListener("change",()=>{state.position=position.value;save();apply()});
@@ -35,12 +170,12 @@ controls.append(field("Wallpaper scaling","Choose how the image fills your scree
 controls.children[2].append(dimOut);controls.children[3].append(blurOut);
 panel.append(el("h3","vf-wallpaper-subtitle","Appearance controls"),controls);
 const actions=el("div","vf-wallpaper-actions");
-actions.append(button("Download PNG wallpaper","secondary-button",downloadPng),button("Remove custom wallpaper","secondary-button",()=>{state.image="";state.preset="nebula";save();apply();renderAgain()}),button("Reset appearance","secondary-button",()=>{state={...defaults};save();apply();renderAgain();toast("Wallpaper and appearance reset.")}));
+actions.append(button("Export current wallpaper (PNG)","secondary-button",downloadPng),button("Remove custom wallpaper","secondary-button",()=>{state.image="";state.preset="nebula";save();apply();renderAgain()}),button("Reset appearance","secondary-button",()=>{state={...defaults};save();apply();renderAgain();toast("Wallpaper and appearance reset.")}));
 panel.append(actions,el("p","vf-wallpaper-note","Custom images are stored locally in this browser. Use PNG for the best wallpaper quality. Uploads are limited to 2 MB to protect browser storage."));
 host.prepend(panel);
 function renderAgain(){panel.remove();render(host)}
 grid.querySelectorAll(".vf-wallpaper-choice").forEach(card=>card.classList.toggle("is-selected",!state.image&&card.dataset.preset===state.preset));
-preview.style.backgroundImage=state.image?'url("'+state.image+'")':(presets[state.preset]||presets.nebula);
+preview.style.setProperty("--vf-preview-image",state.image?'url("'+state.image+'")':(presets[state.preset]||presets.nebula));
 apply();
 }
 function scan(){const view=document.querySelector("#viewRoot .settings-content");if(view)render(view)}

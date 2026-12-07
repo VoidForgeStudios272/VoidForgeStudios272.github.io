@@ -24,3 +24,18 @@ body.vf-wallpaper-animated{background-size:120% 120%,120% 120%!important;animati
 @keyframes vfWallpaperDrift{from{background-position:0% 50%,0% 50%}to{background-position:100% 50%,100% 50%}}
 @media(max-width:700px){.vf-wallpaper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-wallpaper-preview{height:135px}.vf-wallpaper-row{gap:10px}.vf-wallpaper-copy small{max-width:210px}.vf-wallpaper-row>.studio-select{width:44%}.vf-wallpaper-range{width:35%}.vf-wallpaper-actions>*{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){body.vf-wallpaper-animated{animation:none!important}}
+/* Live preview mirrors the wallpaper controls without blurring its label. */
+.vf-wallpaper-preview{isolation:isolate;background:#070b16}
+.vf-wallpaper-preview::before,
+.vf-wallpaper-preview::after{content:"";position:absolute;inset:0;pointer-events:none}
+.vf-wallpaper-preview::before{
+  z-index:0;
+  inset:-12px;
+  background-image:var(--vf-preview-image,radial-gradient(ellipse at 75% 15%,#263d85,#11162f 40%,#050610 82%));
+  background-size:var(--vf-preview-fit,cover);
+  background-position:var(--vf-preview-position,center);
+  background-repeat:no-repeat;
+  filter:blur(var(--vf-preview-blur,0px));
+}
+.vf-wallpaper-preview::after{z-index:1;background:rgba(5,5,16,var(--vf-preview-dim,.28))}
+.vf-preview-label{z-index:2}
