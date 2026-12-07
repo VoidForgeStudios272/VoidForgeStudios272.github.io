@@ -24,6 +24,7 @@ test("wallpaper preview reflects image, fit, position, dim and blur", () => {
   assert.ok(styles.includes(".vf-wallpaper-preview::before"));
   assert.ok(styles.includes(".vf-wallpaper-preview::after"));
   assert.ok(styles.includes("background-size:var(--vf-preview-fit,cover)"));
+  assert.ok(styles.includes("filter:blur(var(--vf-wallpaper-blur,0px))"));
 });
 
 test("PNG export uses the selected preset or uploaded image and current controls", () => {
