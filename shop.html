@@ -109,7 +109,7 @@ if(has){
 if(item.category==="title"){
 const equipped=state.equipped===item.id;const btn=document.createElement("button");btn.className="action "+(equipped?"secondary":"");btn.textContent=equipped?"✓ EQUIPPED":"Equip title";btn.disabled=equipped;btn.addEventListener("click",()=>equip(item));body.appendChild(btn);
 }else if(item.category==="wallpaper"){
-const btn=document.createElement("button");btn.className="action download";btn.textContent="↓ Download wallpaper";btn.addEventListener("click",()=>downloadWallpaper(item));body.appendChild(btn);
+const btn=document.createElement("button");btn.className="action download";btn.textContent="↓ Download PNG wallpaper";btn.addEventListener("click",()=>downloadWallpaper(item));body.appendChild(btn);
 }else{const label=document.createElement("div");label.className="owned-label";label.textContent="✓ IN YOUR COLLECTION";body.appendChild(label);}
 }else{
 const btn=document.createElement("button");btn.className="action";btn.textContent=state.coins>=item.price?"Unlock item":"Need more coins";btn.disabled=state.coins<item.price;btn.addEventListener("click",()=>buy(item));body.appendChild(btn);
@@ -120,8 +120,73 @@ card.append(art,body);grid.appendChild(card);
 function buy(item){if(owned(item)||state.coins<item.price)return;state.coins-=item.price;(item.category==="title"?state.titles:state.items).push(item.id);save();render();$("notice").textContent=item.name+" unlocked and added to your collection.";}
 function equip(item){if(!state.titles.includes(item.id))return;state.equipped=item.id;state.equippedTitleName=item.name;save();render();$("notice").textContent=item.name+" is now equipped. It will appear before your name in chat.";}
 function downloadWallpaper(item){
-const [c1,c2,c3]=item.colors;const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c1+'"/><stop offset=".52" stop-color="'+c2+'"/><stop offset="1" stop-color="'+c3+'"/></linearGradient><radialGradient id="glow"><stop stop-color="'+c3+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c3+'" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><circle cx="1420" cy="320" r="620" fill="url(#glow)"/><circle cx="300" cy="900" r="500" fill="url(#glow)" opacity=".55"/><path d="M0 760 Q480 520 960 760 T1920 650 V1080 H0Z" fill="#020713" opacity=".28"/><path d="M0 840 Q500 650 1000 850 T1920 760" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="3"/><g fill="#fff" opacity=".5">'+Array.from({length:70},(_,i)=>'<circle cx="'+((i*271+91)%1920)+'" cy="'+((i*137+43)%1080)+'" r="'+(i%4===0?3:1.5)+'"/>').join("")+'</g><text x="100" y="960" fill="#fff" fill-opacity=".72" font-family="Arial,sans-serif" font-size="27" letter-spacing="12">VOIDFORGE STUDIOS</text></svg>';
-const blob=new Blob([svg],{type:"image/svg+xml"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="voidforge-"+item.id+".svg";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$("notice").textContent=item.name+" wallpaper downloaded as SVG.";
+const canvas=document.createElement("canvas");
+canvas.width=1920;
+canvas.height=1080;
+const ctx=canvas.getContext("2d");
+if(!ctx){$("notice").textContent="PNG export is not available in this browser.";return}
+const [c1,c2,c3]=item.colors;
+const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+gradient.addColorStop(0,c1);
+gradient.addColorStop(.52,c2);
+gradient.addColorStop(1,c3);
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+const glow=ctx.createRadialGradient(1420,320,30,1420,320,900);
+glow.addColorStop(0,c3);
+glow.addColorStop(1,"rgba(0,0,0,0)");
+ctx.save();
+ctx.globalAlpha=.75;
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.restore();
+const secondGlow=ctx.createRadialGradient(300,900,20,300,900,650);
+secondGlow.addColorStop(0,c2);
+secondGlow.addColorStop(1,"rgba(0,0,0,0)");
+ctx.save();
+ctx.globalAlpha=.3;
+ctx.fillStyle=secondGlow;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.restore();
+ctx.beginPath();
+ctx.moveTo(0,760);
+ctx.bezierCurveTo(480,520,480,520,960,760);
+ctx.bezierCurveTo(1320,940,1580,570,1920,650);
+ctx.lineTo(1920,1080);
+ctx.lineTo(0,1080);
+ctx.closePath();
+ctx.fillStyle="rgba(2,7,19,.28)";
+ctx.fill();
+ctx.beginPath();
+ctx.moveTo(0,840);
+ctx.bezierCurveTo(500,650,500,650,1000,850);
+ctx.bezierCurveTo(1400,1010,1600,690,1920,760);
+ctx.strokeStyle="rgba(255,255,255,.16)";
+ctx.lineWidth=3;
+ctx.stroke();
+let seed=Array.from(String(item.id||"wallpaper")).reduce((value,char)=>((value*31)+char.charCodeAt(0))>>>0,7);
+const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+for(let index=0;index<70;index++){
+ctx.beginPath();
+ctx.arc(random()*canvas.width,random()*canvas.height,index%4===0?3:1.5,0,Math.PI*2);
+ctx.fillStyle="rgba(255,255,255,"+(.25+random()*.35)+")";
+ctx.fill();
+}
+ctx.fillStyle="rgba(255,255,255,.72)";
+ctx.font="27px Arial, sans-serif";
+ctx.fillText("VOIDFORGE STUDIOS",100,960);
+canvas.toBlob(blob=>{
+if(!blob){$("notice").textContent="PNG export failed. Try again.";return}
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="voidforge-"+item.id+".png";
+document.body.appendChild(a);
+a.click();
+a.remove();
+window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+$("notice").textContent=item.name+" wallpaper downloaded as PNG.";
+},"image/png");
 }
 document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x===btn));render();}));
 $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
