@@ -38,7 +38,7 @@ test("PNG export uses the selected preset or uploaded image and current controls
 });
 
 test("custom wallpaper uploads validate image type and enforce the 2 MB limit", () => {
-  assert.ok(script.includes("image/"));
+  assert.ok(script.includes("file.type"));
   assert.ok(script.includes("png|jpeg|webp"));
   assert.ok(script.includes("file.size>2*1024*1024"));
   assert.ok(script.includes("image.length<=2800000"));
