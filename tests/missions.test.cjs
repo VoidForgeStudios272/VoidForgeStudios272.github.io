@@ -1,0 +1,51 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+function getDateKeysInTimezone(timezone, instant) {
+  const helper = path.join(ROOT, "assets/js/mission-calendar.js");
+  const source = `const { getDateKeys } = require(${JSON.stringify(helper)});\nprocess.stdout.write(JSON.stringify(getDateKeys(new Date(${JSON.stringify(instant)}))));`;
+  const result = spawnSync(process.execPath, ["-e", source], {
+    encoding: "utf8",
+    env: { ...process.env, TZ: timezone }
+  });
+
+  assert.equal(result.status, 0, result.stderr || "Mission calendar subprocess failed");
+  return JSON.parse(result.stdout);
+}
+
+test("mission dates use local calendar boundaries, including Berlin midnight and Monday reset", () => {
+  assert.deepEqual(
+    getDateKeysInTimezone("Europe/Berlin", "2026-12-07T23:30:00.000Z"),
+    { dailyDate: "2026-12-08", weekDate: "2026-12-07" }
+  );
+  assert.deepEqual(
+    getDateKeysInTimezone("Europe/Berlin", "2026-12-06T22:30:00.000Z"),
+    { dailyDate: "2026-12-06", weekDate: "2026-11-30" }
+  );
+});
+
+test("mission and game pages load the shared calendar helper", () => {
+  assert.match(read("missions.html"), /src="assets\/js\/mission-calendar\.js"/);
+  assert.match(read("neon-rift/index.html"), /src="\.\.\/assets\/js\/mission-calendar\.js"/);
+});
+
+test("daily and weekly claim state rolls over while the Missions page remains open", () => {
+  const html = read("missions.html");
+  assert.match(html, /state\.dailyDate!==dailyDate\)\{state\.dailyDate=dailyDate;state\.dailyClaimed=false;stateChanged=true\}/);
+  assert.match(html, /state\.weekDate!==weekDate\)\{state\.weekDate=weekDate;state\.weeklyClaimed=false;stateChanged=true\}/);
+});
+
+test("Neon Rift only spawns one boss per fifth wave and reports this run's clears", () => {
+  const html = read("neon-rift/index.html");
+  assert.match(html, /function shouldSpawnBoss\(currentWave,lastBossWave\)\{return currentWave%5===0&&lastBossWave!==currentWave\}/);
+  assert.match(html, /if\(shouldSpawnBoss\(wave,bossWave\)\)\{addEnemy\(true\);bossWave=wave\}/);
+  assert.doesNotMatch(html, /bossSpawned/);
+  assert.match(html, /runKills\+\+/);
+  assert.match(html, /Drones cleared this run: '\+runKills/);
+});

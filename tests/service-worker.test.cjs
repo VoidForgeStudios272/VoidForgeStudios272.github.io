@@ -53,6 +53,14 @@ async function dispatchFetch(request, cachePut) {
 }
 
 
+test("missions and Neon Rift are included in the offline shell", () => {
+  const source = read("sw.js");
+  assert.match(source, /CACHE_NAME = "voidforge-shell-v20"/);
+  for (const asset of ["./missions.html", "./neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
+    assert.ok(source.includes(`new URL("${asset}", self.registration.scope)`), `Missing offline mission asset: ${asset}`);
+  }
+});
+
 test("every service-worker shell URL points to a real repository file", () => {
   const source = read("sw.js");
   const entries = [...source.matchAll(/new URL\(["']([^"']+)["'],\s*self\.registration\.scope\)/g)];
