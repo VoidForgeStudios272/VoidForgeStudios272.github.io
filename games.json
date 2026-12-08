@@ -1052,5 +1052,22 @@
       "Maze"
     ],
     "description": "Find the key and reach the dungeon exit."
+  },
+  {
+    "id": "neon-rift",
+    "name": "VoidForge: Neon Rift",
+    "subtitle": "Neon arcade arena shooter",
+    "entry": "neon-rift",
+    "version": "1.0.0",
+    "platform": "Browser · Keyboard · Touch",
+    "status": "New",
+    "tags": [
+      "Arcade",
+      "Action",
+      "Neon",
+      "Survival",
+      "Original"
+    ],
+    "description": "Defend the arena from rogue neon drones, survive escalating waves and challenge the Rift Core."
   }
 ]
