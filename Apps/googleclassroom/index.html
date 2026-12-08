@@ -199,6 +199,51 @@
  .setting-option{font-size:12px}
 }
 
+
+/* Smooth, restrained motion system */
+:root{--motion-fast:150ms;--motion-ui:220ms;--motion-ease:cubic-bezier(.2,.7,.25,1);--motion-enter:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+button,.nav-item,.icon-btn,.add-link,.text-action,.settings-link,.calendar-toolbar button,.help,.course-card{
+  -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible{outline:2px solid #1967d2;outline-offset:3px}
+.icon-btn,.nav-item,.add-link,.text-action,.settings-link,.calendar-toolbar button,.help,.primary,.course-card{
+  transition:background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-ui) var(--motion-ease),
+    border-color var(--motion-ui) var(--motion-ease),
+    transform var(--motion-ui) var(--motion-ease);
+}
+.nav-item:active,.icon-btn:active,.add-link:active,.text-action:active,.settings-link:active,
+.calendar-toolbar button:active,.help:active{transform:scale(.97)}
+.sidebar{transition:transform 260ms var(--motion-enter)}
+.mobile-overlay{opacity:0;transition:opacity 220ms var(--motion-ease)}
+.mobile-overlay.show{opacity:1}
+.scrim{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 190ms var(--motion-ease),visibility 190ms}
+.scrim.show{display:flex;opacity:1;visibility:visible;pointer-events:auto}
+.dialog{opacity:0;transform:translateY(10px) scale(.985);transition:opacity 190ms var(--motion-ease),transform 230ms var(--motion-enter)}
+.scrim.show .dialog{opacity:1;transform:translateY(0) scale(1)}
+.toast{transition:opacity 200ms var(--motion-ease),transform 240ms var(--motion-enter)}
+.content-head{animation:classroomFadeUp 320ms var(--motion-enter) both}
+.empty,.course-grid:not([hidden]),.calendar-view:not([hidden]),.archive-view.active,.settings-view.active{
+  animation:classroomFadeUp 360ms var(--motion-enter) both
+}
+.course-card:hover{transform:translateY(-2px)}
+.primary:hover{transform:translateY(-1px)}
+.primary:active{transform:translateY(0) scale(.985)}
+.help:hover{transform:translateY(-2px)}
+@keyframes classroomFadeUp{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(hover:none){
+  .course-card:hover,.help:hover,.primary:hover{transform:none;box-shadow:inherit}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
   </style>
 </head>
 <body>
