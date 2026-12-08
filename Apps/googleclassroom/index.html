@@ -244,7 +244,53 @@ button:focus-visible{outline:2px solid #1967d2;outline-offset:3px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-  </style>
+  
+    /* Final Classroom UI refinement — keep the established Google palette */
+    body{background:#f8f9fc;color:#202124}
+    .topbar{height:64px;padding-inline:24px;border-bottom:1px solid #e8eaed;box-shadow:0 1px 2px #20212405}
+    .brand{gap:10px;font-size:22px;letter-spacing:-.55px}
+    .classroom-mark{border-radius:7px;box-shadow:inset 0 0 0 2px #fff}
+    .layout{grid-template-columns:232px minmax(0,1fr);gap:20px;padding:22px 22px 30px}
+    .sidebar{padding:8px 0}
+    .nav-item{height:44px;margin:3px 0;padding-inline:16px;gap:14px;border-radius:0 24px 24px 0;font-size:14px}
+    .nav-item.active{font-weight:600}.nav-divider{height:14px}
+    .content{min-height:calc(100vh - 108px);padding:26px 30px 32px;border:1px solid #e8eaed;border-radius:20px;box-shadow:0 1px 4px #20212408}
+    .content-head{padding-bottom:18px;border-bottom:1px solid #f1f3f4}
+    .content-head h1{font-size:21px;font-weight:600;letter-spacing:-.25px}
+    .add-link{border:1px solid #dadce0;background:#fff;padding:8px 13px}
+    .add-link:hover{border-color:#c5d7f2;background:#f8fbff}
+    .empty{min-height:420px}.illustration{width:min(230px,54vw);margin-bottom:12px}
+    .empty p{font-size:15px;color:#5f6368}.actions{gap:8px}
+    .text-action{border-radius:20px}.primary{border-radius:22px}
+    .course-grid{gap:16px;margin-top:22px}
+    .course-card{border-radius:14px;min-height:150px;box-shadow:0 1px 2px #20212408}
+    .course-banner{height:94px;padding:16px 18px;font-size:17px}
+    .course-info{padding:12px 16px}
+    .calendar-view{border:0;padding:0;margin-top:16px}
+    .calendar-toolbar{justify-content:flex-start;padding:0 8px;gap:12px}
+    .calendar-range{min-width:0;font-size:15px}
+    .calendar-scroll{border-color:#e8eaed}
+    .calendar-day-head,.calendar-day-body{background:#fff}
+    .settings-card{border-radius:14px;box-shadow:0 1px 3px #20212408}
+    .settings-card h2{font-size:20px;font-weight:600}.setting-option{min-height:50px}
+    .help{width:44px;height:44px;right:20px;bottom:18px}
+    .dialog{border:1px solid #e8eaed}
+    .dialog-actions button{border-radius:20px}.dialog-actions .primary{border-radius:22px}
+    button:focus-visible,input:focus-visible{outline:2px solid #1967d2;outline-offset:2px}
+    @media(max-width:850px){
+      .topbar{height:62px;padding-inline:12px}
+      .layout{padding:14px 10px 20px;gap:0}
+      .content{min-height:calc(100vh - 90px);padding:20px 18px;border-radius:18px}
+      .content-head{padding-bottom:14px}.sidebar{padding-top:12px}
+      .calendar-toolbar{justify-content:center}
+    }
+    @media(max-width:430px){
+      .brand{font-size:19px}.content{padding:17px 13px}
+      .content-head h1{font-size:19px}.add-link{padding:7px 9px}
+      .empty{min-height:calc(100vh - 230px)}
+      .help{right:14px;bottom:14px}
+    }
+\n  </style>
 </head>
 <body>
   <header class="topbar">
