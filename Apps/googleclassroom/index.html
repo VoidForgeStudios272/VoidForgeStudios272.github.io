@@ -284,6 +284,15 @@ button:focus-visible{outline:2px solid #1967d2;outline-offset:3px}
       .content-head{padding-bottom:14px}.sidebar{padding-top:12px}
       .calendar-toolbar{justify-content:center}
     }
+    /* Desktop navigation collapse: keep icons visible, hide only labels */
+    @media(min-width:851px){
+      .layout.sidebar-collapsed{grid-template-columns:68px minmax(0,1fr)}
+      .sidebar-collapsed .sidebar{width:68px}
+      .sidebar-collapsed .nav-item{justify-content:center;padding-inline:0;gap:0;border-radius:14px}
+      .sidebar-collapsed .nav-label{display:none}
+      .sidebar-collapsed .nav-item svg{width:21px;height:21px}
+      .sidebar-collapsed .nav-divider{height:14px}
+    }
     @media(max-width:430px){
       .brand{font-size:19px}.content{padding:17px 13px}
       .content-head h1{font-size:19px}.add-link{padding:7px 9px}
@@ -304,11 +313,11 @@ button:focus-visible{outline:2px solid #1967d2;outline-offset:3px}
   <div class="mobile-overlay" id="overlay"></div>
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Hauptnavigation">
-      <button class="nav-item active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg>Startbildschirm</button>
-      <button class="nav-item" data-view="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 2v6M17 2v6M3 10h18"/></svg>Kalender</button>
+      <button class="nav-item active" data-view="home" aria-label="Startbildschirm" title="Startbildschirm"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span class="nav-label">Startbildschirm</span></button>
+      <button class="nav-item" data-view="calendar" aria-label="Kalender" title="Kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span class="nav-label">Kalender</span></button>
       <div class="nav-divider"></div>
-      <button class="nav-item" data-view="archive"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM3 2h18v4H3z"/><path d="M12 9v7m-3-3 3 3 3-3"/></svg>Archivierte Kurse</button>
-      <button class="nav-item" data-view="settings"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h3l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -2)"/></svg>Einstellungen</button>
+      <button class="nav-item" data-view="archive" aria-label="Archivierte Kurse" title="Archivierte Kurse"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM3 2h18v4H3z"/><path d="M12 9v7m-3-3 3 3 3-3"/></svg><span class="nav-label">Archivierte Kurse</span></button>
+      <button class="nav-item" data-view="settings" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h3l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -2)"/></svg><span class="nav-label">Einstellungen</span></button>
     </aside>
     <main class="content">
       <div class="content-head"><h1 id="pageTitle">Kurse</h1><button class="add-link" id="addCourse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M4 12h16"/></svg><span>Kurs hinzufügen</span></button></div>
@@ -383,7 +392,17 @@ button:focus-visible{outline:2px solid #1967d2;outline-offset:3px}
       function renderCalendar(){const start=startOfWeek(calendarWeek),end=new Date(start);end.setDate(start.getDate()+6);$('calendarRange').textContent=start.toLocaleDateString('de-DE',{day:'numeric',month:'short'})+' – '+end.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'});const names=['Mo.','Di.','Mi.','Do.','Fr.','Sa.','So.'];const grid=$('calendarGrid');grid.innerHTML='';for(let i=0;i<7;i++){const day=new Date(start);day.setDate(start.getDate()+i);const col=document.createElement('div');col.className='calendar-day';const head=document.createElement('div');head.className='calendar-day-head';const label=document.createElement('span');label.className='calendar-weekday';label.textContent=names[i];const number=document.createElement('span');number.className='calendar-date';number.textContent=day.getDate();if(day.toDateString()===new Date().toDateString())number.classList.add('today');head.append(label,number);const body=document.createElement('div');body.className='calendar-day-body';col.append(head,body);grid.append(col)}}
       $('prevWeek').addEventListener('click',()=>{calendarWeek.setDate(calendarWeek.getDate()-7);renderCalendar()});
       $('nextWeek').addEventListener('click',()=>{calendarWeek.setDate(calendarWeek.getDate()+7);renderCalendar()});
-      $('menuToggle').addEventListener('click',()=>{sidebar.classList.toggle('open');overlay.classList.toggle('show')});
+      $('menuToggle').addEventListener('click',()=>{
+        if(window.matchMedia('(min-width: 851px)').matches){
+          const collapsed=$('.layout').classList.toggle('sidebar-collapsed');
+          $('menuToggle').setAttribute('aria-expanded',String(!collapsed));
+          $('menuToggle').setAttribute('aria-label',collapsed?'Navigation erweitern':'Navigation einklappen');
+        }else{
+          sidebar.classList.toggle('open');
+          overlay.classList.toggle('show');
+          $('menuToggle').setAttribute('aria-expanded',String(sidebar.classList.contains('open')));
+        }
+      });
       overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.classList.remove('show')});
       $('createCourse').addEventListener('click',()=>openDialog('create'));$('joinCourse').addEventListener('click',()=>openDialog('join'));$('addCourse').addEventListener('click',()=>openDialog('create'));$('quickAdd').addEventListener('click',()=>openDialog('create'));
       $('cancelDialog').addEventListener('click',closeDialog);scrim.addEventListener('click',e=>{if(e.target===scrim)closeDialog()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
