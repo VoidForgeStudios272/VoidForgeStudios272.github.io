@@ -105,6 +105,34 @@
       *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
     }
 
+
+/* Archive and settings pages — existing colors retained */
+.archive-view,.settings-view{display:none;margin-top:24px}
+.archive-view.active,.settings-view.active{display:block}
+.archive-empty{min-height:calc(100vh - 260px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px}
+.archive-art{width:min(270px,62vw);height:auto;margin-bottom:24px}
+.archive-empty p{font-size:16px;font-weight:500;margin:0 0 16px;color:#202124}
+.settings-view{max-width:980px;margin:18px auto 0}
+.settings-card{background:#fff;border:1px solid #dadce0;border-radius:16px;padding:26px 30px;margin:0 0 20px;box-shadow:0 1px 3px #20212408}
+.settings-card h2{font-size:25px;font-weight:400;letter-spacing:-.4px;margin:0 0 20px;color:#202124}
+.settings-card h3{font-size:17px;font-weight:500;margin:22px 0 8px}
+.settings-copy{font-size:14px;line-height:1.55;color:#5f6368;margin:4px 0 14px}
+.profile-row{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.profile-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#78909c;color:#fff;font-size:20px}
+.settings-link{color:#1967d2;font-size:14px;font-weight:500;padding:8px 10px;border-radius:7px}
+.settings-link:hover{background:#f1f5fb}
+.setting-option{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid #f1f3f4;color:#3c4043;font-size:14px}
+.setting-option span{line-height:1.45}
+.switch{position:relative;display:inline-flex;flex:none;width:46px;height:26px;align-items:center}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{width:46px;height:26px;border-radius:20px;background:#dadce0;transition:background .18s;display:flex;align-items:center;padding:3px}
+.switch-track:after{content:"";width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .18s}
+.switch input:checked + .switch-track{background:#1967d2}
+.switch input:checked + .switch-track:after{transform:translateX(20px)}
+.switch input:focus-visible + .switch-track{outline:2px solid #1967d2;outline-offset:3px}
+@media(max-width:850px){.settings-card{padding:22px 20px}.settings-card h2{font-size:23px}.archive-empty{min-height:calc(100vh - 230px)}}
+@media(max-width:430px){.settings-card{padding:19px 16px;border-radius:14px}.settings-card h2{font-size:21px}.setting-option{gap:12px}}
+
   </style>
 </head>
 <body>
@@ -140,6 +168,42 @@
           <div class="actions"><button class="text-action" id="createCourse">Kurs erstellen</button><button class="primary" id="joinCourse">Für Kurs anmelden</button></div>
         </div>
         <div class="course-grid" id="courseGrid" hidden></div>
+        <section class="archive-view" id="archiveView" aria-label="Archivierte Kurse">
+          <div class="archive-empty">
+            <svg class="archive-art" viewBox="0 0 300 260" role="img" aria-label="Leerer Archivbereich mit Fenster und Büchern">
+              <g fill="none" stroke="#6b6d70" stroke-width="3" stroke-linejoin="round"><rect x="92" y="12" width="116" height="154" rx="7"/><path d="M150 13v153M93 89h114"/></g>
+              <path d="M108 74l10-31m3 29 3-9" stroke="#6b6d70" stroke-width="3" stroke-linecap="round"/>
+              <path d="M94 145q15-12 25-32 8-13 16-6 10 8-1 20l-22 25H94z" fill="#dadce0"/>
+              <g transform="translate(194 126)"><path d="M0 5h46v48H0z" fill="#dadce0"/><ellipse cx="23" cy="5" rx="23" ry="5" fill="#fff" stroke="#6b6d70" stroke-width="2.5"/><path d="M46 20q17 0 14 16-3 10-14 10" fill="none" stroke="#6b6d70" stroke-width="2.5"/></g>
+              <g transform="translate(66 160)"><circle cx="18" cy="20" r="18" fill="#dadce0"/><path d="M18 3q-7-15-2-19m2 19q10-15 17-8" stroke="#6b6d70" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+              <g transform="translate(72 214)"><path d="m0 12 70-38 70 23-70 40z" fill="#9aa0a6"/><path d="m0 12 70 25 70-40" fill="none" stroke="#6b6d70" stroke-width="2.5"/><path d="m145-2 39 15-35 35-39-15" fill="none" stroke="#6b6d70" stroke-width="2.5"/></g>
+            </svg>
+            <p>Keiner Ihrer Kurse wurde archiviert</p>
+            <button class="text-action" id="archiveHelp">Was bedeutet das?</button>
+          </div>
+        </section>
+        <section class="settings-view" id="settingsView" aria-label="Einstellungen">
+          <article class="settings-card">
+            <h2>Profil</h2>
+            <div>Profilbild</div>
+            <div class="profile-row"><span class="profile-avatar">R</span><button class="settings-link" id="changeProfile">Ändern</button></div>
+            <h3>Kontoeinstellungen</h3>
+            <p class="settings-copy">Ändern Sie Ihr Passwort und Ihre Sicherheitsoptionen und nutzen Sie weitere Google-Dienste. <button class="settings-link" id="manageAccount">Verwalten</button></p>
+            <h3>Name ändern</h3>
+            <p class="settings-copy">Wenn Sie Ihren Namen ändern möchten, rufen Sie Ihre <button class="settings-link" id="accountSettings">Kontoeinstellungen</button> auf.</p>
+          </article>
+          <article class="settings-card">
+            <h2>Benachrichtigungen</h2>
+            <h3>E-Mail</h3>
+            <p class="settings-copy">Diese Einstellungen gelten für Benachrichtigungen, die Sie per E-Mail erhalten. <button class="settings-link" id="notificationInfo">Weitere Informationen</button></p>
+            <label class="setting-option"><span>E-Mail-Benachrichtigungen zulassen</span><span class="switch"><input type="checkbox" data-setting="email" checked aria-label="E-Mail-Benachrichtigungen zulassen"><span class="switch-track"></span></span></label>
+            <h3>Kommentare</h3>
+            <label class="setting-option"><span>Kommentare zu Ihren Beiträgen</span><span class="switch"><input type="checkbox" data-setting="comments" checked aria-label="Kommentare zu Ihren Beiträgen"><span class="switch-track"></span></span></label>
+            <label class="setting-option"><span>Kommentare, in denen Sie erwähnt werden</span><span class="switch"><input type="checkbox" data-setting="mentions" checked aria-label="Kommentare, in denen Sie erwähnt werden"><span class="switch-track"></span></span></label>
+            <h3>Kurse</h3>
+            <label class="setting-option"><span>Aktualisierungen zu Ihren Kursen</span><span class="switch"><input type="checkbox" data-setting="courses" checked aria-label="Aktualisierungen zu Ihren Kursen"><span class="switch-track"></span></span></label>
+          </article>
+        </section>
       </section>
     </main>
   </div>
@@ -167,7 +231,10 @@
       $('createCourse').addEventListener('click',()=>openDialog('create'));$('joinCourse').addEventListener('click',()=>openDialog('join'));$('addCourse').addEventListener('click',()=>openDialog('create'));$('quickAdd').addEventListener('click',()=>openDialog('create'));
       $('cancelDialog').addEventListener('click',closeDialog);scrim.addEventListener('click',e=>{if(e.target===scrim)closeDialog()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
       $('courseForm').addEventListener('submit',e=>{e.preventDefault();const name=$('courseName').value.trim();if(!name)return;if(dialogMode==='create'){courses.push({name,section:$('courseSection').value.trim()});localStorage.setItem('classroom-courses',JSON.stringify(courses));renderCourses();toast('Kurs wurde erstellt.')}else{toast('Dieser Demo-Kurscode wurde noch nicht zugeordnet.')}closeDialog()});
-      document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const view=btn.dataset.view;const titles={home:'Kurse',calendar:'Kalender',archive:'Archivierte Kurse',settings:'Einstellungen'};$('pageTitle').textContent=titles[view];$('calendarView').hidden=view!=='calendar';$('emptyState').hidden=view==='calendar'||courses.length>0;$('courseGrid').hidden=view==='calendar'||courses.length===0;$('addCourse').hidden=view!=='home';if(view==='calendar')renderCalendar();else if(view==='archive'||view==='settings')toast(view==='archive'?'Keine archivierten Kurse.':'Einstellungen werden geladen.');sidebar.classList.remove('open');overlay.classList.remove('show')}));
+      document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const view=btn.dataset.view;const titles={home:'Kurse',calendar:'Kalender',archive:'Archivierte Kurse',settings:'Einstellungen'};$('pageTitle').textContent=titles[view];$('calendarView').hidden=view!=='calendar';$('emptyState').hidden=view!=='home'||courses.length>0;$('courseGrid').hidden=view!=='home'||courses.length===0;$('archiveView').classList.toggle('active',view==='archive');$('settingsView').classList.toggle('active',view==='settings');$('addCourse').hidden=view!=='home';if(view==='calendar')renderCalendar();sidebar.classList.remove('open');overlay.classList.remove('show')}));
+      $('archiveHelp').addEventListener('click',()=>toast('Archivierte Kurse werden hier angezeigt.'));
+      ['changeProfile','manageAccount','accountSettings','notificationInfo'].forEach(id=>$(id).addEventListener('click',()=>toast('Diese Demo-Einstellung ist nicht mit einem Google-Konto verbunden.')));
+      document.querySelectorAll('[data-setting]').forEach(input=>{const key='classroom-setting-'+input.dataset.setting;const saved=localStorage.getItem(key);if(saved!==null)input.checked=saved==='true';input.addEventListener('change',()=>localStorage.setItem(key,String(input.checked)))});
       $('appsButton').addEventListener('click',()=>toast('Google Apps'));$('profileButton').addEventListener('click',()=>toast('Google-Konto: R'));$('helpButton').addEventListener('click',()=>toast('Classroom-Hilfe'));renderCourses();
     })();
   </script>
