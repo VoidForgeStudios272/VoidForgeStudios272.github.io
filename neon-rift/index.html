@@ -8,7 +8,7 @@
 <script>
 (()=>{'use strict';
 const c=document.getElementById('game'),ctx=c.getContext('2d'),$=id=>document.getElementById(id);
-const W=960,H=540,keys=new Set();let player,shots,enemies,particles,score,wave,hull,frame,running=false,paused=false,raf=0,last=0,elapsed=0,spawnTimer=0,bossSpawned=false;
+const W=960,H=540,keys=new Set();let player,shots,enemies,particles,score,wave,hull,frame,running=false,paused=false,raf=0,last=0,elapsed=0,spawnTimer=0,bossSpawned=false,sentSeconds=0;
 const statsKey='vfMissionStatsV1';
 function readStats(){let s;try{s=JSON.parse(localStorage.getItem(statsKey)||'{}')}catch{s={}}const today=new Date().toISOString().slice(0,10),d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));const week=d.toISOString().slice(0,10);if(s.dailyDate!==today){s.dailyDate=today;s.plays=0;s.kills=0;s.seconds=0}if(s.weekDate!==week){s.weekDate=week;s.weekPlays=0;s.weekKills=0}try{localStorage.setItem(statsKey,JSON.stringify(s))}catch{}return s}
 function bump(field,n=1){const s=readStats();s[field]=(Number(s[field])||0)+n;s.lastPlayedAt=Date.now();try{localStorage.setItem(statsKey,JSON.stringify(s))}catch{}}
