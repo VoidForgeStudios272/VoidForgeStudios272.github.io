@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 # A single Pages deployment pipeline prevents simultaneous deployment requests.
 concurrency:
@@ -56,6 +57,28 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+
+      # A rerun can leave the previous attempt's artifact attached to this run.
+      # Remove it first so deploy-pages always finds exactly one github-pages artifact.
+      - name: Remove previous Pages artifacts from this run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.runId
+            });
+            for (const artifact of artifacts.data.artifacts) {
+              if (artifact.name === "github-pages") {
+                await github.rest.actions.deleteArtifact({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  artifact_id: artifact.id
+                });
+                core.info(`Deleted previous Pages artifact ${artifact.id}`);
+              }
+            }
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
