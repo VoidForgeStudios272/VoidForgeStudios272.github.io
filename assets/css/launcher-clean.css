@@ -639,3 +639,7 @@ tr:hover td{background:rgba(126,174,244,.035)}
   .app-shell.sidebar-collapsed .sidebar .topbar .search-box,
   .app-shell.sidebar-collapsed .sidebar .topbar .top-actions{display:flex!important}
 }
+
+@media(max-width:760px){
+  .sidebar .topbar .profile-button{display:grid!important}
+}
