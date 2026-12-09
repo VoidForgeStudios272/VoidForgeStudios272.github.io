@@ -85,6 +85,30 @@ jobs:
         with:
           path: site
 
+      # Artifact uploads can become visible to the Actions API a moment after
+      # upload-pages-artifact finishes. Wait for the exact artifact before deploying.
+      - name: Verify Pages artifact is available
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const expectedName = "github-pages";
+            for (let attempt = 1; attempt <= 10; attempt++) {
+              const response = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+                per_page: 100
+              });
+              const artifact = response.data.artifacts.find(item => item.name === expectedName);
+              if (artifact) {
+                core.info(`Found ${expectedName} artifact (ID ${artifact.id}, ${artifact.size_in_bytes} bytes).`);
+                return;
+              }
+              core.info(`Attempt ${attempt}/10: Pages artifact is not visible yet; waiting 3 seconds.`);
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            core.setFailed("The github-pages artifact was uploaded but did not become visible to the Actions API.");
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
