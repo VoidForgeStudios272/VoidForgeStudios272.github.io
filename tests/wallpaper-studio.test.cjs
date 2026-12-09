@@ -44,3 +44,13 @@ test("custom wallpaper uploads validate image type and enforce the 2 MB limit", 
   assert.ok(script.includes("file.size>2*1024*1024"));
   assert.ok(script.includes("image.length<=2800000"));
 });
+
+
+test("Milky Way Galaxy is a selectable built-in wallpaper with motion and PNG rendering", () => {
+  assert.ok(script.includes('galaxy:"radial-gradient'));
+  assert.ok(script.includes('["galaxy","Milky Way Galaxy"]'));
+  assert.ok(script.includes('state.preset==="galaxy"'));
+  assert.ok(script.includes('if(state.preset==="galaxy")'));
+  assert.ok(styles.includes(".vf-wallpaper-thumb[data-preset=galaxy]"));
+  assert.ok(styles.includes("vfGalaxyWallpaperDrift"));
+});
