@@ -60,36 +60,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-PFG7V223');</script>
 <!-- End Google Tag Manager -->
 <style id="voidforge-milkyway-loader-style">
-#voidforge-launcher-loader{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;padding:24px;background:#070b14;color:#f4f7ff;font-family:inherit;isolation:isolate;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
-#voidforge-launcher-loader:before,#voidforge-launcher-loader:after{position:absolute;inset:0;content:"";pointer-events:none}
-#voidforge-launcher-loader:before{background:radial-gradient(ellipse at 50% 48%,rgba(83,111,190,.12),transparent 44%),radial-gradient(ellipse at 12% 90%,rgba(34,211,238,.07),transparent 36%),radial-gradient(ellipse at 88% 8%,rgba(139,92,246,.09),transparent 34%)}
-#vfGalaxyCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.82;pointer-events:none}
-#voidforge-launcher-loader:after{background:linear-gradient(180deg,rgba(5,9,18,.04),rgba(5,9,18,.22));z-index:0}
-#voidforge-launcher-loader:after{inset:18px;border:1px solid rgba(164,184,224,.055);border-radius:22px}
+#voidforge-launcher-loader{position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#020308;color:#fff;font-family:inherit;isolation:isolate;opacity:1;visibility:visible;transition:opacity 1.15s ease,visibility 1.15s ease}
 #voidforge-launcher-loader.vf-exit{opacity:0;visibility:hidden;pointer-events:none}
-#vfLoaderContent{position:relative;z-index:1;display:flex;width:min(100%,360px);flex-direction:column;align-items:center;text-align:center;animation:vfLoaderEnter .75s cubic-bezier(.2,.8,.2,1) both}
-#vfLoaderMark{display:grid;width:76px;height:76px;place-items:center;margin-bottom:25px;border:1px solid rgba(155,174,255,.24);border-radius:23px;background:linear-gradient(145deg,rgba(139,124,255,.16),rgba(30,48,78,.48));box-shadow:0 16px 54px rgba(0,0,0,.24),0 0 42px rgba(99,102,241,.13),inset 0 1px rgba(255,255,255,.1)}
-#vfLoaderMark img{width:43px;height:43px;object-fit:contain}
-#vfLoaderTitle{margin:0;color:#f4f7ff;font-size:clamp(1.55rem,6vw,2.1rem);font-weight:780;letter-spacing:.13em;line-height:1.15;text-transform:uppercase}
-#vfLoaderStudio{margin:8px 0 0;color:#9aa9c3;font-size:9px;font-weight:700;letter-spacing:.38em;text-transform:uppercase}
-#vfLoaderDivider{width:38px;height:2px;margin:27px 0 19px;border-radius:4px;background:linear-gradient(90deg,#65d8e8,#9a8bff);opacity:.9}
-#vfLoaderStatus{margin:0;color:#c5cee0;font-size:12px;font-weight:550;letter-spacing:.015em}
-#vfLoaderHint{margin:7px 0 0;color:#71819d;font-size:10px;letter-spacing:.025em}
-#vfLoaderTrack{position:relative;width:154px;height:3px;margin-top:27px;overflow:hidden;border-radius:99px;background:rgba(153,170,205,.13)}
-#vfLoaderTrack:after{position:absolute;top:0;bottom:0;left:-42%;width:42%;border-radius:inherit;background:linear-gradient(90deg,transparent,#67d9e8 45%,#a49aff 100%);content:"";animation:vfLoaderProgress 1.35s ease-in-out infinite}
-#vfLoaderSkip{position:absolute;z-index:2;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));padding:9px 14px;border:1px solid rgba(164,184,224,.16);border-radius:9px;background:rgba(15,24,41,.52);color:#aab8d0;font:inherit;font-size:10px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s ease,border-color .2s ease,color .2s ease}
-#vfLoaderSkip:hover{border-color:rgba(103,217,232,.4);background:rgba(30,45,70,.8);color:#fff}
-@keyframes vfLoaderProgress{0%{left:-42%}100%{left:100%}}
-@keyframes vfLoaderEnter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:480px){#voidforge-launcher-loader:after{inset:10px;border-radius:16px}#vfLoaderMark{width:68px;height:68px;border-radius:20px}#vfLoaderMark img{width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){#vfLoaderContent{animation:none}#vfLoaderTrack:after{animation:none;left:0;width:100%;opacity:.55}#voidforge-launcher-loader{transition-duration:.15s}}
-
-/* Galaxy loader restoration: make the animation visible and cinematic. */
-#voidforge-launcher-loader{background:radial-gradient(ellipse at 50% 50%,#111936 0%,#080d1d 48%,#03050d 100%)}
-#vfGalaxyCanvas{opacity:1}
-#vfLoaderMark{box-shadow:0 0 34px rgba(111,145,255,.28),0 0 90px rgba(105,83,255,.16),inset 0 1px rgba(255,255,255,.12)}
-#vfLoaderTitle{text-shadow:0 0 28px rgba(141,166,255,.28)}
-#vfLoaderStatus{min-height:1.4em}
+#vfGalaxyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#vfGalaxyShade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.24) 100%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.3))}
+#vfGalaxyBrand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;opacity:0;transform:translateY(14px) scale(.98);transition:opacity 1.6s cubic-bezier(.22,1,.36,1),transform 1.6s cubic-bezier(.22,1,.36,1)}
+#voidforge-launcher-loader.vf-brand-visible #vfGalaxyBrand{opacity:1;transform:translateY(0) scale(1)}
+#vfGalaxyTitle{font-size:clamp(2rem,6vw,4.35rem);font-weight:750;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 0 28px rgba(253,224,140,.48),0 0 62px rgba(96,165,250,.34)}
+#vfGalaxyRule{width:74px;height:1px;margin:17px 0;background:linear-gradient(90deg,transparent,rgba(253,224,140,.85),transparent)}
+#vfGalaxyTag{font-size:clamp(.72rem,2vw,1rem);letter-spacing:.28em;text-transform:uppercase;color:rgba(226,232,240,.86)}
+#vfGalaxyStatus{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(203,213,225,.58);font-size:9px;letter-spacing:.24em;text-transform:uppercase;pointer-events:none}
+#vfGalaxySkip{position:absolute;right:max(22px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));z-index:3;border:1px solid rgba(226,232,240,.2);border-radius:999px;background:rgba(5,10,22,.35);color:rgba(255,255,255,.72);padding:9px 14px;font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(12px)}
+#vfGalaxySkip:hover{background:rgba(255,255,255,.12);color:#fff}
+@media(prefers-reduced-motion:reduce){#vfGalaxyBrand{transition-duration:.2s}#voidforge-launcher-loader{transition-duration:.25s}}
 </style>
 <script id="voidforge-about-blank-escape">
 (() => {
@@ -110,18 +93,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 
 <body>
-<div id="voidforge-launcher-loader" role="status" aria-label="VoidForge Studios is loading">
-<canvas id="vfGalaxyCanvas" aria-hidden="true"></canvas>
-<button id="vfLoaderSkip" type="button" aria-label="Skip loading screen">Skip</button>
-<div id="vfLoaderContent">
-<div id="vfLoaderMark"><img src="assets/icons/voidforge-mark.svg" alt=""></div>
-<h1 id="vfLoaderTitle">VoidForge</h1>
-<p id="vfLoaderStudio">Studios</p>
-<div id="vfLoaderDivider" aria-hidden="true"></div>
-<p id="vfLoaderStatus">Preparing your experience</p>
-<p id="vfLoaderHint">Explore · Create · Play</p>
-<div id="vfLoaderTrack" role="progressbar" aria-label="Loading" aria-valuetext="Loading" ></div>
-</div>
+<div id="voidforge-launcher-loader" aria-label="VoidForge Studios loading">
+<canvas id="vfGalaxyCanvas" aria-hidden="true"></canvas><div id="vfGalaxyShade"></div>
+<button id="vfGalaxySkip" type="button">Skip</button>
+<div id="vfGalaxyBrand"><h1 id="vfGalaxyTitle">VoidForge Studios</h1><div id="vfGalaxyRule"></div><p id="vfGalaxyTag">Explore · Create · Play</p></div>
+<div id="vfGalaxyStatus">Entering the Milky Way</div>
 </div><!-- Google Tag Manager (noscript) --><!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFG7V223"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1318,97 +1294,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script id="voidforge-milkyway-loader-script">
 (()=> {
- const root=document.getElementById("voidforge-launcher-loader");
- const skip=document.getElementById("vfLoaderSkip");
- const canvas=document.getElementById("vfGalaxyCanvas");
- if(!root||!skip||!canvas)return;
- const started=performance.now();
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const ctx=canvas.getContext("2d");
- if(!ctx)return;
- let finished=false,frame=0,width=0,height=0,dpr=1,stars=[],dust=[];
- const rand=(a,b)=>a+Math.random()*(b-a);
- function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,1.75);
-  width=innerWidth;height=innerHeight;
-  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  stars=Array.from({length:Math.min(230,Math.max(100,Math.round(width*height/6500)))},()=>({
-   x:rand(0,width),y:rand(0,height),r:rand(.35,1.45),a:rand(.25,.9),p:rand(0,6.28),s:rand(.5,1.7)
-  }));
-  dust=Array.from({length:1150},(_,i)=>({
-   arm:i%4, t:Math.random(), r:Math.pow(Math.random(),.72), size:rand(.45,1.8),
-   alpha:rand(.2,.82), hue:rand(185,270), phase:rand(0,6.28)
-  }));
+ const root=document.getElementById("voidforge-launcher-loader"),canvas=document.getElementById("vfGalaxyCanvas"),skip=document.getElementById("vfGalaxySkip");
+ if(!root||!canvas||!skip)return;
+ const ctx=canvas.getContext("2d",{alpha:false});if(!ctx){root.remove();return}
+ let w=0,h=0,dpr=1,frame=0,loaded=document.readyState==="complete",finished=false,shown=false,exitScheduled=false;
+ const cam={yaw:-.55,tilt:1.44,distance:1180,zoom:.22,targetYaw:.75,targetTilt:1.38,targetDistance:0,targetZoom:1.65,drag:false,x:0,y:0};
+ const stars=[],nebula=[],bg=[];
+ const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+ function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);bg.length=0;for(let i=0;i<Math.floor(w*h/6500);i++)bg.push({x:Math.random()*w,y:Math.random()*h,a:Math.random()*.4+.12,s:Math.random()*1.2+.3})}
+ function build(){
+  stars.length=0;nebula.length=0;
+  for(let i=0;i<2400;i++){const r=Math.abs(randn())*34,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);let x=r*Math.sin(phi)*Math.cos(theta),z=r*Math.sin(phi)*Math.sin(theta),y=r*Math.cos(phi)*.58;if(i<1248){const bx=randn()*34,bz=randn()*16,a=.45;x=bx*Math.cos(a)-bz*Math.sin(a);z=bx*Math.sin(a)+bz*Math.cos(a);y=randn()*10}stars.push({r:Math.hypot(x,z),a:Math.atan2(z,x),y,size:Math.random()*2.2+1,alpha:Math.random()*.35+.65,gold:Math.random()>.25,speed:.00065/Math.max(.4,Math.hypot(x,z)/90)})}
+  for(let i=0;i<5800;i++){const r=36+Math.pow(Math.random(),.72)*304,arm=Math.floor(Math.random()*4),spread=(.15+r/340*.21)*randn(),a=arm*Math.PI/2+2.85*Math.log(r/36)+spread;stars.push({r,a,y:(4.2+r/340*7)*randn()*.52,size:Math.random()*1.8+.85,alpha:Math.random()*.35+.55,gold:Math.random()>.42,speed:.00055/Math.max(.45,Math.sqrt(r/110))})}
+  for(let i=0;i<65;i++){const r=42+Math.random()*270,a=Math.floor(Math.random()*4)*Math.PI/2+2.85*Math.log(r/36)+randn()*.08;nebula.push({r,a,y:randn()*2.2,size:Math.random()*44+24,pink:Math.random()<.44})}
  }
- function draw(ms){
-  if(finished||!root.isConnected)return;
-  const t=reduced?0:ms*.00012;
-  ctx.clearRect(0,0,width,height);
-  const cx=width*.5,cy=height*.49,scale=Math.min(width,height);
-  const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*.72);
-  bg.addColorStop(0,"rgba(66,91,178,.17)");
-  bg.addColorStop(.42,"rgba(43,54,119,.09)");
-  bg.addColorStop(1,"rgba(2,5,14,0)");
-  ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-  ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.32);
-  ctx.scale(1,.43);
-  const halo=ctx.createRadialGradient(0,0,scale*.025,0,0,scale*.39);
-  halo.addColorStop(0,"rgba(255,242,219,.28)");
-  halo.addColorStop(.12,"rgba(255,195,150,.17)");
-  halo.addColorStop(.36,"rgba(120,126,255,.12)");
-  halo.addColorStop(1,"rgba(70,87,190,0)");
-  ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,scale*.39,0,Math.PI*2);ctx.fill();
-  for(const p of dust){
-   const radius=scale*(.025+p.r*.37);
-   const angle=p.t* Math.PI*5.4+p.arm*Math.PI/2+t*(p.arm%2?-.7:.7);
-   const spread=(1-p.r)*.11;
-   const x=Math.cos(angle)*radius+rand(-spread,spread)*scale;
-   const y=Math.sin(angle)*radius+rand(-spread,spread)*scale;
-   ctx.globalAlpha=p.alpha*(.55+.45*Math.sin(ms*.001+p.phase));
-   ctx.fillStyle="hsl("+p.hue+" 88% "+(p.r>.78?78:66)+"%)";
-   ctx.beginPath();ctx.arc(x,y,p.size*(.65+p.r*.55),0,Math.PI*2);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  for(let arm=0;arm<4;arm++){
-   ctx.beginPath();
-   for(let i=0;i<=180;i++){
-    const r=.035+i/180*.36,ang=i/180*Math.PI*5.4+arm*Math.PI/2+t*(arm%2?-.7:.7);
-    const x=Math.cos(ang)*r*scale,y=Math.sin(ang)*r*scale;
-    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-   }
-   ctx.strokeStyle="rgba(139,160,255,.12)";ctx.lineWidth=scale*.012;ctx.shadowBlur=22;ctx.shadowColor="#8b9cff";ctx.stroke();
-  }
-  ctx.shadowBlur=0;
-  const core=ctx.createRadialGradient(0,0,1,0,0,scale*.095);
-  core.addColorStop(0,"rgba(255,255,244,.98)");
-  core.addColorStop(.12,"rgba(255,226,194,.88)");
-  core.addColorStop(.32,"rgba(255,177,150,.38)");
-  core.addColorStop(1,"rgba(160,139,255,0)");
-  ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,scale*.095,0,Math.PI*2);ctx.fill();
-  ctx.restore();
-  for(const s of stars){
-   ctx.globalAlpha=s.a*(reduced?1:.62+.38*Math.sin(ms*.001*s.s+s.p));
-   ctx.fillStyle="#dce8ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  if(!reduced)frame=requestAnimationFrame(draw);
+ function project(x,y,z,cy,sy,ct,st,scale){const rx=x*cy-z*sy,rz=x*sy+z*cy,ry=y*ct-rz*st,depth=y*st+rz*ct,cz=depth+cam.distance;if(cz<=4)return null;return{x:w/2+rx*760/cz*scale,y:h/2+ry*760/cz*scale,k:760/cz*scale,fade:cz<28?(cz-4)/24:1}}
+ function draw(){
+  if(finished)return;frame++;const t=Math.min(1,frame/420),ease=t<.5?16*t**5:1-Math.pow(-2*t+2,5)/2;
+  if(!cam.drag){cam.targetDistance=1180*(1-ease);cam.targetZoom=.22+ease*1.43;cam.targetTilt=1.44-ease*.06;cam.targetYaw=-.55+ease*1.3;cam.targetYaw+=.0011}
+  const e=cam.drag?.09:.045;cam.yaw+=(cam.targetYaw-cam.yaw)*e;cam.tilt+=(cam.targetTilt-cam.tilt)*e;cam.distance+=(cam.targetDistance-cam.distance)*e;cam.zoom+=(cam.targetZoom-cam.zoom)*e;
+  ctx.fillStyle="#020308";ctx.fillRect(0,0,w,h);for(const s of bg){ctx.fillStyle="rgba(226,232,240,"+s.a+")";ctx.fillRect(s.x,s.y,s.s,s.s)}
+  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),ct=Math.cos(cam.tilt),st=Math.sin(cam.tilt),scale=Math.min(w,h)/720*cam.zoom;
+  ctx.globalCompositeOperation="lighter";
+  if(cam.distance>4){const p=project(0,0,0,cy,sy,ct,st,scale);if(p){const r=Math.min(Math.max(w,h)*.9,145*p.k),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,"rgba(255,251,238,.5)");g.addColorStop(.24,"rgba(253,224,140,.22)");g.addColorStop(.6,"rgba(96,165,250,.07)");g.addColorStop(1,"rgba(2,3,8,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}}
+  else{const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.65);g.addColorStop(0,"rgba(253,224,140,.14)");g.addColorStop(.55,"rgba(129,140,248,.05)");g.addColorStop(1,"rgba(2,3,8,0)");ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+  for(const n of nebula){n.a+=.00045;const p=project(Math.cos(n.a)*n.r,n.y,Math.sin(n.a)*n.r,cy,sy,ct,st,scale);if(!p)continue;const r=Math.min(250,n.size*p.k),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,n.pink?"rgba(236,72,153,.12)":"rgba(59,130,246,.13)");g.addColorStop(1,"rgba(2,3,8,0)");ctx.globalAlpha=p.fade;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
+  for(const s of stars){s.a+=s.speed;const p=project(Math.cos(s.a)*s.r,s.y,Math.sin(s.a)*s.r,cy,sy,ct,st,scale);if(!p)continue;const r=Math.min(9,Math.max(.7,s.size*p.k*.8));if(p.x+r<0||p.x-r>w||p.y+r<0||p.y-r>h)continue;ctx.globalAlpha=s.alpha*p.fade;ctx.fillStyle=s.gold?"#ffe9b0":"#dbeafe";ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+  if(frame>360&&!shown){shown=true;root.classList.add("vf-brand-visible")}
+  if(frame>=420&&loaded&&!exitScheduled){exitScheduled=true;if(!shown){shown=true;root.classList.add("vf-brand-visible")}setTimeout(exit,1250)}
+  requestAnimationFrame(draw)
  }
- function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
- function exit(){
-  if(finished)return;finished=true;stop();root.classList.add("vf-exit");
-  setTimeout(()=>root.remove(),650);
- }
- function pageReady(){
-  const remaining=Math.max(0,2800-(performance.now()-started));
-  setTimeout(exit,remaining);
- }
- resize();draw(0);
- if(!reduced)frame=requestAnimationFrame(draw);
- addEventListener("resize",resize,{passive:true});
- skip.addEventListener("click",exit,{once:true});
- if(document.readyState==="complete")pageReady();
- else addEventListener("load",pageReady,{once:true});
+ function exit(){if(finished)return;finished=true;root.classList.add("vf-exit");setTimeout(()=>root.remove(),1200)}
+ skip.addEventListener("click",exit);
+ canvas.addEventListener("pointerdown",e=>{cam.drag=true;cam.x=e.clientX;cam.y=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
+ canvas.addEventListener("pointermove",e=>{if(!cam.drag)return;const dx=e.clientX-cam.x,dy=e.clientY-cam.y;cam.x=e.clientX;cam.y=e.clientY;cam.targetYaw+=dx*.006;cam.targetTilt=Math.max(.05,Math.min(Math.PI*.495,cam.targetTilt+dy*.006))});
+ canvas.addEventListener("pointerup",()=>cam.drag=false);canvas.addEventListener("pointercancel",()=>cam.drag=false);
+ addEventListener("resize",resize);addEventListener("load",()=>{loaded=true},{once:true});
+ resize();build();requestAnimationFrame(draw);
 })();
 </script>
 </body>
