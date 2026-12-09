@@ -83,6 +83,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @keyframes vfLoaderEnter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:480px){#voidforge-launcher-loader:after{inset:10px;border-radius:16px}#vfLoaderMark{width:68px;height:68px;border-radius:20px}#vfLoaderMark img{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){#vfLoaderContent{animation:none}#vfLoaderTrack:after{animation:none;left:0;width:100%;opacity:.55}#voidforge-launcher-loader{transition-duration:.15s}}
+
+/* Galaxy loader restoration: make the animation visible and cinematic. */
+#voidforge-launcher-loader{background:radial-gradient(ellipse at 50% 50%,#111936 0%,#080d1d 48%,#03050d 100%)}
+#vfGalaxyCanvas{opacity:1}
+#vfLoaderMark{box-shadow:0 0 34px rgba(111,145,255,.28),0 0 90px rgba(105,83,255,.16),inset 0 1px rgba(255,255,255,.12)}
+#vfLoaderTitle{text-shadow:0 0 28px rgba(141,166,255,.28)}
+#vfLoaderStatus{min-height:1.4em}
 </style>
 <script id="voidforge-about-blank-escape">
 (() => {
@@ -1314,70 +1321,94 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  const root=document.getElementById("voidforge-launcher-loader");
  const skip=document.getElementById("vfLoaderSkip");
  const canvas=document.getElementById("vfGalaxyCanvas");
- if(!root||!skip)return;
- const started=Date.now();
+ if(!root||!skip||!canvas)return;
+ const started=performance.now();
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let finished=false,frame=0,width=0,height=0,stars=[];
- const ctx=canvas&&canvas.getContext("2d");
+ const ctx=canvas.getContext("2d");
+ if(!ctx)return;
+ let finished=false,frame=0,width=0,height=0,dpr=1,stars=[],dust=[];
+ const rand=(a,b)=>a+Math.random()*(b-a);
  function resize(){
-  if(!ctx)return;
-  const dpr=Math.min(window.devicePixelRatio||1,1.5);
-  width=window.innerWidth;height=window.innerHeight;
+  dpr=Math.min(window.devicePixelRatio||1,1.75);
+  width=innerWidth;height=innerHeight;
   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.min(150,Math.max(55,Math.round(width*height/10500)));
-  stars=Array.from({length:count},(_,i)=>{
-   const arm=i%3,progress=Math.random(),angle=progress*Math.PI*5.2+arm*Math.PI*2/3;
-   const radius=progress*Math.min(width,height)*.43;
-   return {x:width/2+Math.cos(angle)*radius*.95+(Math.random()-.5)*34,
-    y:height/2+Math.sin(angle)*radius*.42+(Math.random()-.5)*28,
-    size:.35+Math.random()*1.05,alpha:.22+Math.random()*.58,
-    phase:Math.random()*Math.PI*2,twinkle:.35+Math.random()*.8};
-  });
+  stars=Array.from({length:Math.min(230,Math.max(100,Math.round(width*height/6500)))},()=>({
+   x:rand(0,width),y:rand(0,height),r:rand(.35,1.45),a:rand(.25,.9),p:rand(0,6.28),s:rand(.5,1.7)
+  }));
+  dust=Array.from({length:1150},(_,i)=>({
+   arm:i%4, t:Math.random(), r:Math.pow(Math.random(),.72), size:rand(.45,1.8),
+   alpha:rand(.2,.82), hue:rand(185,270), phase:rand(0,6.28)
+  }));
  }
- function draw(time){
-  if(!ctx||finished||!root.isConnected)return;
+ function draw(ms){
+  if(finished||!root.isConnected)return;
+  const t=reduced?0:ms*.00012;
   ctx.clearRect(0,0,width,height);
-  const t=reduced?0:time*.000035;
-  const glow=ctx.createRadialGradient(width*.5,height*.49,0,width*.5,height*.49,Math.min(width,height)*.58);
-  glow.addColorStop(0,"rgba(81,119,205,.12)");
-  glow.addColorStop(.42,"rgba(72,81,164,.055)");
-  glow.addColorStop(1,"rgba(5,9,18,0)");
-  ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
-  ctx.save();ctx.translate(width/2,height/2);ctx.rotate(t);
-  const nebula=ctx.createRadialGradient(0,0,4,0,0,Math.min(width,height)*.34);
-  nebula.addColorStop(0,"rgba(110,133,255,.13)");
-  nebula.addColorStop(.42,"rgba(82,104,210,.055)");
-  nebula.addColorStop(1,"rgba(42,65,125,0)");
-  ctx.fillStyle=nebula;ctx.beginPath();ctx.ellipse(0,0,Math.min(width,height)*.35,Math.min(width,height)*.145,-.12,0,Math.PI*2);ctx.fill();
+  const cx=width*.5,cy=height*.49,scale=Math.min(width,height);
+  const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*.72);
+  bg.addColorStop(0,"rgba(66,91,178,.17)");
+  bg.addColorStop(.42,"rgba(43,54,119,.09)");
+  bg.addColorStop(1,"rgba(2,5,14,0)");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.32);
+  ctx.scale(1,.43);
+  const halo=ctx.createRadialGradient(0,0,scale*.025,0,0,scale*.39);
+  halo.addColorStop(0,"rgba(255,242,219,.28)");
+  halo.addColorStop(.12,"rgba(255,195,150,.17)");
+  halo.addColorStop(.36,"rgba(120,126,255,.12)");
+  halo.addColorStop(1,"rgba(70,87,190,0)");
+  ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,scale*.39,0,Math.PI*2);ctx.fill();
+  for(const p of dust){
+   const radius=scale*(.025+p.r*.37);
+   const angle=p.t* Math.PI*5.4+p.arm*Math.PI/2+t*(p.arm%2?-.7:.7);
+   const spread=(1-p.r)*.11;
+   const x=Math.cos(angle)*radius+rand(-spread,spread)*scale;
+   const y=Math.sin(angle)*radius+rand(-spread,spread)*scale;
+   ctx.globalAlpha=p.alpha*(.55+.45*Math.sin(ms*.001+p.phase));
+   ctx.fillStyle="hsl("+p.hue+" 88% "+(p.r>.78?78:66)+"%)";
+   ctx.beginPath();ctx.arc(x,y,p.size*(.65+p.r*.55),0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  for(let arm=0;arm<4;arm++){
+   ctx.beginPath();
+   for(let i=0;i<=180;i++){
+    const r=.035+i/180*.36,ang=i/180*Math.PI*5.4+arm*Math.PI/2+t*(arm%2?-.7:.7);
+    const x=Math.cos(ang)*r*scale,y=Math.sin(ang)*r*scale;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }
+   ctx.strokeStyle="rgba(139,160,255,.12)";ctx.lineWidth=scale*.012;ctx.shadowBlur=22;ctx.shadowColor="#8b9cff";ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  const core=ctx.createRadialGradient(0,0,1,0,0,scale*.095);
+  core.addColorStop(0,"rgba(255,255,244,.98)");
+  core.addColorStop(.12,"rgba(255,226,194,.88)");
+  core.addColorStop(.32,"rgba(255,177,150,.38)");
+  core.addColorStop(1,"rgba(160,139,255,0)");
+  ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,scale*.095,0,Math.PI*2);ctx.fill();
   ctx.restore();
-  for(const star of stars){
-   const pulse=reduced?1:.72+.28*Math.sin(time*.001*star.twinkle+star.phase);
-   ctx.globalAlpha=star.alpha*pulse;
-   ctx.fillStyle=star.size>1?"#c9d8ff":"#91dff4";
-   ctx.beginPath();ctx.arc(star.x,star.y,star.size,0,Math.PI*2);ctx.fill();
+  for(const s of stars){
+   ctx.globalAlpha=s.a*(reduced?1:.62+.38*Math.sin(ms*.001*s.s+s.p));
+   ctx.fillStyle="#dce8ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
   }
   ctx.globalAlpha=1;
   if(!reduced)frame=requestAnimationFrame(draw);
  }
  function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
  function exit(){
-  if(finished)return;
-  finished=true;stop();root.classList.add("vf-exit");
-  window.setTimeout(()=>root.remove(),600);
+  if(finished)return;finished=true;stop();root.classList.add("vf-exit");
+  setTimeout(()=>root.remove(),650);
  }
  function pageReady(){
-  const wait=Math.max(0,520-(Date.now()-started));
-  window.setTimeout(exit,wait);
+  const remaining=Math.max(0,2800-(performance.now()-started));
+  setTimeout(exit,remaining);
  }
- if(ctx){
-  resize();draw(0);
-  if(!reduced)frame=requestAnimationFrame(draw);
-  window.addEventListener("resize",resize,{passive:true});
- }
+ resize();draw(0);
+ if(!reduced)frame=requestAnimationFrame(draw);
+ addEventListener("resize",resize,{passive:true});
  skip.addEventListener("click",exit,{once:true});
  if(document.readyState==="complete")pageReady();
- else window.addEventListener("load",pageReady,{once:true});
+ else addEventListener("load",pageReady,{once:true});
 })();
 </script>
 </body>
