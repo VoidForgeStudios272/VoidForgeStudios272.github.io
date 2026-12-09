@@ -72,7 +72,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 #vfGalaxyStatus{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(203,213,225,.58);font-size:9px;letter-spacing:.24em;text-transform:uppercase;pointer-events:none}
 #vfGalaxySkip{position:absolute;right:max(22px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));z-index:3;border:1px solid rgba(226,232,240,.2);border-radius:999px;background:rgba(5,10,22,.35);color:rgba(255,255,255,.72);padding:9px 14px;font:inherit;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(12px)}
 #vfGalaxySkip:hover{background:rgba(255,255,255,.12);color:#fff}
-@media(prefers-reduced-motion:reduce){#vfGalaxyBrand{transition-duration:.2s}#voidforge-launcher-loader{transition-duration:.25s}}
+/* Premium Galaxy interface layer */
+#voidforge-launcher-loader:before{content:"";position:absolute;inset:18px;z-index:1;border:1px solid rgba(148,163,184,.11);border-radius:22px;pointer-events:none;box-shadow:inset 0 0 70px rgba(30,41,59,.08)}
+#vfGalaxyTopline{position:absolute;z-index:2;top:max(34px,env(safe-area-inset-top));left:max(42px,env(safe-area-inset-left));display:flex;align-items:center;gap:11px;color:rgba(226,232,240,.72);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+#vfGalaxyTopline:before{content:"";width:7px;height:7px;border-radius:50%;background:#a5b4fc;box-shadow:0 0 14px #818cf8}
+#vfGalaxyTopline span{color:rgba(148,163,184,.48);letter-spacing:.14em}
+#vfGalaxyStatus{bottom:max(66px,calc(env(safe-area-inset-bottom) + 52px));font-size:9px;letter-spacing:.22em;color:rgba(203,213,225,.7)}
+#vfGalaxyProgress{position:absolute;z-index:2;bottom:max(42px,calc(env(safe-area-inset-bottom) + 28px));left:50%;transform:translateX(-50%);width:min(190px,42vw);height:2px;overflow:hidden;border-radius:9px;background:rgba(148,163,184,.18)}
+#vfGalaxyProgress:after{content:"";display:block;width:38%;height:100%;border-radius:inherit;background:linear-gradient(90deg,transparent,#a5b4fc,#fcdca0,transparent);animation:vfGalaxySweep 2.2s ease-in-out infinite}
+@keyframes vfGalaxySweep{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
+#vfGalaxyTitle{font-size:clamp(2rem,6.2vw,4.7rem);font-weight:720;letter-spacing:.16em;text-shadow:0 0 22px rgba(253,224,140,.34),0 0 58px rgba(96,165,250,.28);text-wrap:balance}
+#vfGalaxyRule{width:96px;height:1px;margin:20px 0;background:linear-gradient(90deg,transparent,rgba(253,224,140,.9),rgba(165,180,252,.7),transparent)}
+#vfGalaxyTag{font-size:clamp(.65rem,1.7vw,.82rem);letter-spacing:.34em;color:rgba(226,232,240,.72)}
+#vfGalaxySkip{border-color:rgba(203,213,225,.2);background:rgba(8,12,24,.42);padding:10px 16px;transition:background .2s,border-color .2s,transform .2s}
+#vfGalaxySkip:hover{border-color:rgba(199,210,254,.48);transform:translateY(-1px)}
+@media(max-width:600px){#voidforge-launcher-loader:before{inset:9px;border-radius:16px}#vfGalaxyTopline{left:25px;font-size:8px;top:max(25px,env(safe-area-inset-top))}#vfGalaxySkip{right:max(22px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top))}#vfGalaxyTitle{letter-spacing:.1em}#vfGalaxyTag{letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){#vfGalaxyBrand{transition-duration:.2s}#voidforge-launcher-loader{transition-duration:.25s}#vfGalaxyProgress:after{animation:none;width:100%;opacity:.5}}
 </style>
 <script id="voidforge-about-blank-escape">
 (() => {
@@ -95,9 +110,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body>
 <div id="voidforge-launcher-loader" aria-label="VoidForge Studios loading">
 <canvas id="vfGalaxyCanvas" aria-hidden="true"></canvas><div id="vfGalaxyShade"></div>
-<button id="vfGalaxySkip" type="button">Skip</button>
+<div id="vfGalaxyTopline">VoidForge Studios <span>/ Cosmic Interface</span></div>
+<button id="vfGalaxySkip" type="button">Skip Intro</button>
 <div id="vfGalaxyBrand"><h1 id="vfGalaxyTitle">VoidForge Studios</h1><div id="vfGalaxyRule"></div><p id="vfGalaxyTag">Explore · Create · Play</p></div>
-<div id="vfGalaxyStatus">Entering the Milky Way</div>
+<div id="vfGalaxyStatus">Entering the Milky Way</div><div id="vfGalaxyProgress" aria-hidden="true"></div>
 </div><!-- Google Tag Manager (noscript) --><!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFG7V223"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
