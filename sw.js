@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v20";
+const CACHE_NAME = "voidforge-shell-v21";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -6,6 +6,9 @@ const SHELL = [
   new URL("./", self.registration.scope).href,
   new URL("./index.html", self.registration.scope).href,
   new URL("./missions.html", self.registration.scope).href,
+  new URL("./arcade-hub.html", self.registration.scope).href,
+  new URL("./assets/css/arcade-hub.css", self.registration.scope).href,
+  new URL("./assets/js/arcade-hub.js", self.registration.scope).href,
   new URL("./neon-rift/index.html", self.registration.scope).href,
   new URL("./assets/icons/voidforge-mark.svg", self.registration.scope).href,
   new URL("./assets/icons/favicon.svg", self.registration.scope).href,
