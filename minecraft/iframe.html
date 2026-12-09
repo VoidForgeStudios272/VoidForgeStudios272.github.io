@@ -4133,21 +4133,23 @@ body.in-game-ui #inGameShadersButton{display:block}
             let m;
             if (type === "water") {
                 m = new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: .84, roughness: .16, metalness: .04, transmission: .12, thickness: .8, ior: 1.333, clearcoat: .8, clearcoatRoughness: .12, depthWrite: false, side: THREE.DoubleSide });
-                m.userData.waterUniforms = { uTime: { value: 0 } };
+                m.userData.waterUniforms = { uTime: { value: 0 }, uWaveStrength: { value: 1 }, uWaterEffects: { value: 1 } };
                 m.onBeforeCompile = shader => {
                     shader.uniforms.uTime = m.userData.waterUniforms.uTime;
-                    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\\nuniform float uTime;");
+                    shader.uniforms.uWaveStrength = m.userData.waterUniforms.uWaveStrength;
+                    shader.uniforms.uWaterEffects = m.userData.waterUniforms.uWaterEffects;
+                    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\\nuniform float uTime; uniform float uWaveStrength;");
                     shader.vertexShader = shader.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
                     float waterTop = smoothstep(0.45, 0.95, normal.y);
                     float waveA = sin(position.x * 1.7 + uTime * 1.15) * 0.035;
                     float waveB = cos(position.z * 1.35 - uTime * 0.82) * 0.028;
                     float waveC = sin((position.x + position.z) * 0.72 + uTime * 0.55) * 0.018;
-                    transformed.y += (waveA + waveB + waveC) * waterTop;`);
-                    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\\nuniform float uTime;");
+                    transformed.y += (waveA + waveB + waveC) * waterTop * uWaveStrength;`);
+                    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\\nuniform float uTime; uniform float uWaterEffects;");
                     shader.fragmentShader = shader.fragmentShader.replace("#include <output_fragment>", `#include <output_fragment>
                     float waterFresnel = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);
-                    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.48, 0.78, 0.94), waterFresnel * 0.42);
-                    gl_FragColor.rgb += vec3(0.025, 0.055, 0.07) * (0.5 + 0.5 * sin(vViewPosition.x * 2.0 + vViewPosition.z + uTime * 0.7));`);
+                    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.48, 0.78, 0.94), waterFresnel * 0.42 * uWaterEffects);
+                    gl_FragColor.rgb += vec3(0.025, 0.055, 0.07) * (0.5 + 0.5 * sin(vViewPosition.x * 2.0 + vViewPosition.z + uTime * 0.7)) * uWaterEffects;`);
                 };
             } else m = new THREE.MeshLambertMaterial({ color });
             materialCache.set(k, m); return m;
