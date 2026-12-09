@@ -63,3 +63,9 @@ body.vf-wallpaper-animated{background-size:120% 120%,120% 120%!important;animati
 }
 .vf-wallpaper-preview::after{z-index:1;background:rgba(5,5,16,var(--vf-preview-dim,.28))}
 .vf-preview-label{z-index:2}
+
+/* Milky Way wallpaper preset: slow, subtle cosmic drift. */
+.vf-wallpaper-thumb[data-preset=galaxy]{background-image:radial-gradient(ellipse at 50% 49%,rgba(255,235,190,.98) 0%,rgba(255,190,115,.62) 3%,rgba(111,126,220,.3) 10%,transparent 27%),radial-gradient(ellipse at 25% 35%,rgba(53,91,180,.4),transparent 40%),radial-gradient(ellipse at 76% 68%,rgba(175,68,142,.28),transparent 36%),radial-gradient(ellipse at 50% 50%,#11172d 0%,#050711 68%,#020308 100%)}
+body.vf-wallpaper-galaxy.vf-wallpaper-enabled::before{background-size:155% 155%;animation:vfGalaxyWallpaperDrift 85s ease-in-out infinite alternate}
+@keyframes vfGalaxyWallpaperDrift{from{background-position:42% 45%}to{background-position:58% 55%}}
+@media(prefers-reduced-motion:reduce){body.vf-wallpaper-galaxy.vf-wallpaper-enabled::before{animation:none}}
