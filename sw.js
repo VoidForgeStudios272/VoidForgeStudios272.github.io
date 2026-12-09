@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v25";
+const CACHE_NAME = "voidforge-shell-v26";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -39,8 +39,18 @@ const STATIC_FILE_EXTENSION = /\.(?:css|js|mjs|cjs|json|wasm|glb|gltf|png|jpe?g|
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
+      .then(async cache => {
+        // Install each shell asset independently. A single temporary 404 or
+        // network failure must not prevent the entire service worker installing.
+        await Promise.all(SHELL.map(async url => {
+          try {
+            await cache.add(url);
+          } catch (error) {
+            console.warn("[VoidForge] Shell asset skipped during install:", url, error);
+          }
+        }));
+        await self.skipWaiting();
+      })
   );
 });
 
