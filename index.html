@@ -165,6 +165,113 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       </a>
 
+      <!-- Sidebar toolbar: search, player and launcher controls -->
+      <header class="topbar">
+
+        <button
+          class="mobile-menu icon-button"
+          id="mobileMenu"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+
+
+        <!-- Search -->
+
+        <label class="search-box">
+
+          <span
+            class="search-icon"
+            aria-hidden="true"
+          >
+            ⌕
+          </span>
+
+          <input
+            id="gameSearch"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search games..."
+            aria-label="Search games"
+          >
+
+          <kbd>/</kbd>
+
+        </label>
+
+
+        <!-- Top actions -->
+
+        <div class="top-actions">
+
+          <button
+            class="icon-button"
+            id="hardRefreshLauncher"
+            type="button"
+            aria-label="Hard refresh launcher"
+            title="Hard refresh"
+          >
+            ↻
+          </button>
+
+
+          <button
+            class="icon-button hard-reset-trigger"
+            id="hardResetLauncher"
+            type="button"
+            aria-label="Hard reset VoidForge"
+            title="Hard reset — erase local VoidForge settings and profiles"
+          >
+            ⟲
+          </button>
+
+
+          <button
+            class="icon-button"
+            id="fullscreenLauncher"
+            type="button"
+            aria-label="Toggle launcher fullscreen"
+            title="Fullscreen"
+          >
+            ⛶
+          </button>
+
+
+          <button
+            class="profile-button"
+            data-view="profiles"
+            type="button"
+            aria-label="Open player settings"
+          >
+
+            <span class="profile-avatar" id="activeProfileAvatar">
+              P
+            </span>
+
+            <span class="profile-copy">
+              <strong id="activeProfileName">Player</strong>
+              <small id="activeProfileSubtitle">Local profile</small>
+            </span>
+
+            <span
+              class="profile-chevron"
+              aria-hidden="true"
+            >
+              ›
+            </span>
+
+          </button>
+
+        </div>
+
+      </header>
+
+
 
       <!-- Primary navigation -->
 
@@ -435,110 +542,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            TOPBAR
            ===================================================== -->
 
-      <header class="topbar">
 
-        <button
-          class="mobile-menu icon-button"
-          id="mobileMenu"
-          type="button"
-          aria-label="Open navigation"
-          aria-expanded="false"
-          aria-controls="sidebar"
-        >
-          <span aria-hidden="true">☰</span>
-        </button>
-
-
-        <!-- Search -->
-
-        <label class="search-box">
-
-          <span
-            class="search-icon"
-            aria-hidden="true"
-          >
-            ⌕
-          </span>
-
-          <input
-            id="gameSearch"
-            type="search"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="Search games..."
-            aria-label="Search games"
-          >
-
-          <kbd>/</kbd>
-
-        </label>
-
-
-        <!-- Top actions -->
-
-        <div class="top-actions">
-
-          <button
-            class="icon-button"
-            id="hardRefreshLauncher"
-            type="button"
-            aria-label="Hard refresh launcher"
-            title="Hard refresh"
-          >
-            ↻
-          </button>
-
-
-          <button
-            class="icon-button hard-reset-trigger"
-            id="hardResetLauncher"
-            type="button"
-            aria-label="Hard reset VoidForge"
-            title="Hard reset — erase local VoidForge settings and profiles"
-          >
-            ⟲
-          </button>
-
-
-          <button
-            class="icon-button"
-            id="fullscreenLauncher"
-            type="button"
-            aria-label="Toggle launcher fullscreen"
-            title="Fullscreen"
-          >
-            ⛶
-          </button>
-
-
-          <button
-            class="profile-button"
-            data-view="profiles"
-            type="button"
-            aria-label="Open player settings"
-          >
-
-            <span class="profile-avatar" id="activeProfileAvatar">
-              P
-            </span>
-
-            <span class="profile-copy">
-              <strong id="activeProfileName">Player</strong>
-              <small id="activeProfileSubtitle">Local profile</small>
-            </span>
-
-            <span
-              class="profile-chevron"
-              aria-hidden="true"
-            >
-              ›
-            </span>
-
-          </button>
-
-        </div>
-
-      </header>
 
 
       <!-- =====================================================
