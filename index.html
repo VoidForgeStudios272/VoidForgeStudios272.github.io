@@ -1320,20 +1320,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  const root=document.getElementById("voidforge-launcher-loader"),canvas=document.getElementById("vfGalaxyCanvas"),skip=document.getElementById("vfGalaxySkip");
  if(!root||!canvas||!skip)return;
  const ctx=canvas.getContext("2d",{alpha:false});if(!ctx){root.remove();return}
- let w=0,h=0,dpr=1,frame=0,loaded=document.readyState==="complete",finished=false,shown=false,exitScheduled=false;
+ let w=0,h=0,dpr=1,frame=0,lastFrameAt=0,startedAt=Date.now(),loaded=document.readyState==="complete",finished=false,shown=false,exitScheduled=false;
  const cam={yaw:-.55,tilt:1.44,distance:1180,zoom:.22,targetYaw:.75,targetTilt:1.38,targetDistance:0,targetZoom:1.65,drag:false,x:0,y:0};
  const stars=[],nebula=[],bg=[];
  const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
  function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);bg.length=0;for(let i=0;i<Math.floor(w*h/6500);i++)bg.push({x:Math.random()*w,y:Math.random()*h,a:Math.random()*.4+.12,s:Math.random()*1.2+.3})}
  function build(){
   stars.length=0;nebula.length=0;
-  for(let i=0;i<2400;i++){const r=Math.abs(randn())*34,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);let x=r*Math.sin(phi)*Math.cos(theta),z=r*Math.sin(phi)*Math.sin(theta),y=r*Math.cos(phi)*.58;if(i<1248){const bx=randn()*34,bz=randn()*16,a=.45;x=bx*Math.cos(a)-bz*Math.sin(a);z=bx*Math.sin(a)+bz*Math.cos(a);y=randn()*10}stars.push({r:Math.hypot(x,z),a:Math.atan2(z,x),y,size:Math.random()*2.2+1,alpha:Math.random()*.35+.65,gold:Math.random()>.25,speed:.00065/Math.max(.4,Math.hypot(x,z)/90)})}
-  for(let i=0;i<5800;i++){const r=36+Math.pow(Math.random(),.72)*304,arm=Math.floor(Math.random()*4),spread=(.15+r/340*.21)*randn(),a=arm*Math.PI/2+2.85*Math.log(r/36)+spread;stars.push({r,a,y:(4.2+r/340*7)*randn()*.52,size:Math.random()*1.8+.85,alpha:Math.random()*.35+.55,gold:Math.random()>.42,speed:.00055/Math.max(.45,Math.sqrt(r/110))})}
-  for(let i=0;i<65;i++){const r=42+Math.random()*270,a=Math.floor(Math.random()*4)*Math.PI/2+2.85*Math.log(r/36)+randn()*.08;nebula.push({r,a,y:randn()*2.2,size:Math.random()*44+24,pink:Math.random()<.44})}
+  for(let i=0;i<850;i++){const r=Math.abs(randn())*34,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);let x=r*Math.sin(phi)*Math.cos(theta),z=r*Math.sin(phi)*Math.sin(theta),y=r*Math.cos(phi)*.58;if(i<1248){const bx=randn()*34,bz=randn()*16,a=.45;x=bx*Math.cos(a)-bz*Math.sin(a);z=bx*Math.sin(a)+bz*Math.cos(a);y=randn()*10}stars.push({r:Math.hypot(x,z),a:Math.atan2(z,x),y,size:Math.random()*2.2+1,alpha:Math.random()*.35+.65,gold:Math.random()>.25,speed:.00065/Math.max(.4,Math.hypot(x,z)/90)})}
+  for(let i=0;i<1900;i++){const r=36+Math.pow(Math.random(),.72)*304,arm=Math.floor(Math.random()*4),spread=(.15+r/340*.21)*randn(),a=arm*Math.PI/2+2.85*Math.log(r/36)+spread;stars.push({r,a,y:(4.2+r/340*7)*randn()*.52,size:Math.random()*1.8+.85,alpha:Math.random()*.35+.55,gold:Math.random()>.42,speed:.00055/Math.max(.45,Math.sqrt(r/110))})}
+  for(let i=0;i<28;i++){const r=42+Math.random()*270,a=Math.floor(Math.random()*4)*Math.PI/2+2.85*Math.log(r/36)+randn()*.08;nebula.push({r,a,y:randn()*2.2,size:Math.random()*44+24,pink:Math.random()<.44})}
  }
  function project(x,y,z,cy,sy,ct,st,scale){const rx=x*cy-z*sy,rz=x*sy+z*cy,ry=y*ct-rz*st,depth=y*st+rz*ct,cz=depth+cam.distance;if(cz<=4)return null;return{x:w/2+rx*760/cz*scale,y:h/2+ry*760/cz*scale,k:760/cz*scale,fade:cz<28?(cz-4)/24:1}}
- function draw(){
-  if(finished)return;frame++;const t=Math.min(1,frame/420),ease=t<.5?16*t**5:1-Math.pow(-2*t+2,5)/2;
+ function draw(now=0){
+  if(finished)return;
+  if(document.hidden){requestAnimationFrame(draw);return;}
+  if(now-lastFrameAt<24){requestAnimationFrame(draw);return;}
+  lastFrameAt=now;
+  frame++;
+  const t=Math.min(1,frame/300),ease=t<.5?16*t**5:1-Math.pow(-2*t+2,5)/2;
   if(!cam.drag){cam.targetDistance=1180*(1-ease);cam.targetZoom=.22+ease*1.43;cam.targetTilt=1.44-ease*.06;cam.targetYaw=-.55+ease*1.3;cam.targetYaw+=.0011}
   const e=cam.drag?.09:.045;cam.yaw+=(cam.targetYaw-cam.yaw)*e;cam.tilt+=(cam.targetTilt-cam.tilt)*e;cam.distance+=(cam.targetDistance-cam.distance)*e;cam.zoom+=(cam.targetZoom-cam.zoom)*e;
   ctx.fillStyle="#020308";ctx.fillRect(0,0,w,h);for(const s of bg){ctx.fillStyle="rgba(226,232,240,"+s.a+")";ctx.fillRect(s.x,s.y,s.s,s.s)}
@@ -1344,12 +1349,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   for(const n of nebula){n.a+=.00045;const p=project(Math.cos(n.a)*n.r,n.y,Math.sin(n.a)*n.r,cy,sy,ct,st,scale);if(!p)continue;const r=Math.min(250,n.size*p.k),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,n.pink?"rgba(236,72,153,.12)":"rgba(59,130,246,.13)");g.addColorStop(1,"rgba(2,3,8,0)");ctx.globalAlpha=p.fade;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
   for(const s of stars){s.a+=s.speed;const p=project(Math.cos(s.a)*s.r,s.y,Math.sin(s.a)*s.r,cy,sy,ct,st,scale);if(!p)continue;const r=Math.min(9,Math.max(.7,s.size*p.k*.8));if(p.x+r<0||p.x-r>w||p.y+r<0||p.y-r>h)continue;ctx.globalAlpha=s.alpha*p.fade;ctx.fillStyle=s.gold?"#ffe9b0":"#dbeafe";ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
-  if(frame>360&&!shown){shown=true;root.classList.add("vf-brand-visible")}
-  if(frame>=420&&loaded&&!exitScheduled){exitScheduled=true;if(!shown){shown=true;root.classList.add("vf-brand-visible")}setTimeout(exit,1250)}
+  if(frame>250&&!shown){shown=true;root.classList.add("vf-brand-visible")}
+  if(frame>=300&&!exitScheduled){
+   exitScheduled=true;
+   if(!shown){shown=true;root.classList.add("vf-brand-visible")}
+   const finishWhenReady=()=>{if(loaded||Date.now()-startedAt>12000)exit();else setTimeout(finishWhenReady,250)};
+   setTimeout(finishWhenReady,900);
+   return;
+  }
   requestAnimationFrame(draw)
  }
  function exit(){if(finished)return;finished=true;root.classList.add("vf-exit");setTimeout(()=>root.remove(),1200)}
  skip.addEventListener("click",exit);
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("vf-brand-visible");setTimeout(exit,500);return;}
  canvas.addEventListener("pointerdown",e=>{cam.drag=true;cam.x=e.clientX;cam.y=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
  canvas.addEventListener("pointermove",e=>{if(!cam.drag)return;const dx=e.clientX-cam.x,dy=e.clientY-cam.y;cam.x=e.clientX;cam.y=e.clientY;cam.targetYaw+=dx*.006;cam.targetTilt=Math.max(.05,Math.min(Math.PI*.495,cam.targetTilt+dy*.006))});
  canvas.addEventListener("pointerup",()=>cam.drag=false);canvas.addEventListener("pointercancel",()=>cam.drag=false);
