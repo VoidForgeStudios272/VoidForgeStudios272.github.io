@@ -4492,7 +4492,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         }
         function initGuestPeer(roomValue) {
             if (!window.Peer) throw new Error("PeerJS failed to load. Check your internet connection.");
-            roomId = normalizeRoomCode(roomValue);
+            const roomId = normalizeRoomCode(roomValue);
             if (!roomId) throw new Error(tr("join_room_prompt", "Enter a room code first."));
             destroyPeer();
             mp.isHost = false; mp.hostId = roomId; mp.roomCode = roomId;
