@@ -3913,66 +3913,33 @@
   function setupMobileMenu() {
     const menuButton = $("#mobileMenu") || $("#mobileMenuButton") || $("#menuButton") || $('[data-action="menu"]');
     const sidebar = $("#sidebar") || $(".sidebar");
-    const appShell = $("#appShell") || document.querySelector(".app-shell");
     if (!menuButton || !sidebar) return;
 
-    const mobileQuery = window.matchMedia("(max-width: 760px)");
-    const setExpanded = value => menuButton.setAttribute("aria-expanded", value ? "true" : "false");
-    const closeMobile = () => {
-      document.body.classList.remove("nav-open");
-      setExpanded(false);
-    };
-
-    setExpanded(document.body.classList.contains("nav-open"));
-    menuButton.setAttribute("aria-label", mobileQuery.matches ? "Open navigation" : "Collapse sidebar");
-
+    const closeMenu = () => document.body.classList.remove("nav-open");
+    menuButton.setAttribute("aria-expanded", "false");
     menuButton.addEventListener("click", () => {
-      if (mobileQuery.matches) {
-        const isOpen = document.body.classList.toggle("nav-open");
-        setExpanded(isOpen);
-        menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-        menuButton.title = isOpen ? "Close navigation" : "Open navigation";
-        return;
-      }
-
-      const collapsed = !!(appShell && appShell.classList.toggle("sidebar-collapsed"));
-      setExpanded(collapsed);
-      menuButton.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
-      menuButton.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+      const open = document.body.classList.toggle("nav-open");
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+      menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     });
-
-    $("[data-view], [data-nav], .sidebar .nav-item").forEach(item => {
-      if (!sidebar.contains(item)) return;
-      item.addEventListener("click", closeMobile);
-      const label = item.querySelector(".nav-label");
-      if (label && !item.hasAttribute("title")) item.setAttribute("title", label.textContent.trim());
+    $$("[data-view], [data-nav]", sidebar).forEach(item => {
+      item.addEventListener("click", () => {
+        closeMenu();
+        menuButton.setAttribute("aria-expanded", "false");
+      });
     });
-
     document.addEventListener("click", event => {
-      if (!mobileQuery.matches || !document.body.classList.contains("nav-open")) return;
+      if (!document.body.classList.contains("nav-open")) return;
       if (sidebar.contains(event.target) || menuButton.contains(event.target)) return;
-      closeMobile();
+      closeMenu();
+      menuButton.setAttribute("aria-expanded", "false");
     });
-
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMobile();
-    });
-
-    const syncViewport = () => {
-      closeMobile();
-      const collapsed = !!(appShell && appShell.classList.contains("sidebar-collapsed"));
-      if (mobileQuery.matches) {
-        setExpanded(false);
-        menuButton.setAttribute("aria-label", "Open navigation");
-        menuButton.title = "Open navigation";
-      } else {
-        setExpanded(collapsed);
-        menuButton.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
-        menuButton.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+      if (event.key === "Escape") {
+        closeMenu();
+        menuButton.setAttribute("aria-expanded", "false");
       }
-    };
-    if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", syncViewport);
-    else mobileQuery.addListener(syncViewport);
+    });
   }
 
   function setupCrossTabSync() {
