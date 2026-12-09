@@ -594,3 +594,48 @@ tr:hover td{background:rgba(126,174,244,.035)}
 @media(prefers-reduced-motion:reduce){
   .sidebar{transition:none!important}
 }
+
+
+/* Sidebar-first layout: the former horizontal topbar now belongs to the navigation rail. */
+.sidebar .topbar{
+  position:relative;top:auto;z-index:2;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  width:100%;height:auto;gap:12px;margin:0 0 22px;padding:0;
+  border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.sidebar .topbar .mobile-menu{
+  display:grid!important;align-self:flex-start;
+  width:100%;height:40px;flex:0 0 40px;margin:0 0 2px;
+  justify-content:center;
+}
+.sidebar .topbar .search-box{width:100%;max-width:none;min-width:0;flex:0 0 auto}
+.sidebar .topbar .top-actions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;gap:7px;width:100%;
+}
+.sidebar .topbar .top-actions>.icon-button{width:100%;min-width:0}
+.sidebar .topbar .profile-button{
+  grid-column:1/-1;width:100%;min-width:0;justify-content:start;
+}
+.main-content>.topbar{display:none!important}
+.app-shell.sidebar-collapsed .sidebar .topbar .search-box,
+.app-shell.sidebar-collapsed .sidebar .topbar .top-actions{display:none!important}
+.app-shell.sidebar-collapsed .sidebar .topbar{margin-bottom:20px}
+.app-shell.sidebar-collapsed .sidebar .topbar .mobile-menu{
+  width:100%;height:42px;flex-basis:42px;margin:0;
+}
+@media(max-width:760px){
+  .sidebar .topbar{margin:0 0 20px;padding-top:0}
+  .sidebar .topbar .mobile-menu{
+    position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));
+    z-index:45;width:42px;height:42px;flex:0 0 42px;
+    box-shadow:0 8px 26px rgba(0,0,0,.32);
+  }
+  .nav-open .sidebar .topbar .mobile-menu{
+    left:auto;right:max(14px,env(safe-area-inset-right));
+  }
+  .sidebar .topbar .search-box{margin-top:52px}
+  .sidebar .topbar .top-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app-shell.sidebar-collapsed .sidebar .topbar .search-box,
+  .app-shell.sidebar-collapsed .sidebar .topbar .top-actions{display:flex!important}
+}
