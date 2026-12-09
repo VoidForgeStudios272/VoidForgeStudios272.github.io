@@ -53,14 +53,14 @@ async function dispatchFetch(request, cachePut) {
 }
 
 
-test("the launcher uses the lightweight branded loading screen", () => {
+test("the launcher uses the original interactive Milky Way loading screen", () => {
   const index = read("index.html");
-  assert.match(index, /id="vfLoaderMark"/);
-  assert.match(index, /id="vfLoaderTrack"/);
+  assert.match(index, /id="voidforge-launcher-loader"/);
   assert.match(index, /id="vfGalaxyCanvas"/);
+  assert.match(index, /id="vfGalaxyShade"/);
+  assert.match(index, /id="vfGalaxyBrand"/);
+  assert.match(index, /id="vfGalaxySkip"/);
   assert.match(index, /requestAnimationFrame\(draw\)/);
-  assert.match(index, /id="vfLoaderSkip"/);
-  
   assert.match(index, /document\.readyState==="complete"/);
 });
 
