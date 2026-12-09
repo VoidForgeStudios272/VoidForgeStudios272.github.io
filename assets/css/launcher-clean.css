@@ -282,3 +282,232 @@ button,input{font:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+
+/* =========================================================
+   VOIDFORGE — SITE-WIDE FINISH PASS
+   Shared visual language for every launcher view.
+   Additive CSS only: no feature or interaction changes.
+   ========================================================= */
+
+:root{
+  --vf-surface-0:#0a101b;
+  --vf-surface-1:#101a29;
+  --vf-surface-2:#142136;
+  --vf-stroke:rgba(177,199,232,.12);
+  --vf-stroke-hover:rgba(155,190,244,.28);
+  --vf-blue:#9fc4ff;
+  --vf-blue-soft:rgba(126,174,244,.12);
+  --vf-shadow:0 16px 42px rgba(0,0,0,.22);
+}
+
+html{scrollbar-color:#34445f #0a101b;scrollbar-width:thin}
+body{overflow-x:hidden}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent }
+button:disabled{cursor:not-allowed;opacity:.48}
+a{ text-underline-offset:3px }
+img{height:auto}
+[hidden]{display:none!important}
+
+/* Consistent surfaces */
+.panel,.card,.settings-card,.setting-card,.profile-card,.chat-panel,
+.modal,.dialog,.popover,.dropdown-menu,.menu-popover,.shop-card,
+.inventory-card,.mission-card,.beta-card,.update-card,.tool-card,
+.event-card,.ticket-card,.reward-card,.friend-card,.message-panel{
+  border-color:var(--vf-stroke);
+  border-radius:14px;
+  box-shadow:0 8px 26px rgba(0,0,0,.12);
+}
+.panel,.settings-card,.setting-card,.profile-card,.chat-panel,
+.shop-card,.inventory-card,.mission-card,.beta-card,.update-card,
+.tool-card,.event-card,.ticket-card,.reward-card,.friend-card,
+.message-panel{
+  background:linear-gradient(145deg,rgba(19,31,49,.96),rgba(14,23,37,.96));
+}
+.modal,.dialog,.popover,.dropdown-menu,.menu-popover{
+  background:rgba(15,25,41,.98);
+  border:1px solid var(--vf-stroke-hover);
+  box-shadow:0 24px 70px rgba(0,0,0,.42);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+/* Headers and typography */
+h1,h2,h3,h4{color:#f0f5ff;text-wrap:balance}
+p{line-height:1.65}
+small,.muted,.description,.subtitle{color:#91a1b9}
+.section-title,.panel-title{font-weight:720;letter-spacing:-.025em}
+hr,.separator{border:0;border-top:1px solid var(--vf-stroke)}
+
+/* Inputs */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+select,textarea{
+  min-height:38px;
+  border:1px solid var(--vf-stroke);
+  border-radius:9px;
+  color:#edf4ff;
+  background:#0c1625;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#71829b}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(145,188,255,.62);
+  outline:0;
+  background:#101d30;
+  box-shadow:0 0 0 3px rgba(126,174,244,.1);
+}
+input[type=checkbox],input[type=radio]{accent-color:#91baff}
+
+/* Buttons */
+button:not(.nav-item):not(.icon-button):not(.mobile-menu):not(.tab):not(.filter-button){
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+button:not(:disabled):active{transform:translateY(1px)}
+button.secondary,.btn-secondary,.button-secondary,.ghost-button{
+  border:1px solid var(--vf-stroke);
+  border-radius:9px;
+  color:#d5e2f5;
+  background:rgba(255,255,255,.035);
+}
+button.secondary:hover,.btn-secondary:hover,.button-secondary:hover,.ghost-button:hover{
+  border-color:var(--vf-stroke-hover);
+  background:rgba(126,174,244,.09);
+}
+button.primary,.btn-primary,.button-primary{
+  border:1px solid rgba(159,196,255,.24);
+  border-radius:9px;
+  color:#0a1422;
+  background:linear-gradient(135deg,#b8d4ff,#86b2f3);
+  box-shadow:0 5px 16px rgba(88,139,211,.13);
+}
+button.primary:hover,.btn-primary:hover,.button-primary:hover{
+  background:linear-gradient(135deg,#c9dfff,#a2c6ff);
+  box-shadow:0 8px 22px rgba(88,139,211,.2);
+}
+
+/* Chips, labels and status indicators */
+.badge,.chip,.tag,.pill,.status-badge{
+  border:1px solid var(--vf-stroke);
+  border-radius:999px;
+  background:rgba(255,255,255,.045);
+  color:#b6c5dc;
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.025em;
+}
+.status-online,.is-online,.success,.status-success{
+  color:#8ce0bd;
+  border-color:rgba(104,218,168,.2);
+  background:rgba(74,190,137,.08);
+}
+.status-offline,.is-offline,.error,.status-error{
+  color:#ff9eaa;
+  border-color:rgba(255,125,145,.2);
+  background:rgba(255,105,125,.07);
+}
+
+/* Lists and interactive rows */
+.list-item,.setting-row,.profile-row,.friend-row,.message-row,
+.activity-item,.menu-item,.option-row{
+  border-color:var(--vf-stroke);
+}
+.list-item:hover,.setting-row:hover,.profile-row:hover,.friend-row:hover,
+.menu-item:hover,.option-row:hover{
+  background:rgba(126,174,244,.055);
+}
+
+/* Dialog actions and close controls */
+.modal-header,.dialog-header,.modal-footer,.dialog-footer{
+  border-color:var(--vf-stroke);
+}
+.close-button,.modal-close,.dialog-close{
+  border:1px solid var(--vf-stroke);
+  border-radius:8px;
+  color:#aebdd2;
+  background:rgba(255,255,255,.035);
+}
+.close-button:hover,.modal-close:hover,.dialog-close:hover{
+  color:#fff;background:rgba(255,255,255,.09);
+}
+
+/* Game and content cards */
+.game-card,.shop-card,.inventory-card,.mission-card,.beta-card,
+.update-card,.tool-card,.event-card,.ticket-card,.reward-card{
+  overflow:hidden;
+}
+.game-card:focus-within,.shop-card:focus-within,.mission-card:focus-within{
+  outline:2px solid rgba(145,188,255,.65);
+  outline-offset:3px;
+}
+.game-card-art,.game-card-image,.card-media,.cover-art{
+  background-color:#101d30;
+}
+.game-card img,.card-media img,.cover-art img{
+  max-width:100%;
+  object-fit:cover;
+}
+
+/* Chat and message surfaces */
+.chat-message,.message-bubble{
+  border:1px solid var(--vf-stroke);
+  border-radius:13px;
+  background:rgba(255,255,255,.045);
+}
+.chat-message.own,.message-bubble.own,.message-bubble.sent{
+  border-color:rgba(126,174,244,.22);
+  background:rgba(92,143,218,.14);
+}
+.chat-composer,.message-composer{
+  border:1px solid var(--vf-stroke);
+  border-radius:12px;
+  background:#0d1726;
+}
+
+/* Settings controls */
+.settings-group,.settings-section{margin-bottom:18px}
+.setting-row{padding:12px 0}
+.setting-row label,.setting-label{color:#e1eaf8;font-weight:600}
+.setting-description,.setting-row small{color:#8e9eb5;line-height:1.5}
+
+/* Tables and data panels */
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;border-bottom:1px solid var(--vf-stroke);text-align:left}
+th{color:#9eafc8;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+td{color:#d8e3f3;font-size:12px}
+tr:hover td{background:rgba(126,174,244,.035)}
+
+/* Scrollable areas */
+*{scrollbar-width:thin;scrollbar-color:#34445f transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:20px;background:#34445f;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:#506789;background-clip:padding-box}
+
+/* Overlay/backdrop */
+.modal-backdrop,.dialog-backdrop,.overlay{
+  background:rgba(3,7,14,.68);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+}
+
+/* Mobile refinements across every view */
+@media(max-width:760px){
+  .panel,.settings-card,.setting-card,.profile-card,.chat-panel,
+  .shop-card,.inventory-card,.mission-card,.beta-card,.update-card,
+  .tool-card,.event-card,.ticket-card,.reward-card,.friend-card{
+    border-radius:12px;
+  }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  select,textarea{font-size:16px}
+  .modal,.dialog{
+    width:min( calc(100vw - 22px), 560px);
+    max-height:calc(100dvh - 24px);
+    overflow:auto;
+  }
+  .modal-footer,.dialog-footer{position:sticky;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
