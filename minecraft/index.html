@@ -4482,7 +4482,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         function normalizeRoomCode(value) {
             let code = String(value || "").trim();
             try {
-                if (/^https?:\\/\\//i.test(code)) {
+                if (/^https?:\/\//i.test(code)) {
                     const invite = new URL(code);
                     const match = invite.hash.match(/^#room=(.+)$/);
                     if (match) code = decodeURIComponent(match[1]);
