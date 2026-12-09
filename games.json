@@ -1069,5 +1069,21 @@
       "Original"
     ],
     "description": "Defend the arena from rogue neon drones, survive escalating waves and challenge the Rift Core."
+  },
+  {
+    "id": "neon-clicker",
+    "name": "Neon Clicker",
+    "subtitle": "Idle Energy Empire",
+    "entry": "neon-clicker",
+    "version": "1.0.0",
+    "platform": "Browser · Touch & Mouse",
+    "status": "New",
+    "tags": [
+      "Arcade",
+      "Clicker",
+      "Idle",
+      "Neon"
+    ],
+    "description": "Tap the Neon Core, buy powerful upgrades and build an automated energy empire. Progress saves on your device."
   }
 ]
