@@ -511,3 +511,86 @@ tr:hover td{background:rgba(126,174,244,.035)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Desktop navigation is a persistent sidebar with an icon-only compact mode. */
+.mobile-menu{
+  display:grid!important;
+  flex:0 0 39px;
+  place-items:center;
+  width:39px;height:39px;
+  margin-right:4px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:#b9c9df;
+  background:#111a29;
+}
+.mobile-menu:hover{border-color:rgba(120,169,248,.38);background:#17243a}
+.topbar{justify-content:flex-start;gap:12px}
+.search-box{flex:1;max-width:440px}
+.sidebar{
+  z-index:20;
+  flex:0 0 var(--sidebar-width);
+  width:var(--sidebar-width);
+  min-width:var(--sidebar-width);
+  overflow-x:hidden;
+  overflow-y:auto;
+  transition:width .22s ease,min-width .22s ease,flex-basis .22s ease,padding .22s ease;
+}
+.app-shell.sidebar-collapsed .sidebar{
+  width:78px;min-width:78px;flex-basis:78px;
+  padding-right:10px;padding-left:10px;
+}
+.app-shell.sidebar-collapsed .brand{justify-content:center;padding:5px 0 28px}
+.app-shell.sidebar-collapsed .brand-copy,
+.app-shell.sidebar-collapsed .nav-heading,
+.app-shell.sidebar-collapsed .nav-label,
+.app-shell.sidebar-collapsed .nav-badge,
+.app-shell.sidebar-collapsed .connection-status>div,
+.app-shell.sidebar-collapsed .sidebar-footer .support-link,
+.app-shell.sidebar-collapsed .version-label{display:none!important}
+.app-shell.sidebar-collapsed .nav-item{
+  justify-content:center;gap:0;padding:10px 6px;min-height:42px;
+}
+.app-shell.sidebar-collapsed .nav-item .nav-icon,
+.app-shell.sidebar-collapsed .nav-item span:first-child{
+  width:100%;font-size:17px;
+}
+.app-shell.sidebar-collapsed .nav-item[title]{position:relative}
+.app-shell.sidebar-collapsed .connection-card{display:flex;justify-content:center;padding:12px 6px}
+.app-shell.sidebar-collapsed .connection-status{justify-content:center}
+.app-shell.sidebar-collapsed .sidebar-footer{display:flex;justify-content:center}
+.app-shell.sidebar-collapsed .sidebar-spacer{min-height:20px}
+@media(max-width:760px){
+  .sidebar{
+    position:fixed;inset:0 auto 0 0;
+    width:min(292px,86vw);min-width:0;height:100dvh;
+    flex:initial;
+    padding:22px 15px 16px;
+    transform:translateX(-105%);
+    transition:transform .22s ease;
+    box-shadow:18px 0 55px rgba(0,0,0,.4);
+  }
+  .nav-open .sidebar{transform:translateX(0)}
+  .app-shell.sidebar-collapsed .sidebar{
+    width:min(292px,86vw);min-width:0;flex-basis:auto;
+    padding:22px 15px 16px;
+  }
+  .app-shell.sidebar-collapsed .brand{justify-content:flex-start;padding:5px 9px 28px}
+  .app-shell.sidebar-collapsed .brand-copy,
+  .app-shell.sidebar-collapsed .nav-heading,
+  .app-shell.sidebar-collapsed .nav-label,
+  .app-shell.sidebar-collapsed .nav-badge,
+  .app-shell.sidebar-collapsed .connection-status>div,
+  .app-shell.sidebar-collapsed .sidebar-footer .support-link,
+  .app-shell.sidebar-collapsed .version-label{display:initial!important}
+  .app-shell.sidebar-collapsed .nav-item{justify-content:flex-start;gap:10px;padding:9px 11px}
+  .app-shell.sidebar-collapsed .nav-item .nav-icon,
+  .app-shell.sidebar-collapsed .nav-item span:first-child{width:22px}
+  .app-shell.sidebar-collapsed .connection-card{display:block;padding:12px}
+  .app-shell.sidebar-collapsed .connection-status>div{display:block!important}
+  .topbar{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar{transition:none!important}
+}
