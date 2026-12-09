@@ -53,10 +53,10 @@ async function dispatchFetch(request, cachePut) {
 }
 
 
-test("missions and Neon Rift are included in the offline shell", () => {
+test("missions, Neon Rift and Arcade Hub are included in the offline shell", () => {
   const source = read("sw.js");
-  assert.match(source, /CACHE_NAME = "voidforge-shell-v20"/);
-  for (const asset of ["./missions.html", "./neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
+  assert.match(source, /CACHE_NAME = "voidforge-shell-v21"/);
+  for (const asset of ["./missions.html", "./neon-rift/index.html", "./assets/js/mission-calendar.js", "./arcade-hub.html", "./assets/css/arcade-hub.css", "./assets/js/arcade-hub.js"]) {
     assert.ok(source.includes(`new URL("${asset}", self.registration.scope)`), `Missing offline mission asset: ${asset}`);
   }
 });
