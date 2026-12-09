@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v22";
+const CACHE_NAME = "voidforge-shell-v23";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
