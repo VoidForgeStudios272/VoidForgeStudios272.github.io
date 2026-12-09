@@ -56,7 +56,7 @@ function createCinematicShader(THREE) {
 }
 
 function readSettings(storageKey) {
-  const defaults={quality:"high",bloom:true,vignette:true,colorGrade:true,exposure:1.12,bloomStrength:null,saturation:null,contrast:null,sharpen:null,grain:null,chromatic:0,temperature:0,bloomThreshold:null,bloomRadius:null,renderScale:1,shadows:true,shadowQuality:"high"};
+  const defaults={quality:"high",bloom:true,vignette:true,colorGrade:true,exposure:1.12,bloomStrength:null,saturation:null,contrast:null,sharpen:null,grain:null,chromatic:0,temperature:0,bloomThreshold:null,bloomRadius:null,renderScale:1,shadows:true,shadowQuality:"high",waterEffects:true,waterWaves:1};
   try {
     const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");
     return {...defaults,...saved,quality:PRESETS[saved.quality]?saved.quality:defaults.quality,
@@ -111,7 +111,9 @@ function mountShaderPanel() {
     {title:"WORLD QUALITY",items:[
       ["brShaderRenderScale","Render resolution","range",.65,1.15,.01,1],
       ["brShaderShadows","Dynamic shadows","check",null,null,null,true],
-      ["brShaderShadowQuality","Shadow resolution","select",null,null,null,"high"]
+      ["brShaderShadowQuality","Shadow resolution","select",null,null,null,"high"],
+      ["brShaderWaterEffects","Water surface effects","check",null,null,null,true],
+      ["brShaderWaterWaves","Water wave strength","range",0,1.5,.01,1]
     ]}
   ];
   for (const group of groups) {
@@ -174,9 +176,9 @@ export function createBattleZoneShaders(THREE,renderer,scene,camera,canvas,stora
   const $=id=>document.getElementById(id);
   function syncUI() {
     const p=PRESETS[settings.quality];
-    const vals={brShaderExposure:settings.exposure,brShaderBloomStrength:settings.bloomStrength??p.strength,brShaderBloomThreshold:settings.bloomThreshold??p.threshold,brShaderBloomRadius:settings.bloomRadius??p.radius,brShaderSaturation:settings.saturation??p.saturation,brShaderContrast:settings.contrast??p.contrast,brShaderSharpness:settings.sharpen??p.sharpen,brShaderGrain:settings.grain??p.grain,brShaderTemperature:settings.temperature,brShaderChromatic:settings.chromatic,brShaderRenderScale:settings.renderScale};
+    const vals={brShaderExposure:settings.exposure,brShaderBloomStrength:settings.bloomStrength??p.strength,brShaderBloomThreshold:settings.bloomThreshold??p.threshold,brShaderBloomRadius:settings.bloomRadius??p.radius,brShaderSaturation:settings.saturation??p.saturation,brShaderContrast:settings.contrast??p.contrast,brShaderSharpness:settings.sharpen??p.sharpen,brShaderGrain:settings.grain??p.grain,brShaderTemperature:settings.temperature,brShaderChromatic:settings.chromatic,brShaderRenderScale:settings.renderScale,brShaderWaterWaves:settings.waterWaves};
     for(const [id,v] of Object.entries(vals)){const el=$(id);if(el)el.value=String(v);const out=$(id+"Value");if(out)out.value=Number(v).toFixed(2);}
-    const checks={brShaderBloom:settings.bloom,brShaderVignette:settings.vignette,brShaderColorGrade:settings.colorGrade,brShaderShadows:settings.shadows};
+    const checks={brShaderBloom:settings.bloom,brShaderVignette:settings.vignette,brShaderColorGrade:settings.colorGrade,brShaderShadows:settings.shadows,brShaderWaterEffects:settings.waterEffects};
     for(const [id,v] of Object.entries(checks)){const el=$(id);if(el)el.checked=v;}
     if($("brShaderQuality"))$("brShaderQuality").value=settings.quality;
     if($("brShaderShadowQuality"))$("brShaderShadowQuality").value=settings.shadowQuality;
@@ -199,6 +201,7 @@ export function createBattleZoneShaders(THREE,renderer,scene,camera,canvas,stora
     cinematicPass.uniforms.uTemperature.value=settings.temperature;
     cinematicPass.uniforms.uResolution.value.set(width*ratio,height*ratio);
     renderer.shadowMap.enabled=settings.shadows;
+    scene.traverse(obj=>{const materials=Array.isArray(obj.material)?obj.material:[obj.material];for(const material of materials){const water=material?.userData?.waterUniforms;if(!water)continue;if(water.uWaveStrength)water.uWaveStrength.value=settings.waterWaves??1;if(water.uWaterEffects)water.uWaterEffects.value=settings.waterEffects?1:0;}});
     renderer.shadowMap.type=settings.shadowQuality==="low"?THREE.BasicShadowMap:settings.shadowQuality==="medium"?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
     const shadowSize=settings.shadowQuality==="low"?512:settings.shadowQuality==="medium"?1024:2048;
     scene.traverse(obj=>{if(obj.isLight&&obj.castShadow&&obj.shadow){obj.shadow.mapSize.set(shadowSize,shadowSize);obj.shadow.needsUpdate=true;}});
@@ -213,9 +216,10 @@ export function createBattleZoneShaders(THREE,renderer,scene,camera,canvas,stora
   bind("brShaderBloom","change",e=>{settings.bloom=e.target.checked;apply();});
   bind("brShaderVignette","change",e=>{settings.vignette=e.target.checked;apply();});
   bind("brShaderColorGrade","change",e=>{settings.colorGrade=e.target.checked;apply();});
-  const numeric={brShaderExposure:"exposure",brShaderBloomStrength:"bloomStrength",brShaderBloomThreshold:"bloomThreshold",brShaderBloomRadius:"bloomRadius",brShaderSaturation:"saturation",brShaderContrast:"contrast",brShaderSharpness:"sharpen",brShaderGrain:"grain",brShaderTemperature:"temperature",brShaderChromatic:"chromatic",brShaderRenderScale:"renderScale"};
+  const numeric={brShaderExposure:"exposure",brShaderBloomStrength:"bloomStrength",brShaderBloomThreshold:"bloomThreshold",brShaderBloomRadius:"bloomRadius",brShaderSaturation:"saturation",brShaderContrast:"contrast",brShaderSharpness:"sharpen",brShaderGrain:"grain",brShaderTemperature:"temperature",brShaderChromatic:"chromatic",brShaderRenderScale:"renderScale",brShaderWaterWaves:"waterWaves"};
   for(const [id,key] of Object.entries(numeric))bind(id,"input",e=>{settings[key]=Number(e.target.value);const out=$(id+"Value");if(out)out.value=Number(e.target.value).toFixed(2);apply();});
   bind("brShaderShadows","change",e=>{settings.shadows=e.target.checked;apply();});
+  bind("brShaderWaterEffects","change",e=>{settings.waterEffects=e.target.checked;apply();});
   bind("brShaderShadowQuality","change",e=>{settings.shadowQuality=e.target.value;apply();});
   bind("brShaderReset","click",()=>{try{localStorage.removeItem(storageKey);}catch{}Object.assign(settings,readSettings("__voidforge_defaults_missing__"));apply();});
   apply();
