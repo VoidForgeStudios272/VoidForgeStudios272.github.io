@@ -4404,17 +4404,22 @@ body.in-game-ui #inGameShadersButton{display:block}
             }
         }
         function setupConnection(conn) {
-            if (!conn) return;
-            const previous = mp.connections.get(conn.peer);
+            if (!conn || !conn.peer) return;
+            const id = conn.peer;
+            const previous = mp.connections.get(id);
             if (previous && previous !== conn) { try { previous.close() } catch (_) { } }
-            mp.connections.set(conn.peer, conn);
+            mp.connections.set(id, conn);
             let opened = false;
+            let closedOnce = false;
             const connectionTimeout = setTimeout(() => {
                 if (opened || conn.open) return;
-                setMPStatus("🔴 Connection timed out. Check the room code and try again.");
+                setMPStatus("🔴 Connection timed out. Check the room code, host availability, and network restrictions.");
+                if (mp.connections.get(id) === conn) mp.connections.delete(id);
+                if (!mp.isHost) { mp.connected = false; mp.peerReady = false; }
                 try { conn.close() } catch (_) { }
-            }, 20000);
-            conn.on("open", () => {
+            }, 25000);
+            const onOpen = () => {
+                if (opened || closedOnce) return;
                 opened = true;
                 clearTimeout(connectionTimeout);
                 mp.peerReady = true;
@@ -4423,16 +4428,20 @@ body.in-game-ui #inGameShadersButton{display:block}
                 else setMPStatus(`🟢 Connected to room ${mp.roomCode}`);
                 sendPlayerHello();
                 updateMPPlayers();
-            });
+            };
+            conn.on("open", onOpen);
+            // PeerJS may finish opening before the event handler is attached.
+            if (conn.open) onOpen();
             conn.on("data", data => {
                 try {
                     const d = typeof data === "string" ? JSON.parse(data) : data;
-                    handleMPMessage(d, conn.peer);
-                } catch (e) { console.warn("Bad multiplayer packet", e) }
+                    handleMPMessage(d, id);
+                } catch (e) { console.warn("Bad multiplayer packet", e); }
             });
             const closed = () => {
+                if (closedOnce) return;
+                closedOnce = true;
                 clearTimeout(connectionTimeout);
-                const id = conn.peer;
                 if (mp.connections.get(id) === conn) mp.connections.delete(id);
                 removeRemote(id);
                 if (mp.isHost) {
@@ -4448,6 +4457,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             conn.on("error", e => {
                 clearTimeout(connectionTimeout);
                 console.warn("PeerJS connection error", e);
+                if (!opened && !mp.isHost) { mp.connected = false; mp.peerReady = false; }
                 setMPStatus("⚠️ Connection error: " + (e.message || e.type || "unknown error"));
             });
         }
@@ -4455,7 +4465,8 @@ body.in-game-ui #inGameShadersButton{display:block}
             for (const c of mp.connections.values()) { try { c.close() } catch (_) { } }
             mp.connections.clear();
             if (mp.peer) { try { mp.peer.destroy() } catch (_) { } }
-            mp.peer = null; mp.peerReady = false; mp.connected = false; mp.isHost = false; mp.hostId = null; mp.roomCode = ""; mp.worldSyncReceived = false;
+            mp.peer = null; mp.peerReady = false; mp.connected = false; mp.isHost = false;
+            mp.hostId = null; mp.roomCode = ""; mp.sessionId = ""; mp.worldSyncReceived = false;
             if (clearRemotes) for (const id of [...mp.remotePlayers.keys()]) removeRemote(id);
             mpEls.room.value = ""; updateMPPlayers();
         }
@@ -4465,19 +4476,29 @@ body.in-game-ui #inGameShadersButton{display:block}
             mp.isHost = true; setMPStatus("🟡 " + tr("creating_room", "Creating room..."));
             const peer = new Peer(undefined, PEER_CONFIG);
             mp.peer = peer;
+            let opened = false;
+            const openTimeout = setTimeout(() => {
+                if (opened || peer.destroyed) return;
+                setMPStatus("🔴 PeerJS could not create a room. The signaling service may be blocked.");
+                try { peer.destroy(); } catch (_) { }
+                if (mp.peer === peer) { mp.peer = null; mp.peerReady = false; mp.connected = false; }
+            }, 18000);
             peer.on("open", id => {
+                opened = true; clearTimeout(openTimeout);
+                if (mp.peer !== peer) return;
                 mp.peerReady = true; mp.connected = true; mp.hostId = id; mp.roomCode = id; mp.sessionId = id;
                 mpEls.room.value = id;
                 setMPStatus(`🟢 ${tr("room_created", "Room created")} · ${id}`);
                 updateMPPlayers();
             });
-            peer.on("connection", conn => setupConnection(conn));
+            peer.on("connection", conn => { if (mp.peer === peer) setupConnection(conn); else conn.close(); });
             peer.on("error", err => {
+                clearTimeout(openTimeout);
                 console.error("PeerJS host error", err);
                 setMPStatus("🔴 " + tr("room_error", "Room error") + ": " + (err.message || err.type || tr("unknown_error", "unknown error")));
             });
-            peer.on("disconnected", () => { mp.peerReady = false; mp.connected = false; setMPStatus("🟠 Signaling server disconnected"); try { peer.reconnect() } catch (_) { } });
-            peer.on("close", () => { mp.peerReady = false; mp.connected = false });
+            peer.on("disconnected", () => { if (mp.peer !== peer) return; mp.peerReady = false; mp.connected = false; setMPStatus("🟠 Signaling server disconnected · reconnecting..."); try { peer.reconnect(); } catch (_) { } });
+            peer.on("close", () => { clearTimeout(openTimeout); if (mp.peer === peer) { mp.peerReady = false; mp.connected = false; } });
         }
         function normalizeRoomCode(value) {
             let code = String(value || "").trim();
@@ -4499,19 +4520,35 @@ body.in-game-ui #inGameShadersButton{display:block}
             setMPStatus("🟡 " + tr("connecting_room", "Connecting to room..."));
             const peer = new Peer(undefined, PEER_CONFIG);
             mp.peer = peer;
+            let opened = false;
+            const openTimeout = setTimeout(() => {
+                if (opened || peer.destroyed) return;
+                setMPStatus("🔴 Could not reach the PeerJS signaling service. Check your network and try again.");
+                try { peer.destroy(); } catch (_) { }
+                if (mp.peer === peer) { mp.peer = null; mp.peerReady = false; mp.connected = false; }
+            }, 18000);
             peer.on("open", id => {
+                opened = true; clearTimeout(openTimeout);
+                if (mp.peer !== peer) return;
                 mp.sessionId = id;
-                const conn = peer.connect(roomId, { reliable: true });
                 setMPStatus("🟡 Signaling ready · connecting to host...");
-                setupConnection(conn);
+                try {
+                    const conn = peer.connect(roomId, { reliable: true, serialization: "json" });
+                    setupConnection(conn);
+                } catch (err) {
+                    console.error("PeerJS connect failed", err);
+                    setMPStatus("🔴 " + tr("join_error", "Join error") + ": " + (err.message || err));
+                }
             });
             peer.on("error", err => {
+                clearTimeout(openTimeout);
                 console.error("PeerJS guest error", err);
                 if (err.type === "peer-unavailable") setMPStatus("🔴 " + tr("room_not_found", "Room not found or host is offline."));
                 else setMPStatus("🔴 " + tr("join_error", "Join error") + ": " + (err.message || err.type || tr("unknown_error", "unknown error")));
+                if (!mp.connected) mp.peerReady = false;
             });
-            peer.on("disconnected", () => { mp.peerReady = false; mp.connected = false; setMPStatus("🟠 Signaling server disconnected"); try { peer.reconnect() } catch (_) { } });
-            peer.on("close", () => { mp.peerReady = false; mp.connected = false });
+            peer.on("disconnected", () => { if (mp.peer !== peer) return; mp.peerReady = false; mp.connected = false; setMPStatus("🟠 Signaling server disconnected · reconnecting..."); try { peer.reconnect(); } catch (_) { } });
+            peer.on("close", () => { clearTimeout(openTimeout); if (mp.peer === peer) { mp.peerReady = false; mp.connected = false; } });
         }
         function makeInvite() {
             if (!mp.roomCode) return "";
