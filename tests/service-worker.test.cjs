@@ -66,7 +66,7 @@ test("the launcher uses the original interactive Milky Way loading screen", () =
 
 test("missions and Neon Rift are included in the offline shell", () => {
   const source = read("sw.js");
-  assert.match(source, /CACHE_NAME = "voidforge-shell-v25"/);
+  assert.match(source, /CACHE_NAME = "voidforge-shell-v26"/);
   for (const asset of ["./missions.html", "./neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
     assert.ok(source.includes(`new URL("${asset}", self.registration.scope)`), `Missing offline mission asset: ${asset}`);
   }
@@ -184,4 +184,21 @@ test("the latest game registry survives cache write failures", async () => {
 
   assert.equal(response.status, 200);
   assert.equal(await response.text(), "fresh network response");
+});
+
+
+test("the galaxy intro limits rendering work and respects reduced motion", () => {
+  const index = read("index.html");
+  assert.match(index, /for\(let i=0;i<850;i\+\+\)/);
+  assert.match(index, /for\(let i=0;i<1900;i\+\+\)/);
+  assert.match(index, /prefers-reduced-motion: reduce/);
+  assert.match(index, /Date\.now\(\)-startedAt>12000/);
+  assert.match(index, /if\(document\.hidden\)/);
+});
+
+test("a failed shell asset does not abort service-worker installation", () => {
+  const source = read("sw.js");
+  assert.match(source, /Promise\.all\(SHELL\.map\(async url/);
+  assert.match(source, /Shell asset skipped during install/);
+  assert.match(source, /await self\.skipWaiting\(\)/);
 });
