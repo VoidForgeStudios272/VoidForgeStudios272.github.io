@@ -57,14 +57,16 @@ test("the launcher uses the lightweight branded loading screen", () => {
   const index = read("index.html");
   assert.match(index, /id="vfLoaderMark"/);
   assert.match(index, /id="vfLoaderTrack"/);
+  assert.match(index, /id="vfGalaxyCanvas"/);
+  assert.match(index, /requestAnimationFrame\(draw\)/);
   assert.match(index, /id="vfLoaderSkip"/);
-  assert.doesNotMatch(index, /id="vfGalaxyCanvas"/);
+  
   assert.match(index, /document\.readyState==="complete"/);
 });
 
 test("missions and Neon Rift are included in the offline shell", () => {
   const source = read("sw.js");
-  assert.match(source, /CACHE_NAME = "voidforge-shell-v23"/);
+  assert.match(source, /CACHE_NAME = "voidforge-shell-v24"/);
   for (const asset of ["./missions.html", "./neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
     assert.ok(source.includes(`new URL("${asset}", self.registration.scope)`), `Missing offline mission asset: ${asset}`);
   }
