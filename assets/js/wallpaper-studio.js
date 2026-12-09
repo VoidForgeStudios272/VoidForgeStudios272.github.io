@@ -2,7 +2,7 @@
 "use strict";
 const KEY="voidforge.wallpaperStudio.v1";
 const defaults={preset:"nebula",image:"",fit:"cover",position:"center",dim:28,blur:0,accent:"#8b5cf6",animated:false};
-const presets={nebula:"radial-gradient(ellipse at 75% 15%,#263d85 0%,#11162f 40%,#050610 82%)",aurora:"linear-gradient(135deg,#07152a,#102b46 34%,#30205b 68%,#090817)",midnight:"radial-gradient(ellipse at 75% 15%,#30205b,#10152f 36%,#050610 78%)",ocean:"radial-gradient(ellipse at 20% 85%,#075985,#10152f 42%,#050610 80%)"};
+const presets={nebula:"radial-gradient(ellipse at 75% 15%,#263d85 0%,#11162f 40%,#050610 82%)",aurora:"linear-gradient(135deg,#07152a,#102b46 34%,#30205b 68%,#090817)",midnight:"radial-gradient(ellipse at 75% 15%,#30205b,#10152f 36%,#050610 78%)",ocean:"radial-gradient(ellipse at 20% 85%,#075985,#10152f 42%,#050610 80%)",galaxy:"radial-gradient(ellipse at 50% 49%,rgba(255,235,190,.98) 0%,rgba(255,190,115,.62) 2.2%,rgba(111,126,220,.3) 6%,transparent 15%),radial-gradient(ellipse at 52% 50%,transparent 0%,rgba(83,104,190,.2) 24%,transparent 48%),radial-gradient(ellipse at 25% 35%,rgba(53,91,180,.34),transparent 38%),radial-gradient(ellipse at 76% 68%,rgba(175,68,142,.22),transparent 34%),radial-gradient(ellipse at 50% 50%,#11172d 0%,#050711 68%,#020308 100%)"};
 const clampNumber=(value,min,max,fallback)=>{if(value===null||value===undefined||value==="")return fallback;const number=Number(value);return Number.isFinite(number)?Math.min(max,Math.max(min,number)):fallback};
 const normalizeState=value=>{
 const saved=value&&typeof value==="object"&&!Array.isArray(value)?value:{};
@@ -34,6 +34,7 @@ root.style.setProperty("--vf-wallpaper-position",state.position);
 root.style.setProperty("--vf-wallpaper-accent",state.accent);
 document.body.classList.add("vf-wallpaper-enabled");
 document.body.classList.toggle("vf-wallpaper-animated",state.animated);
+document.body.classList.toggle("vf-wallpaper-galaxy",!state.image&&state.preset==="galaxy");
 if(activePreview){
 activePreview.style.setProperty("--vf-preview-image",wallpaper);
 activePreview.style.setProperty("--vf-preview-fit",state.fit);
@@ -46,6 +47,16 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const field=(title,desc,control)=>{const row=el("div","vf-wallpaper-row"),copy=el("div","vf-wallpaper-copy");copy.append(el("strong","",title));if(desc)copy.append(el("small","",desc));row.append(copy,control);return row};
 const button=(label,cls,fn)=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
 function drawPresetBackground(ctx,width,height){
+if(state.preset==="galaxy"){
+const base=ctx.createRadialGradient(width*.5,height*.49,0,width*.5,height*.49,Math.max(width,height)*.78);
+base.addColorStop(0,"#20213b");base.addColorStop(.42,"#11172d");base.addColorStop(1,"#020308");ctx.fillStyle=base;ctx.fillRect(0,0,width,height);
+ctx.save();ctx.translate(width*.5,height*.49);ctx.rotate(-.16);ctx.scale(1,.34);
+for(let arm=0;arm<4;arm++){ctx.save();ctx.rotate(arm*Math.PI/2);ctx.beginPath();for(let i=0;i<=260;i++){const t=i/260,r=width*(.025+t*.48),a=t*Math.PI*2.7;const x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=arm%2?"rgba(111,157,255,.12)":"rgba(231,126,190,.11)";ctx.lineWidth=Math.max(8,width*.012);ctx.shadowBlur=28;ctx.shadowColor=arm%2?"#719dff":"#e77ebe";ctx.stroke();ctx.restore()}
+ctx.restore();
+const core=ctx.createRadialGradient(width*.5,height*.49,0,width*.5,height*.49,width*.18);core.addColorStop(0,"rgba(255,250,226,.95)");core.addColorStop(.08,"rgba(255,207,137,.62)");core.addColorStop(.32,"rgba(125,145,235,.16)");core.addColorStop(1,"rgba(2,3,8,0)");ctx.fillStyle=core;ctx.fillRect(0,0,width,height);
+for(let i=0;i<1250;i++){const x=(i*7919+37)%width,y=(i*3571+83)%height,a=.16+(i%9)*.055,size=i%23===0?2.1:1;ctx.fillStyle="rgba(226,235,255,"+a+")";ctx.fillRect(x,y,size,size)}
+return;
+}
 const palettes={
 nebula:{x:.75,y:.15,stops:[[0,"#263d85"],[.4,"#11162f"],[1,"#050610"]]},
 midnight:{x:.75,y:.15,stops:[[0,"#30205b"],[.36,"#10152f"],[1,"#050610"]]},
@@ -153,7 +164,7 @@ const panel=el("section","studio-settings-group vf-wallpaper-panel");panel.id="v
 const head=el("div","studio-settings-heading");head.append(el("h2","","Personalization & Wallpapers"),el("p","","Make the VoidForge launcher yours. Changes are saved on this device and apply immediately."));panel.append(head);
 const preview=el("div","vf-wallpaper-preview");preview.setAttribute("aria-label","Wallpaper preview");activePreview=preview;preview.append(el("span","vf-preview-label","LIVE PREVIEW"));
 const grid=el("div","vf-wallpaper-grid");
-[["nebula","Void Nebula"],["aurora","Aurora Glass"],["midnight","Midnight"],["ocean","Deep Ocean"]].forEach(([id,label])=>{const card=button("","vf-wallpaper-choice",()=>{state.image="";state.preset=id;save();apply();renderAgain()});card.dataset.preset=id;const thumb=el("span","vf-wallpaper-thumb");thumb.dataset.preset=id;card.append(thumb,el("strong","",label),el("small","","Built-in gradient preset"));grid.append(card)});
+[["nebula","Void Nebula"],["aurora","Aurora Glass"],["midnight","Midnight"],["ocean","Deep Ocean"],["galaxy","Milky Way Galaxy"]].forEach(([id,label])=>{const card=button("","vf-wallpaper-choice",()=>{state.image="";state.preset=id;save();apply();renderAgain()});card.dataset.preset=id;const thumb=el("span","vf-wallpaper-thumb");thumb.dataset.preset=id;card.append(thumb,el("strong","",label),el("small","","Built-in gradient preset"));grid.append(card)});
 panel.append(preview,el("h3","vf-wallpaper-subtitle","Wallpaper gallery"),grid);
 const upload=document.createElement("input");upload.className="vf-wallpaper-file";upload.type="file";upload.accept="image/png,image/jpeg,image/webp";upload.id="vfWallpaperUpload";
 const uploadLabel=el("label","vf-wallpaper-upload","＋ Upload PNG / JPG / WEBP");uploadLabel.htmlFor=upload.id;
