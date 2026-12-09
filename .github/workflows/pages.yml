@@ -102,6 +102,25 @@ jobs:
               const artifact = response.data.artifacts.find(item => item.name === expectedName);
               if (artifact) {
                 core.info(`Found ${expectedName} artifact (ID ${artifact.id}, ${artifact.size_in_bytes} bytes).`);
+                // The upload API can report the artifact before the Pages
+                // deployment service can read its metadata. Allow that
+                // service-side index to settle before deploy-pages queries it.
+                core.info("Waiting 15 seconds for Pages artifact metadata to propagate.");
+                await new Promise(resolve => setTimeout(resolve, 15000));
+                const confirmation = await github.rest.actions.listWorkflowRunArtifacts({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  run_id: context.runId,
+                  per_page: 100
+                });
+                const stillAvailable = confirmation.data.artifacts.find(item =>
+                  item.name === expectedName && item.id === artifact.id
+                );
+                if (!stillAvailable) {
+                  core.setFailed("The Pages artifact disappeared before deployment.");
+                } else {
+                  core.info(`Confirmed ${expectedName} artifact ${artifact.id} after propagation delay.`);
+                }
                 return;
               }
               core.info(`Attempt ${attempt}/10: Pages artifact is not visible yet; waiting 3 seconds.`);
