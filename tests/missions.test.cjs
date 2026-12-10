@@ -32,7 +32,7 @@ test("mission dates use local calendar boundaries, including Berlin midnight and
 
 test("mission and game pages load the shared calendar helper", () => {
   assert.match(read("missions.html"), /src="assets\/js\/mission-calendar\.js"/);
-  assert.match(read("neon-rift/index.html"), /src="\.\.\/assets\/js\/mission-calendar\.js"/);
+  assert.match(read("games/neon-rift/index.html"), /src="\.\.\/assets\/js\/mission-calendar\.js"/);
 });
 
 test("daily and weekly claim state rolls over while the Missions page remains open", () => {
@@ -42,7 +42,7 @@ test("daily and weekly claim state rolls over while the Missions page remains op
 });
 
 test("Neon Rift only spawns one boss per fifth wave and reports this run's clears", () => {
-  const html = read("neon-rift/index.html");
+  const html = read("games/neon-rift/index.html");
   assert.match(html, /function shouldSpawnBoss\(currentWave,lastBossWave\)\{return currentWave%5===0&&lastBossWave!==currentWave\}/);
   assert.match(html, /if\(shouldSpawnBoss\(wave,bossWave\)\)\{addEnemy\(true\);bossWave=wave\}/);
   assert.doesNotMatch(html, /bossSpawned/);
