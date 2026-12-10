@@ -410,6 +410,29 @@
     section.appendChild(panel);
   }
 
+  function setStartupRewardStatus(message, kind = "info") {
+    let banner = document.getElementById("vfStartupRewardStatus");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "vfStartupRewardStatus";
+      banner.setAttribute("role", "status");
+      banner.setAttribute("aria-live", "polite");
+      Object.assign(banner.style, {
+        position: "fixed", left: "50%", top: "max(16px, env(safe-area-inset-top))",
+        transform: "translateX(-50%)", zIndex: "2147483647", width: "min(92vw, 520px)",
+        padding: "14px 18px", borderRadius: "14px", color: "#fff",
+        background: "rgba(12, 16, 30, .96)", border: "1px solid rgba(148,163,184,.35)",
+        boxShadow: "0 16px 48px rgba(0,0,0,.4)", font: "600 14px/1.45 system-ui,sans-serif",
+        textAlign: "center"
+      });
+      document.body.appendChild(banner);
+    }
+    banner.textContent = message;
+    banner.style.borderColor = kind === "error" ? "#fb7185" : kind === "success" ? "#34d399" : "rgba(148,163,184,.35)";
+    banner.style.background = kind === "error" ? "rgba(69,10,10,.97)" : kind === "success" ? "rgba(6,45,34,.97)" : "rgba(12,16,30,.96)";
+    if (kind === "success") window.setTimeout(() => banner.remove(), 9000);
+  }
+
   // Claim a one-time, administrator-issued reward link before the launcher loads.
   // URL values are only hints: Firestore verifies the actual reward and prevents reuse.
   async function claimStartupRewardLink() {
@@ -418,11 +441,14 @@
     const requestedTitle = params.get("title");
     const code = params.get("rewardCode");
     if (!requestedCoins && !requestedTitle && !code) return false;
+    setStartupRewardStatus("Reward link detected. Connecting securely…");
     if (!code) {
+      setStartupRewardStatus("This link has no secure claim code. Generate a fresh link in Admin → Players & rewards.", "error");
       showToast("This reward link is missing its secure claim code.");
       return false;
     }
     if (code.length < 24 || code.length > 128 || !/^[a-zA-Z0-9_-]+$/.test(code)) {
+      setStartupRewardStatus("This reward link is invalid. Generate a fresh link in the Admin Panel.", "error");
       showToast("This reward link is invalid.");
       return false;
     }
@@ -482,6 +508,7 @@
     cleanUrl.searchParams.delete("title");
     cleanUrl.searchParams.delete("rewardCode");
     history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.hash);
+    setStartupRewardStatus("Reward claimed successfully: " + result.coins.toLocaleString() + " coins and " + result.titles.length + " title(s)!", "success");
     showToast("Reward claimed: " + result.coins.toLocaleString() + " coins and " + result.titles.length + " title(s)!");
     return true;
   }
@@ -4197,17 +4224,21 @@
     renderView("library");
 
     // Establish the stable anonymous player identity and pull any admin-granted rewards.
+    const rewardParamsPresent = ["rewards", "title", "rewardCode"].some(key => new URLSearchParams(window.location.search).has(key));
+    if (rewardParamsPresent) setStartupRewardStatus("Reward link detected. Signing in and verifying your reward…");
     ensureFirebaseChat().then(async () => {
       try {
         const claimed = await claimStartupRewardLink();
         if (!claimed) await syncPlayerRewards(false);
       } catch (error) {
         console.warn("[VoidForge Rewards] Startup reward claim failed:", error);
+        if (rewardParamsPresent) setStartupRewardStatus("Reward could not be claimed: " + (error.message || "Unknown error") + ". Check Firebase rules and try a newly generated link.", "error");
         showToast(error.message || "Could not claim this reward link.");
         await syncPlayerRewards(false).catch(() => {});
       }
     }).catch(error => {
       console.warn("[VoidForge Rewards] Initial sync unavailable:", error);
+      if (rewardParamsPresent) setStartupRewardStatus("Could not connect to Firebase: " + (error.message || "Unknown error") + ". Check anonymous sign-in and Firebase configuration.", "error");
     });
 
     await loadGames();
