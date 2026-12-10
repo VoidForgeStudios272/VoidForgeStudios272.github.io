@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const root = 'among-us/frontend';
+const root = 'games/among-us/frontend';
 
 async function replace(path, pairs) {
   const file = root + '/' + path;
