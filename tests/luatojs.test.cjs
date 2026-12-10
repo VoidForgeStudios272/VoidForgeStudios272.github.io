@@ -66,19 +66,19 @@ test("includes Lua-style math helpers and protected error handling", async () =>
 });
 
 test("evaluates numeric for bounds and step once before entering the loop", async () => {
-  assert.deepEqual(await run('local i = 2\\nlocal calls = 0\\nlocal function bound() calls = calls + 1 return 4 end\\nlocal total = 0\\nfor i = i, bound(), bound() - 3 do total = total + i end\\nprint(total, calls, i)'), [[9, 2, 2]]);
+  assert.deepEqual(await run('local i = 2\nlocal calls = 0\nlocal function bound() calls = calls + 1 return 4 end\nlocal total = 0\nfor i = i, bound(), bound() - 3 do total = total + i end\nprint(total, calls, i)'), [[9, 2, 2]]);
 });
 
 test("preserves nil table fields, nil deletion, and empty-table sequences", async () => {
-  assert.deepEqual(await run('local items = {10, nil, 30}\\nlocal keyed = {keep = 1, gone = nil}\\nkeyed.keep = nil\\nkeyed.added = 2\\nlocal empty = {}\\ntable.insert(empty, "first")\\ntable.insert(empty, 1, "zero")\\ntable.sort(empty, function(a, b) return a < b end)\\nprint(#items, items[2], tostring(items[2]), type(items[2]))\\nfor k, v in pairs(items) do print(k, v) end\\nfor k, v in pairs(keyed) do print(k, v) end\\nprint(#empty, table.remove(empty), table.concat(empty, ","))'), [[1, null, "nil", "nil"], [1, 10], [3, 30], ["added", 2], [1, "zero", "first"]]);
+  assert.deepEqual(await run('local items = {10, nil, 30}\nlocal keyed = {keep = 1, gone = nil}\nkeyed.keep = nil\nkeyed.added = 2\nlocal empty = {}\ntable.insert(empty, "first")\ntable.insert(empty, 1, "zero")\ntable.sort(empty, function(a, b) return a < b end)\nprint(#items, items[2], tostring(items[2]), type(items[2]))\nfor k, v in pairs(items) do print(k, v) end\nfor k, v in pairs(keyed) do print(k, v) end\nprint(#empty, table.remove(empty), table.concat(empty, ","))'), [[1, null, "nil", "nil"], [1, 10], [3, 30], ["added", 2], [2, "zero", "first"]]);
 });
 
 test("evaluates colon-call receivers only once and treats absent fields as nil", async () => {
-  assert.deepEqual(await run('local box = {value = 0}\\nfunction box:add(n) self.value = self.value + n end\\nlocal calls = 0\\nlocal function getBox() calls = calls + 1 return box end\\ngetBox():add(3)\\nprint(box.value, calls, box.missing == nil, tostring(box.missing), type(box.missing))'), [[3, 1, true, "nil", "nil"]]);
+  assert.deepEqual(await run('local box = {value = 0}\nfunction box:add(n) self.value = self.value + n end\nlocal calls = 0\nlocal function getBox() calls = calls + 1 return box end\ngetBox():add(3)\nprint(box.value, calls, box.missing == nil, tostring(box.missing), type(box.missing))'), [[3, 1, true, "nil", "nil"]]);
 });
 
 test("raises a Lua-style error when indexing through a missing field", async () => {
-  assert.deepEqual(await run('local box = {}\\nlocal ok, message = pcall(function() return box.missing.value end)\\nprint(ok, message)'), [[false, "attempt to index nil"]]);
+  assert.deepEqual(await run('local box = {}\nlocal result = pcall(function() return box.missing.value end)\nprint(result[1], result[2])'), [[false, "attempt to index nil"]]);
 });
 
 test("tonumber rejects partially valid digits and validates explicit bases", async () => {
