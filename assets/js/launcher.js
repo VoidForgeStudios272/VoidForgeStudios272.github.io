@@ -450,7 +450,8 @@
       } else if (coins !== 0) {
         throw new Error("The URL is missing its coin reward amount.");
       }
-      if (requestedTitle && !titleIds.includes(requestedTitle)) {
+      const titleNames = Array.isArray(reward.titleNames) ? reward.titleNames : [];
+      if (requestedTitle && !titleIds.includes(requestedTitle) && !titleNames.includes(requestedTitle)) {
         throw new Error("The URL title does not match this reward code.");
       }
       if (!requestedTitle && titleIds.length) {
