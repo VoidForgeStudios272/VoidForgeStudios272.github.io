@@ -1,0 +1,27 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const source = fs.readFileSync(
+  path.resolve(__dirname, "../multiplayer-snake/server.js"),
+  "utf8"
+);
+
+test("multiplayer Snake runs on a bounded fixed-rate server loop", () => {
+  assert.match(source, /1000 \/ CONFIG\.TICK_RATE/);
+  assert.match(source, /let gameLoopTimer = null/);
+  assert.match(source, /clearTimeout\(gameLoopTimer\)/);
+  assert.doesNotMatch(source, /setImmediate\(gameLoop\)/);
+});
+
+test("multiplayer Snake limits incoming input traffic and payload size", () => {
+  assert.match(source, /maxHttpBufferSize: 16 \* 1024/);
+  assert.match(source, /now - snake\.lastInputAt < 30/);
+  assert.match(source, /snake\.queueDirection\(payload\.direction\)/);
+});
+
+test("multiplayer Snake server does not expose its project directory as static files", () => {
+  assert.doesNotMatch(source, /express\.static\(__dirname\)/);
+  assert.match(source, /VoidForge Snake Arena server is online/);
+});
