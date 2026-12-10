@@ -32,3 +32,17 @@ for (const game of ["asteroids", "invaders"]) {
     assert.match(html, /visibilitychange/);
   });
 }
+
+test("Tile Shift pauses its elapsed-time clock while hidden", () => {
+  const html = read("tile-shift/index.html");
+  assert.match(html, /function startTimer\(\)/);
+  assert.match(html, /visibilitychange/);
+  assert.match(html, /else if\(started&&!solved\(\)\)startTimer\(\)/);
+});
+
+test("Reaction Rush cancels active countdowns when hidden", () => {
+  const html = read("reaction-rush/index.html");
+  assert.match(html, /visibilitychange/);
+  assert.match(html, /clearTimeout\(timeout\)/);
+  assert.match(html, /phase='idle'/);
+});
