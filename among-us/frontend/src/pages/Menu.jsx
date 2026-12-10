@@ -53,8 +53,9 @@ export function Menu({onJoinGame}) {
       onJoinGame({roomId: data.roomId, playerId, isHost: data.room.host.id === playerId});
     };
 
-    const onPlayerRegistered = () => {
+    const onPlayerRegistered = (data) => {
       console.log('Player registered');
+      if (data?.playerId) sessionStorage.setItem('playerId', String(data.playerId));
       isRegisteredRef.current = true;
       setIsRegistered(true);
     };
