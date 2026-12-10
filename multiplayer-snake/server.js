@@ -1041,12 +1041,15 @@ httpServer.listen(PORT, () => {
 
 gameLoop();
 
-process.on("SIGINT", () => {
-  console.log("\nShutting down server...");
+let shuttingDown = false;
+function shutdownServer(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log("\nShutting down server (" + signal + ")...");
   if (gameLoopTimer) clearTimeout(gameLoopTimer);
   io.close(() => {
-    httpServer.close(() => {
-      process.exit(0);
-    });
+    httpServer.close(() => process.exit(0));
   });
-});
+}
+process.on("SIGINT", () => shutdownServer("SIGINT"));
+process.on("SIGTERM", () => shutdownServer("SIGTERM"));
