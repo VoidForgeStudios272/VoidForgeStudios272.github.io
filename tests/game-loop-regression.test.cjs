@@ -30,6 +30,7 @@ test("VoidForge animation bridge returns cancellable IDs and pauses hidden tabs"
   const bridge = read("assets/js/game-settings.js");
   assert.match(bridge, /const gameFrames = new Map\(\)/);
   assert.match(bridge, /return id;/);
+  assert.match(bridge, /callback\.call\(window, timestamp\)/);
   assert.match(bridge, /window\.cancelAnimationFrame = id =>/);
   assert.match(bridge, /document\.hidden \|\| \(current\.pauseOnBlur/);
   assert.match(bridge, /nativeCancelRAF\(gameFrames\.get\(id\)\)/);
