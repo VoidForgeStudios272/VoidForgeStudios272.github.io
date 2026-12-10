@@ -3,6 +3,7 @@ import {PlayersManager} from "./players.manager.js";
 /**
  * @type {{[key: string]: import('../types/room.type.js').GameRoom}}
  */
+const meetingTimeouts = new Map();
 const rooms = {"1" : {id: "1", started: false, imposter: null, host: {id: "host1", name: "Host One", roomId: "1", state: {x: 0, y: 0, d: 'left'}, color: "red", isImposter: false, isAlive: true}, players: {}, currentMeeting: null}};
 
 export const RoomsManager = {
@@ -27,6 +28,9 @@ export const RoomsManager = {
                 delete rooms[roomId].players[player.id];
                 const remainingPlayers = Object.values(rooms[roomId].players);
                 if (remainingPlayers.length < 1) {
+                    const timeout = meetingTimeouts.get(roomId);
+                    if (timeout) clearTimeout(timeout);
+                    meetingTimeouts.delete(roomId);
                     delete rooms[roomId];
                     return {deleted: true};
                 }
@@ -45,28 +49,59 @@ export const RoomsManager = {
     },
     meetings: {
         create(roomId, callerId, endFunc) {
-          rooms[roomId].currentMeeting = {isActive: true, callerId, votes: {}, endTime: Date.now() + 10000};
-          this.endTimeout = setTimeout(() => {endFunc({ roomId })}, 1000*60);
-          // console.log("Meeting created in room:", roomId, rooms[roomId].currentMeeting, rooms[roomId]); // DEBUG LOG
+          const room = rooms[roomId];
+          if (!room || room.currentMeeting?.isActive) return null;
+          const caller = room.players[String(callerId)];
+          if (!caller || !caller.isAlive) return null;
+
+          const previousTimeout = meetingTimeouts.get(roomId);
+          if (previousTimeout) clearTimeout(previousTimeout);
+
+          const meeting = {
+            isActive: true,
+            callerId: String(callerId),
+            votes: {},
+            endTime: Date.now() + 60000
+          };
+          room.currentMeeting = meeting;
+
+          const timeout = setTimeout(() => {
+            meetingTimeouts.delete(roomId);
+            endFunc({ roomId });
+          }, 60000);
+          meetingTimeouts.set(roomId, timeout);
+          return meeting;
         },
         vote(roomId, callerId, votedForId) {
-            console.log("Vote received in room:", rooms[roomId], "from callerId:", callerId, "votedForId:", votedForId); // DEBUG LOG
-            if (!rooms[roomId] || !rooms[roomId].currentMeeting) return null;
-            rooms[roomId].currentMeeting.votes[callerId] = votedForId;
-            const alivePlayers = Object.values(rooms[roomId].players).filter(p => p.isAlive);
-            const votes = Object.values(rooms[roomId].currentMeeting.votes);
-            console.log("Alive players for voting check:", alivePlayers, alivePlayers.length, votes.length); // DEBUG LOG
-            return votes.length === alivePlayers.length;
+            const room = rooms[roomId];
+            const meeting = room?.currentMeeting;
+            if (!meeting?.isActive) return null;
+
+            const voterId = String(callerId || "");
+            const voter = room.players[voterId];
+            if (!voter || !voter.isAlive) return null;
+
+            let targetId = null;
+            if (votedForId !== null && votedForId !== undefined && votedForId !== "") {
+                targetId = String(votedForId);
+                const target = room.players[targetId];
+                if (!target || !target.isAlive) return null;
+            }
+
+            meeting.votes[voterId] = targetId;
+            const alivePlayers = Object.values(room.players).filter(player => player.isAlive);
+            return alivePlayers.length > 0 && alivePlayers.every(player =>
+                Object.prototype.hasOwnProperty.call(meeting.votes, player.id)
+            );
         },
         end(roomId) {
             if (!rooms[roomId] || !rooms[roomId].currentMeeting) return null;
             const meeting = rooms[roomId].currentMeeting;
             if (!meeting.isActive) return null;
 
-            if (this.endTimeout) {
-                clearTimeout(this.endTimeout);
-                this.endTimeout = null;
-            }
+            const timeout = meetingTimeouts.get(roomId);
+            if (timeout) clearTimeout(timeout);
+            meetingTimeouts.delete(roomId);
 
             meeting.isActive = false;
             const votes = meeting.votes || {};
