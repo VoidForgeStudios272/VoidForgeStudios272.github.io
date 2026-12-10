@@ -3907,7 +3907,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <script src="../assets/config/turn-config.js"></script>
+    <script src="../../assets/config/turn-config.js"></script>
     <script>
         "use strict";
         const THREE = window.THREE;
@@ -4005,7 +4005,7 @@ body.in-game-ui #inGameShadersButton{display:block}
         async function applyLanguage(language) {
             const code = ["en", "de", "fr", "es"].includes(language) ? language : "en";
             try {
-                const response = await fetch("../assets/lang/" + code + ".yml", { cache: "no-cache" });
+                const response = await fetch("../../assets/lang/" + code + ".yml", { cache: "no-cache" });
                 if (!response.ok) throw new Error("Language file unavailable");
                 const parsed = {};
                 for (const line of (await response.text()).split(/\r?\n/)) {
