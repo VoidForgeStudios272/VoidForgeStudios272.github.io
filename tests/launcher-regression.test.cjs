@@ -71,3 +71,23 @@ test("player vault rules accept the profile badge field used by Player Hub", () 
   assert.match(rules, /request\.resource\.data\.equippedBadge is string/);
   assert.match(rules, /request\.resource\.data\.equippedBadge\.size\(\) <= 80/);
 });
+
+
+test("launcher game cards do not show noisy availability badges", () => {
+  const launcher = read("assets/js/launcher.js");
+  assert.doesNotMatch(launcher, /"game-status"\s*,\s*status/);
+  assert.doesNotMatch(launcher, /const status\s*=\s*game\.status/);
+});
+
+test("new 3D games include their expected controls and objectives", () => {
+  const runner = read("games/skyline-sprint/index.html");
+  const cavern = read("games/crystal-caverns/index.html");
+
+  assert.match(runner, /data-move/);
+  assert.match(runner, /function project\(/);
+  assert.match(runner, /vf-skyline-best/);
+
+  assert.match(cavern, /data-key/);
+  assert.match(cavern, /collected===8/);
+  assert.match(cavern, /\[\[4,1\],\[6,2\],\[3,4\],\[7,5\],\[8,8\],\[10,9\],\[1,10\],\[9,12\]\]/);
+});
