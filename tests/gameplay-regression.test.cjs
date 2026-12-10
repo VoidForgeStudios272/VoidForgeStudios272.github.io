@@ -60,3 +60,20 @@ test("Among Us waits for a valid server role before starting the match", () => {
   assert.doesNotMatch(lobby, /removeAllListeners\('start-game'\)/);
   assert.doesNotMatch(lobby, /data\.isImposter = fetch/);
 });
+
+test("Among Us meeting timers are isolated by room and votes require living players", () => {
+  const manager = read("among-us/backend/src/managers/rooms.manager.js");
+  assert.match(manager, /const meetingTimeouts = new Map\(\)/);
+  assert.match(manager, /meetingTimeouts\.set\(roomId, timeout\)/);
+  assert.match(manager, /meetingTimeouts\.delete\(roomId\)/);
+  assert.match(manager, /if \(!voter \|\| !voter\.isAlive\) return null/);
+  assert.match(manager, /alivePlayers\.every\(player =>/);
+});
+
+test("Among Us kill events validate the imposter and server-side distance", () => {
+  const events = read("among-us/backend/src/events/gameEvents.js");
+  assert.match(events, /room\.imposter !== killerId/);
+  assert.match(events, /if \(!killer\?\.isAlive \|\| !target\?\.isAlive\) return/);
+  assert.match(events, /if \(distance > 60\) return/);
+  assert.match(events, /x: coordinates\[2\]/);
+});
