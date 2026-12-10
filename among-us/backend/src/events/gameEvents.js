@@ -39,33 +39,32 @@ export const registerGameEvents = (io, socket) => {
     }
 
     // ===== MEETING EVENTS ======
-    const meetingStart = (data) => {
-        console.log("Recieved meeting start");
-        RoomsManager.meetings.create(data.roomId, data.callerId, meetingEnd)
-        io.to(data.roomId).emit("meeting:started", data);
+    const meetingStart = (data = {}) => {
+        const meeting = RoomsManager.meetings.create(data.roomId, data.callerId, meetingEnd);
+        if (!meeting) return;
+        io.to(data.roomId).emit("meeting:started", { ...data, endTime: meeting.endTime });
     };
-    const meetingEnd =(data) => {
-        console.log("Recieved meeting end", data);
-        data.results = RoomsManager.meetings.end(data.roomId);
-        io.to(data.roomId).emit("meeting:ended", data);
-        // Check win condition after meeting
-        const roomId = data.roomId;
-        const win = RoomsManager.checkWin(roomId);
-        console.log("Win condition check after meeting:", win);
+    const meetingEnd = (data = {}) => {
+        const room = RoomsManager.fetchRoom(data.roomId);
+        const meeting = room?.currentMeeting;
+        if (!meeting?.isActive) return;
+        if (data.callerId && String(data.callerId) !== meeting.callerId &&
+            String(data.callerId) !== String(room.host?.id || "")) return;
+
+        const results = RoomsManager.meetings.end(data.roomId);
+        if (!results) return;
+        io.to(data.roomId).emit("meeting:ended", { ...data, results });
+
+        const win = RoomsManager.checkWin(data.roomId);
         if (win !== null) {
-            io.to(roomId).emit("game:ended", {roomId, isImposter: win});
+            io.to(data.roomId).emit("game:ended", { roomId: data.roomId, isImposter: win });
         }
     };
-    const meetingVote = (data) => {
-        console.log("Recieved meeting vote", data);
+    const meetingVote = (data = {}) => {
         const allVoted = RoomsManager.meetings.vote(data.roomId, data.callerId, data.votedForId);
+        if (allVoted === null) return;
         io.to(data.roomId).emit("meeting:voted", data);
-
-        if (allVoted) {
-            console.log('All players voted, ending meeting early');
-            meetingEnd({roomId: data.roomId});
-        }
-
+        if (allVoted) meetingEnd({ roomId: data.roomId });
     };
 
     // socket.on("player:join", playerJoin); looks useless for now as room:join already does the job
