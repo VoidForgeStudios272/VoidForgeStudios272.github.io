@@ -1,5 +1,5 @@
 {
   "firestore": {
-    "rules": "live-worlds/firestore.rules"
+    "rules": "games/live-worlds/firestore.rules"
   }
 }
