@@ -3898,6 +3898,7 @@ body.in-game-ui #inGameShadersButton{display:block}
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="../assets/config/turn-config.js"></script>
     <script>
         "use strict";
         const THREE = window.THREE;
@@ -4155,15 +4156,36 @@ body.in-game-ui #inGameShadersButton{display:block}
         /* =========================================================
            ADVANCED P2P MULTIPLAYER + CHAT + EMOTES + PLAYER MODELS
            ========================================================= */
-        // Explicit TLS PeerJS signaling endpoint; STUN assists direct NAT traversal.
+        // PeerJS signaling + ICE. TURN entries are loaded from turn-config.js.
+        // STUN is kept as the direct-connect path; TURN relays traffic when NAT/firewalls block P2P.
+        const STUN_ICE_SERVERS = [
+            { urls: "stun:stun.l.google.com:19302" },
+            { urls: "stun:stun1.l.google.com:19302" },
+            { urls: "stun:stun2.l.google.com:19302" },
+            { urls: "stun:global.stun.twilio.com:3478" }
+        ];
+        const TURN_ICE_SERVERS = (Array.isArray(window.VOIDFORGE_TURN_SERVERS) ? window.VOIDFORGE_TURN_SERVERS : [])
+            .filter(server => server && typeof server === "object")
+            .filter(server => {
+                const urls = Array.isArray(server.urls) ? server.urls : [server.urls];
+                return urls.some(url => typeof url === "string" && /^turns?:/i.test(url))
+                    && typeof server.username === "string" && server.username.length > 0
+                    && typeof server.credential === "string" && server.credential.length > 0;
+            })
+            .map(server => ({
+                urls: server.urls,
+                username: server.username,
+                credential: server.credential,
+                credentialType: server.credentialType === "oauth" ? "oauth" : "password"
+            }));
+        const HAS_TURN_RELAY = TURN_ICE_SERVERS.length > 0;
         const PEER_CONFIG = {
             host: "0.peerjs.com", port: 443, path: "/", secure: true, debug: 1,
-            config: { iceServers: [
-                { urls: "stun:stun.l.google.com:19302" },
-                { urls: "stun:stun1.l.google.com:19302" },
-                { urls: "stun:stun2.l.google.com:19302" },
-                { urls: "stun:global.stun.twilio.com:3478" }
-            ] }
+            config: {
+                iceServers: [...STUN_ICE_SERVERS, ...TURN_ICE_SERVERS],
+                iceTransportPolicy: "all",
+                bundlePolicy: "max-bundle"
+            }
         };
         const mp = {
             peer: null,
@@ -4415,7 +4437,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             let closedOnce = false;
             const connectionTimeout = setTimeout(() => {
                 if (opened || conn.open) return;
-                setMPStatus("🔴 Connection timed out. Check the room code, host availability, and network restrictions.");
+                setMPStatus(HAS_TURN_RELAY ? "🔴 Connection timed out. TURN relay is enabled; check the room code, host availability, and TURN service." : "🔴 Connection timed out. No TURN relay is configured; restrictive guest Wi-Fi networks may block direct P2P. Configure TURN in assets/config/turn-config.js.");
                 if (mp.connections.get(id) === conn) mp.connections.delete(id);
                 if (!mp.isHost) { mp.connected = false; mp.peerReady = false; }
                 try { conn.close() } catch (_) { }
