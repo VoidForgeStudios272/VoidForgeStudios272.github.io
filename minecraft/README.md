@@ -370,4 +370,4 @@ Blockcraft includes YAML language packs in `assets/lang/`:
 
 Choose a language from **Settings → Language**. The selection is saved locally and applies to menus, settings, world generation, account forms, multiplayer, chat, controls, shader options, loading messages, survival notifications, and item names. The language packs are cached for offline use.
 
-See [assets/lang/README.md](../assets/lang/README.md) for translation conventions and instructions for adding another language.
+See [assets/lang/README.md](../../assets/lang/README.md) for translation conventions and instructions for adding another language.
