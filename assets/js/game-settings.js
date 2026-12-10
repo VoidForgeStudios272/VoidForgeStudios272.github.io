@@ -47,11 +47,11 @@
         reportPerformance();
         return;
       }
-      gameFrames.delete(id);
       frameCount++;
       try {
         callback(timestamp);
       } finally {
+        gameFrames.delete(id);
         reportPerformance();
       }
     });
