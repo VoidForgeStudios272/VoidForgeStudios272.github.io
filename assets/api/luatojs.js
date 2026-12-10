@@ -1,5 +1,5 @@
 /**
- * VoidForge LuaToJS v1.1.0
+ * VoidForge LuaToJS v1.2.0
  * Dependency-free browser ES module for converting a practical Lua subset to JavaScript.
  * This is a transpiler, not a Lua VM. Inspect generated code before executing it.
  */
@@ -196,25 +196,25 @@ const LuaToJS = (() => {
     "  if (arr) { const a=[]; for (const [k,v] of entries) a[Number(k)-1]=v; return a; }",
     "  const o=Object.create(null); for (const [k,v] of entries) o[k]=v; return o;",
     "};",
-    "const __luaGet = (o,k) => o == null ? undefined : (Array.isArray(o) && Number.isInteger(Number(k)) ? o[Number(k)-1] : o[k]);",
-    "const __luaSet = (o,k,v) => { if(o==null)throw new TypeError('attempt to index nil');if(Array.isArray(o)&&Number.isInteger(Number(k)))o[Number(k)-1]=v;else o[k]=v;return v; };",
-    "const __luaLen = v => typeof v==='string'||Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.keys(v).length:0);",
+    "const __luaGet = (o,k) => o == null ? undefined : (Array.isArray(o) && Number.isInteger(Number(k)) && Number(k)>=1 ? o[Number(k)-1] : o[k]);",
+    "const __luaSet = (o,k,v) => { if(o==null)throw new TypeError('attempt to index nil');if(Array.isArray(o)&&Number.isInteger(Number(k))&&Number(k)>=1)o[Number(k)-1]=v;else o[k]=v;return v; };",
+    "const __luaLen = v => { if(typeof v==='string'||Array.isArray(v))return v.length; if(v&&typeof v==='object'){let n=0;while(Object.prototype.hasOwnProperty.call(v,n+1)&&v[n+1]!=null)n++;return n;}return 0; };",
     "const __luaPairs = o => o==null?[]:(Array.isArray(o)?o.map((v,i)=>[i+1,v]):Object.entries(o));",
-    "const __luaIpairs = o => Array.isArray(o)?o.map((v,i)=>[i+1,v]):[];",
+    "const __luaIpairs = o => { const out=[]; if(o==null)return out; for(let i=1;i<=__luaLen(o);i++){const v=Array.isArray(o)?o[i-1]:o[i];if(v==null)break;out.push([i,v]);}return out; };",
     "const print = (...a) => console.log(...a);",
     "const tostring = v => v===null?'nil':String(v);",
-    "const tonumber = v => { const n=Number(v); return Number.isNaN(n)?null:n; };",
+    "const tonumber = v => { if(v==null||typeof v==='boolean'||(typeof v==='string'&&!v.trim()))return null; const n=Number(v); return Number.isNaN(n)?null:n; };",
     "const type = v => v===null?'nil':Array.isArray(v)?'table':typeof v==='function'?'function':typeof v==='number'?'number':typeof v==='string'?'string':typeof v==='boolean'?'boolean':'table';",
     "const ipairs = __luaIpairs, pairs = __luaPairs, assert = (v,m='assertion failed!') => { if(!__luaTruthy(v)) throw new Error(m); return v; }, error = m => { throw new Error(String(m)); };",
     "const math = Math;",
-    "const string = {len:s=>String(s).length,lower:s=>String(s).toLowerCase(),upper:s=>String(s).toUpperCase(),sub:(s,a,b)=>String(s).slice(a-1,b)};",
-    "const table = {insert:(a,...x)=>x.length===1?a.push(x[0]):a.splice(x[0]-1,0,x[1]),remove:(a,p)=>a.splice((p||a.length)-1,1)[0],concat:(a,sep='',i=1,j=a.length)=>a.slice(i-1,j).join(sep)};"
+    "const string = {len:s=>String(s).length,lower:s=>String(s).toLowerCase(),upper:s=>String(s).toUpperCase(),sub:(s,a,b)=>{s=String(s);const n=s.length;let i=Number(a),j=b===undefined?-1:Number(b);i=i<0?n+i+1:i;j=j<0?n+j+1:j;i=Math.max(1,i);j=Math.min(n,j);return j<i?'':s.slice(i-1,j);},rep:(s,n,sep='')=>Array(Math.max(0,Math.trunc(n))).fill(String(s)).join(sep),reverse:s=>Array.from(String(s)).reverse().join('')};",
+    "const table = {insert:(a,...x)=>x.length===1?a.push(x[0]):a.splice(x[0]-1,0,x[1]),remove:(a,p)=>a.splice((p||__luaLen(a))-1,1)[0],concat:(a,sep='',i=1,j=__luaLen(a))=>a.slice(i-1,j).join(sep),pack:(...xs)=>{xs.n=xs.length;return xs},unpack:(a,i=1,j=__luaLen(a))=>a.slice(i-1,j)};",
   ].join("\n");
   function convert(source,options={}){
     const parser=new Parser(tokenize(source));const body=parser.block();
     return {code:(options.runtime===false?"":runtime)+"\n"+body+"\n",warnings:parser.warnings,features:["locals","functions","tables","conditionals","loops","expressions","calls"]};
   }
-  return Object.freeze({convert,transpile:(source,options)=>convert(source,options).code,tokenize,version:"1.1.0"});
+  return Object.freeze({convert,transpile:(source,options)=>convert(source,options).code,tokenize,version:"1.2.0"});
 })();
 if(typeof window!=="undefined")window.LuaToJS=LuaToJS;
 export {LuaToJS};
