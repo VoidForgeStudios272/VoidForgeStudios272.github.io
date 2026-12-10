@@ -20,7 +20,7 @@ console.log(result.code, result.warnings);
 - `LuaToJS.convert(source, options?)` returns `{ code, warnings, features }`.
 - `LuaToJS.transpile(source, options?)` returns generated JavaScript.
 - `LuaToJS.tokenize(source)` returns source tokens with line and column positions.
-- `LuaToJS.version` exposes the converter version (`1.2.0`).
+- `LuaToJS.version` exposes the converter version (`1.2.1`).
 - Pass `{ runtime: false }` to omit the compatibility prelude.
 
 ## Supported subset
