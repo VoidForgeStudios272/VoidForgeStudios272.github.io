@@ -1,4 +1,5 @@
 import {BaseGameScene} from './BaseGameScene.js';
+import { apiUrl } from '../../utils/urls.js';
 import {EventBus} from '../EventBus.js';
 
 /**
