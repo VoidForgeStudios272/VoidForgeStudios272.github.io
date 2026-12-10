@@ -1085,5 +1085,21 @@
       "Neon"
     ],
     "description": "Tap the Neon Core, buy powerful upgrades and build an automated energy empire. Progress saves on your device."
+  },
+  {
+    "id": "squid-game",
+    "name": "Squid Game 3D",
+    "subtitle": "Red Light · Green Light Survival",
+    "entry": "games/squid-game",
+    "version": "1.0.0",
+    "platform": "Browser · 3D · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "3D",
+      "Survival",
+      "Action",
+      "Squid Game"
+    ],
+    "description": "Enter the arena in a 3D Red Light, Green Light challenge. Run when the doll looks away, freeze when it turns, and reach the finish."
   }
 ]
