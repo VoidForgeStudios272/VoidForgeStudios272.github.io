@@ -76,7 +76,7 @@ The service worker is `sw.js`. It caches the launcher shell and caches successfu
 
 ## Legacy links
 
-Old top-level game entry URLs are kept as small redirect pages pointing to `/games/[game-id]/`. New links and registry entries should always use the `games/` path.
+Legacy top-level game URLs are routed through the root `404.html` fallback to `/games/[game-id]/`, including deep file paths where possible. New links and registry entries should always use the `games/` path.
 
 ## Change checklist
 
