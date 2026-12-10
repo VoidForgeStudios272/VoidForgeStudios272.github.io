@@ -17,7 +17,9 @@ const io = new Server(httpServer, {
   perMessageDeflate: true
 });
 
-app.use(express.static(__dirname));
+app.get("/", (_req, res) => {
+  res.status(200).send("VoidForge Snake Arena server is online.");
+});
 
 app.get("/health", (_req, res) => {
   res.json({
@@ -929,19 +931,18 @@ function performanceNow() {
 
 const game = new SnakeGame();
 
+let gameLoopTimer = null;
+
 function gameLoop() {
   const now = performanceNow();
-
   let dt = now - game.lastTick;
-
   game.lastTick = now;
 
-  // Avoid a huge catch-up spiral after process stalls.
+  // Bound catch-up work and keep the server close to its configured tick rate.
   dt = clamp(dt, 0, 100);
-
   game.step(dt);
 
-  setImmediate(gameLoop);
+  gameLoopTimer = setTimeout(gameLoop, 1000 / CONFIG.TICK_RATE);
 }
 
 io.on("connection", socket => {
@@ -1038,6 +1039,7 @@ gameLoop();
 
 process.on("SIGINT", () => {
   console.log("\nShutting down server...");
+  if (gameLoopTimer) clearTimeout(gameLoopTimer);
   io.close(() => {
     httpServer.close(() => {
       process.exit(0);
