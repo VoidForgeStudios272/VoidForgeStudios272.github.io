@@ -19,7 +19,7 @@ test("Pong has bounded match flow, responsive timing and pause controls", () => 
   const html = read("pong/index.html");
   assert.match(html, /scoreA>=7/);
   assert.match(html, /scoreB>=7/);
-  assert.match(html, /Math\.min\(\(time-last\|\|16\.67\)\/16\.67,2\)/);
+  assert.match(html, /Math\.min\(\(time-last\|\|16\.67\)\/16\.67,1\.5\)/);
   assert.match(html, /visibilitychange/);
   assert.match(html, /id="pause"/);
 });
