@@ -6,10 +6,13 @@ export const registerRoomEvents = (io, socket) => {
     /**
      * @param {{id: string, name: string, color: string}} data
      */
-    const playerRegister = (data) => {
-        console.log("Player register received:", data);
-        PlayersManager.createPlayer(data.id, data.name, data.color);
-        socket.emit('player:registered', {playerId: data.id});
+    const playerRegister = (data = {}) => {
+        const playerId = String(socket.id);
+        const name = String(data.name || "Player").trim().slice(0, 20) || "Player";
+        const color = String(data.color || "red").slice(0, 24);
+        PlayersManager.createPlayer(playerId, name, color);
+        socketToPlayerId.set(socket.id, playerId);
+        socket.emit('player:registered', { playerId });
     }
     const playerUnregister = (data) => {
         console.log("Player unregister received:", data);
@@ -22,7 +25,9 @@ export const registerRoomEvents = (io, socket) => {
      */
     const roomCreate = (data) => {
         console.log("Room create received:", data);
-        const player = PlayersManager.getPlayer(data.hostId);
+        const registeredId = socketToPlayerId.get(socket.id);
+        if (!registeredId || String(data.hostId || "") !== registeredId) return;
+        const player = PlayersManager.getPlayer(registeredId);
         if (!player) {
             console.error("Player not found for room creation:", data.hostId);
             return;
@@ -41,10 +46,13 @@ export const registerRoomEvents = (io, socket) => {
             return;
         }
 
-        // Track socket to player mapping for cleanup on unexpected disconnect
-        socketToPlayerId.set(socket.id, String(data.playerId));
+        const registeredId = socketToPlayerId.get(socket.id);
+        if (!registeredId || String(data.playerId) !== registeredId) {
+            socket.emit("room:join:error", {message: "Player identity does not match this connection."});
+            return;
+        }
 
-        let player = PlayersManager.getPlayer(data.playerId);
+        let player = PlayersManager.getPlayer(registeredId);
         if (!player) {
             socket.emit("room:join:error", {message: "Player not registered. Register first."});
             console.error("Player not found for room join:", data.playerId);
@@ -70,7 +78,9 @@ export const registerRoomEvents = (io, socket) => {
     }
     const roomLeave = (data) => {
         console.log("Room leave received:", data);
-        const player = PlayersManager.getPlayer(data.playerId);
+        const registeredId = socketToPlayerId.get(socket.id);
+        if (!registeredId || String(data.playerId || "") !== registeredId) return;
+        const player = PlayersManager.getPlayer(registeredId);
         if (!player) return;
 
         const roomId = player.roomId;
@@ -101,6 +111,11 @@ export const registerRoomEvents = (io, socket) => {
             socket.emit('game:notif', {message: "Room not found"});
             return;
         }
+        const requesterId = socketToPlayerId.get(socket.id);
+        if (!requesterId || requesterId !== room.host?.id || room.started) {
+            socket.emit('game:notif', {message: "Only the room host can start a game, and a started game cannot be restarted."});
+            return;
+        }
         console.log("Room data for game start:", room);
         if (Object.values(room.players).length <= 1) {
             console.error("Not enough players in room, cannot start game:", data.roomId);
@@ -110,9 +125,13 @@ export const registerRoomEvents = (io, socket) => {
         RoomsManager.startGame(data.roomId);
         io.to(data.roomId).emit("game:started", data);
     }
-    const sendMessage = (data) => {
-        console.log("Send message received:", data);
-        io.to(data.roomId).emit("room:message", {playerId: data.playerId, message: data.message});
+    const sendMessage = (data = {}) => {
+        const playerId = socketToPlayerId.get(socket.id);
+        const room = RoomsManager.fetchRoom(data.roomId);
+        if (!playerId || String(data.playerId || "") !== playerId || !room?.players[playerId]) return;
+        const message = String(data.message || "").trim().slice(0, 240);
+        if (!message) return;
+        io.to(data.roomId).emit("room:message", { playerId, message });
     }
     const disconnect = (reason) => {
         console.log("Socket disconnected. Reason:", reason);
