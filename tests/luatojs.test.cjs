@@ -44,6 +44,16 @@ test("reports useful syntax locations", async () => {
 });
 test("exposes a stable API and runtime-free mode", async () => {
   const LuaToJS = await loadLuaToJS();
-  assert.equal(LuaToJS.version, "1.1.0");
+  assert.equal(LuaToJS.version, "1.2.0");
   assert.ok(LuaToJS.convert("local x = 1", { runtime: false }).code.startsWith("\nlet x = 1;"));
+});
+
+test("handles negative string.sub indexes and rejects empty tonumber input", async () => {
+  assert.deepEqual(await run('print(string.sub("abcdef", -3, -1), tonumber(""), tonumber("12"))'), [["def", null, 12]]);
+});
+test("stops ipairs at the first nil sequence hole", async () => {
+  assert.deepEqual(await run('local items = {10, nil, 30}\nfor i, v in ipairs(items) do print(i, v) end'), []);
+});
+test("provides protected calls and table pack/unpack helpers", async () => {
+  assert.deepEqual(await run('local result = pcall(function() error("expected") end)\nprint(result[1])\nlocal values = table.pack("a", "b")\nprint(values.n, table.unpack(values, 1, 2))'), [[false], [2, "a", "b"]]);
 });
