@@ -30,7 +30,7 @@ jobs:
           cp -a /tmp/among-us-upstream/. games/among-us/
           rm -rf games/among-us/.git games/among-us/engine
           rm -f .gitmodules
-          cat > games/games/among-us/README.md <<'EOF'
+          cat > games/among-us/README.md <<'EOF'
           # VoidForge Among Us
 
           This folder contains a direct copy of the source files from arizkhalid/among-us-clone, integrated into VoidForge Studios. The upstream MIT LICENSE and original source files are retained.
@@ -50,7 +50,7 @@ jobs:
 
           Upstream project: https://github.com/arizkhalid/among-us-clone
           EOF
-          cat > games/games/among-us/INTEGRATION-STATUS.md <<'EOF'
+          cat > games/among-us/INTEGRATION-STATUS.md <<'EOF'
           # Integration status
 
           All upstream repository files are copied directly into this directory. No Git submodule is used. See LICENSE and README.md for attribution and setup instructions.
