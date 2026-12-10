@@ -36,24 +36,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: among-us/frontend/package-lock.json
+          cache-dependency-path: games/among-us/frontend/package-lock.json
 
       - name: Prepare local Among Us assets and VoidForge paths
-        run: node among-us/prepare-upstream.mjs
+        run: node games/among-us/prepare-upstream.mjs
 
       - name: Install Among Us frontend dependencies
-        run: npm ci --prefix among-us/frontend
+        run: npm ci --prefix games/among-us/frontend
 
       - name: Build Among Us frontend
-        run: npm run build --prefix among-us/frontend
+        run: npm run build --prefix games/among-us/frontend
 
       - name: Assemble complete VoidForge site
         run: |
           mkdir site
-          rsync -a --exclude='.git' --exclude='site' --exclude='among-us/prepare-upstream.mjs' --exclude='among-us/INTEGRATION-STATUS.md' ./ site/
-          rm -rf site/among-us
-          mkdir -p site/among-us
-          cp -a among-us/frontend/dist/. site/among-us/
+          rsync -a --exclude='.git' --exclude='site' --exclude='games/among-us/prepare-upstream.mjs' --exclude='games/among-us/INTEGRATION-STATUS.md' ./ site/
+          rm -rf site/games/among-us
+          mkdir -p site/games/among-us
+          cp -a games/among-us/frontend/dist/. site/games/among-us/
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
