@@ -53,4 +53,5 @@ test("Minesweeper protects the first revealed cell and clamps board settings", (
   assert.match(html, /if\(firstMove\)/);
   assert.match(html, /mines\.delete\(i\)/);
   assert.match(html, /Math\.max\(5,Math\.min\(18/);
+  assert.match(html, /Math\.floor\(gridSize\*gridSize\*\.4\)/);
 });
