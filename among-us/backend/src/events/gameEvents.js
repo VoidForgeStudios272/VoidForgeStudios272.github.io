@@ -24,18 +24,38 @@ export const registerGameEvents = (io, socket) => {
     const playerAnim = (data) => {
         io.to(data.roomId).emit("player:animation", data);
     }
-    const playerKill = (data) => {
-        console.log("Player kill received:", data);
-        const roomId = data.roomId;
+    const playerKill = (data = {}) => {
+        const roomId = String(data.roomId || "");
+        const killerId = String(data.killerId || "");
+        const targetId = String(data.playerId || "");
         const room = RoomsManager.fetchRoom(roomId);
-        if (room && room.players[data.playerId]) {
-            room.players[data.playerId].isAlive = false;
-        }
-        io.to(data.roomId).emit("player:killed", data);
+        if (!room?.started || !killerId || !targetId || killerId === targetId) return;
+        if (room.imposter !== killerId) return;
+
+        const killer = room.players[killerId];
+        const target = room.players[targetId];
+        if (!killer?.isAlive || !target?.isAlive) return;
+
+        const killerState = killer.state || {};
+        const targetState = target.state || {};
+        const coordinates = [killerState.x, killerState.y, targetState.x, targetState.y].map(Number);
+        if (!coordinates.every(Number.isFinite)) return;
+        const distance = Math.hypot(coordinates[0] - coordinates[2], coordinates[1] - coordinates[3]);
+        if (distance > 60) return;
+
+        target.isAlive = false;
+        const killEvent = {
+            roomId,
+            playerId: targetId,
+            killerId,
+            x: coordinates[2],
+            y: coordinates[3],
+            color: target.color
+        };
+        io.to(roomId).emit("player:killed", killEvent);
+
         const win = RoomsManager.checkWin(roomId);
-        if (!(win === null)) {
-            io.to(roomId).emit("game:ended", {roomId, isImposter: win});
-        }
+        if (win !== null) io.to(roomId).emit("game:ended", { roomId, isImposter: win });
     }
 
     // ===== MEETING EVENTS ======
