@@ -29,7 +29,9 @@ Local and global assignments, functions and method definitions/calls, tables and
 
 The compatibility prelude includes basic helpers for Lua truthiness, tables, pairs/ipairs, print, type, tostring, tonumber, assert, error, and small math/string/table surfaces.
 
-The compatibility prelude also includes improved negative-index handling for `string.sub`, stricter `tonumber` parsing, Lua-style positive integer table indexing, sequence-aware table length, `table.pack`/`table.unpack`, `pcall`, `xpcall`, `select`, `next`, `rawget`, `rawset`, and additional string helpers. This remains a practical subset rather than a full Lua runtime.\n\n## Limitations and safety
+The compatibility prelude also includes improved negative-index handling for `string.sub`, stricter `tonumber` parsing, Lua-style positive integer table indexing, sequence-aware table length, `table.pack`/`table.unpack`, `pcall`, `xpcall`, `select`, `next`, `rawget`, `rawset`, and additional string helpers. This remains a practical subset rather than a full Lua runtime.
+
+## Limitations and safety
 
 This is not a complete Lua implementation. Coroutines, metatables, the complete Lua standard library, full multiple-return semantics, and exact Lua table/metamethod behavior are not implemented. Review generated JavaScript before using it. Never execute untrusted generated code with elevated privileges.
 
