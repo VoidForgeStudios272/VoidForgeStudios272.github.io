@@ -38,7 +38,7 @@ doll.position.set(0,0,-69);scene.add(doll);
 // player
 player=new THREE.Group();const suit=mat('#20a879'),dark=mat('#16252a'),face=mat('#c58d6b');
 const torso=new THREE.Mesh(new THREE.BoxGeometry(.9,1.2,.55),suit);torso.position.y=1.35;player.add(torso);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),face);head.position.y=2.18;player.add(head);
+const playerHead=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),face);playerHead.position.y=2.18;player.add(playerHead);
 for(let x of [-.25,.25]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.27,.8,.3),dark);leg.position.set(x,.45,0);player.add(leg)}
 player.position.set(0,0,5);scene.add(player);
 for(let i=0;i<8;i++){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.7,1.7,.45),mat('#e95c75'));b.position.y=.9;g.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),skin);h.position.y=2;g.add(h);g.position.set((i%2?1:-1)*12,0,-8-i*8);scene.add(g)}
