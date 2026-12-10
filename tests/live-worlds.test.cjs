@@ -8,12 +8,12 @@ const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 test("Live Worlds points to a dedicated Firebase rules file and project", () => {
   const config = JSON.parse(read("firebase.live-worlds.json"));
-  assert.equal(config.firestore.rules, "live-worlds/firestore.rules");
+  assert.equal(config.firestore.rules, "games/live-worlds/firestore.rules");
   assert.match(read("assets/config/live-worlds-firebase-config.js"), /projectId:\s*"liveworlds-73cf6"/);
 });
 
 test("Live Worlds signaling rules require authenticated room participants", () => {
-  const rules = read("live-worlds/firestore.rules");
+  const rules = read("games/live-worlds/firestore.rules");
   assert.match(rules, /match \/liveWorldRooms\/\{roomId\}/);
   assert.match(rules, /allow list: if false/);
   assert.match(rules, /allow create: if isHost\(roomId\) && validCandidate\(\)/);
@@ -22,8 +22,8 @@ test("Live Worlds signaling rules require authenticated room participants", () =
 });
 
 test("Live Worlds uses stronger room codes and buffers ICE candidates until signaling docs exist", () => {
-  const game = read("live-worlds/live-worlds.js");
-  const page = read("live-worlds/index.html");
+  const game = read("games/live-worlds/live-worlds.js");
+  const page = read("games/live-worlds/index.html");
   assert.match(game, /crypto\.getRandomValues/);
   assert.match(game, /roomId=createRoomCode\(\)/);
   assert.match(game, /roomReady/);
@@ -36,7 +36,7 @@ test("Live Worlds uses stronger room codes and buffers ICE candidates until sign
 
 
 test("Live Worlds rejects malformed remote player state and bounds chat history", () => {
-  const game = read("live-worlds/live-worlds.js");
+  const game = read("games/live-worlds/live-worlds.js");
   assert.match(game, /Number\.isFinite\(p\.x\)/);
   assert.match(game, /Math\.abs\(p\.x\)<=42/);
   assert.match(game, /while\(ui\.feed\.children\.length>100\)/);
@@ -44,7 +44,7 @@ test("Live Worlds rejects malformed remote player state and bounds chat history"
 });
 
 test("Live Worlds prevents duplicate room actions and cleans up failed connections", () => {
-  const game = read("live-worlds/live-worlds.js");
+  const game = read("games/live-worlds/live-worlds.js");
   assert.match(game, /if\(connectionBusy\)return/);
   assert.match(game, /await leaveGame\(\)/);
   assert.match(game, /const oldPeer=peer,oldRoom=roomRef/);
