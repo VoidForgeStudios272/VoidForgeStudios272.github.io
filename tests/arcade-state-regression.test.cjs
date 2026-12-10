@@ -23,7 +23,7 @@ test("Orbit Dodge cancels old animation loops and handles blocked storage", () =
 
 for (const game of ["asteroids", "invaders"]) {
   test(game + " has score, lives, restart and a bounded animation lifecycle", () => {
-    const html = read(game + "/index.html");
+    const html = read("games/" + game + "/index.html");
     assert.match(html, /id="score"/);
     assert.match(html, /id="lives"/);
     assert.match(html, /id="restart"/);
