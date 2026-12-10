@@ -11,7 +11,7 @@ button.action{border:1px solid #65558f;border-radius:10px;background:#282044;col
 const board=document.getElementById("board"),statusText=document.getElementById("status"),counter=document.getElementById("counter");
 let gridSize=10,mineCount=15,mines=new Set(),cells=[],ended=false,revealed=0,firstMove=true;
 function start(){
-  ended=false;revealed=0;firstMove=true;gridSize=Math.max(5,Math.min(18,Math.floor(Number(gridSize)||10)));mineCount=Math.max(1,Math.min(gridSize*gridSize-1,Math.floor(Number(mineCount)||15)));mines=new Set();cells=[];board.replaceChildren();
+  ended=false;revealed=0;firstMove=true;gridSize=Math.max(5,Math.min(18,Math.floor(Number(gridSize)||10)));mineCount=Math.max(1,Math.min(Math.floor(gridSize*gridSize*.4),Math.floor(Number(mineCount)||15)));mines=new Set();cells=[];board.replaceChildren();
   const total=gridSize*gridSize,actual=Math.min(mineCount,total-1);
   while(mines.size<actual)mines.add(Math.floor(Math.random()*total));
   board.style.gridTemplateColumns="repeat("+gridSize+",clamp(24px,7vw,38px))";
