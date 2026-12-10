@@ -4,19 +4,19 @@
 
 1. **Keep the website deployable from the repository root.** The root `index.html`
    is the GitHub Pages entry point.
-2. **Preserve public paths.** Existing game folders and root HTML pages are linked
-   from the launcher, bookmarks, manifests, service-worker cache and external links.
+2. **Keep all game projects together.** Game folders belong under `games/`.
 3. **Separate shared code from game code.** Shared launcher code belongs in
-   `assets/`; game-specific code stays with its game.
+   `assets/`; game-specific code stays in its own `games/[game-id]/` folder.
 4. **Keep configuration public-safe.** Browser configuration is visible to every
    visitor. Never place server secrets in frontend files.
-5. **Make structural changes in small, testable batches.**
+5. **Preserve game IDs.** Saved progress and launcher references may depend on them.
 
 ## Current layout
 
 | Location | Responsibility |
 |---|---|
 | `index.html`, `games.json` | Launcher entry point and game registry |
+| `games/` | All game projects, including their assets and optional backends |
 | `manifest.webmanifest`, `sw.js` | PWA metadata and offline caching |
 | `assets/api/` | Reusable browser APIs and tools |
 | `assets/config/` | Public client configuration |
@@ -27,29 +27,34 @@
 | `docs/` | Project documentation and setup guides |
 | `tests/` | Automated tests |
 | `.github/workflows/` | CI and deployment |
-| Root game folders | Existing public game URLs and game-specific assets |
-| `Apps/`, `apps/` | Existing app areas; paths are case-sensitive |
+| `Apps/`, `apps/` | Existing non-game app areas; paths are case-sensitive |
 | `server.js`, `package.json` | Optional local/backend server and root scripts |
+
+## Adding a game
+
+1. Create `games/[game-id]/`.
+2. Put its entry page at `games/[game-id]/index.html`.
+3. Keep game-specific assets in that folder.
+4. Add a registry entry to `games.json` with `"entry": "games/[game-id]"`.
+5. Add or update tests that validate the entry path.
 
 ## Safe file-move procedure
 
-Before moving any existing file:
+Before moving or renaming a game:
 
-- Search for its path in HTML, CSS, JavaScript, JSON, YAML and workflow files.
-- Check `games.json`, `sw.js`, manifests, imports and deployment configuration.
-- Update every reference in the same change.
-- Run `npm test`.
-- Verify the GitHub Pages workflow and test affected public URLs after deployment.
-
-Do not merge `Apps/` and `apps/` casually: GitHub Pages paths are case-sensitive.
+- Update `games.json`, HTML links and launcher shortcuts.
+- Check relative references to shared files in `assets/`.
+- Update service-worker entries, CI workflows, backend deployment roots and Firebase config paths.
+- Update tests and documentation.
+- Run `npm test` and verify the affected game URLs after deployment.
 
 ## Naming conventions
 
-- Use lowercase kebab-case for new folder and file names where practical.
-- Keep existing filenames unchanged unless all references are migrated.
-- Use descriptive names; avoid ambiguous names such as `new.js`, `final2.css`
+- Use lowercase kebab-case for new game IDs and folder names.
+- Keep existing IDs stable even when a game's display name changes.
+- Use descriptive filenames; avoid ambiguous names such as `new.js`, `final2.css`
   or `temp.html`.
-- Keep translation keys and game IDs stable because saved user data may depend on them.
+- Do not merge `Apps/` and `apps/`; GitHub Pages paths are case-sensitive.
 
 ## Maintenance commands
 
@@ -57,5 +62,3 @@ Do not merge `Apps/` and `apps/` casually: GitHub Pages paths are case-sensitive
 npm test
 npm start
 ```
-
-The root package scripts are the source of truth for available local commands.
