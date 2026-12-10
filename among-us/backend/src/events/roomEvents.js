@@ -1,8 +1,6 @@
 import {PlayersManager} from "../managers/players.manager.js";
 import {RoomsManager} from "../managers/rooms.manager.js";
-
-// Track socket to player mapping for cleanup on disconnect
-const socketToPlayerId = {};
+import {socketToPlayerId} from "../socketPlayers.js";
 
 export const registerRoomEvents = (io, socket) => {
     /**
@@ -44,7 +42,7 @@ export const registerRoomEvents = (io, socket) => {
         }
 
         // Track socket to player mapping for cleanup on unexpected disconnect
-        socketToPlayerId[socket.id] = data.playerId;
+        socketToPlayerId.set(socket.id, String(data.playerId));
 
         let player = PlayersManager.getPlayer(data.playerId);
         if (!player) {
@@ -119,7 +117,7 @@ export const registerRoomEvents = (io, socket) => {
     const disconnect = (reason) => {
         console.log("Socket disconnected. Reason:", reason);
         // Handle unexpected disconnections by cleaning up the player
-        const playerId = socketToPlayerId[socket.id];
+        const playerId = socketToPlayerId.get(socket.id);
         if (playerId) {
             console.log("Cleaning up disconnected player:", playerId);
             const player = PlayersManager.getPlayer(playerId);
@@ -139,7 +137,7 @@ export const registerRoomEvents = (io, socket) => {
                     io.emit("room:deleted", {roomId});
                 }
             }
-            delete socketToPlayerId[socket.id];
+            socketToPlayerId.delete(socket.id);
         }
     }
     const playerDisconnect = (data) => {
