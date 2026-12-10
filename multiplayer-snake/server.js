@@ -14,6 +14,7 @@ const io = new Server(httpServer, {
   transports: ["websocket", "polling"],
   pingInterval: 5000,
   pingTimeout: 10000,
+  maxHttpBufferSize: 16 * 1024,
   perMessageDeflate: true
 });
 
@@ -1005,6 +1006,9 @@ io.on("connection", socket => {
       return;
     }
 
+    const now = performanceNow();
+    if (now - snake.lastInputAt < 30) return;
+    snake.lastInputAt = now;
     snake.queueDirection(payload.direction);
   });
 
