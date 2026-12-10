@@ -3843,6 +3843,15 @@ body.in-game-ui #inGameShadersButton{display:block}
         <div class="mp-actions"><button id="mpJoin" class="mp-button" type="button" data-i18n="join_room_button">🚪 JOIN ROOM</button><button
                 id="mpDisconnect" class="mp-button secondary" type="button" data-i18n="disconnect">DISCONNECT</button></div>
         <div id="mpPlayers" class="mp-status">Players: 1</div>
+        <div class="mp-status" style="margin-top:12px;text-align:left">
+            <strong>Connection fallback (TURN)</strong>
+            <p style="margin:7px 0;color:#cbd5e1;font-size:12px;line-height:1.5">If direct P2P is blocked, add temporary relay credentials. Free test credentials last one hour.</p>
+            <a class="mp-button secondary" href="https://rstream.io/tools/turn-server" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">↗ Generate free TURN credentials</a>
+            <label for="turnCredentialsFile" style="display:block;margin:10px 0 6px;font-size:12px">Import downloaded credentials (.json)</label>
+            <input id="turnCredentialsFile" type="file" accept=".json,application/json" class="mp-input">
+            <button id="turnClearButton" class="mp-button secondary" type="button" style="margin-top:8px">Remove saved relay credentials</button>
+            <div id="turnConfigStatus" style="margin-top:7px;font-size:11px;color:#94a3b8">Direct connection only · no TURN credentials loaded</div>
+        </div>
     </div>
     <div id="pcControls" aria-hidden="true">
         <div class="pc-controls-card">
@@ -4164,21 +4173,30 @@ body.in-game-ui #inGameShadersButton{display:block}
             { urls: "stun:stun2.l.google.com:19302" },
             { urls: "stun:global.stun.twilio.com:3478" }
         ];
-        const TURN_ICE_SERVERS = (Array.isArray(window.VOIDFORGE_TURN_SERVERS) ? window.VOIDFORGE_TURN_SERVERS : [])
-            .filter(server => server && typeof server === "object")
-            .filter(server => {
+        const TURN_STORAGE_KEY = "voidforge.blockcraft.turn.v1";
+        function normalizeTurnServers(input) {
+            let entries = Array.isArray(input) ? input
+                : Array.isArray(input?.iceServers) ? input.iceServers
+                : Array.isArray(input?.turnServers) ? input.turnServers
+                : input && typeof input === "object" ? [input] : [];
+            return entries.filter(server => server && typeof server === "object").map(server => ({
+                urls: server.urls || server.url,
+                username: server.username,
+                credential: server.credential || server.password,
+                credentialType: server.credentialType === "oauth" ? "oauth" : "password"
+            })).filter(server => {
                 const urls = Array.isArray(server.urls) ? server.urls : [server.urls];
                 return urls.some(url => typeof url === "string" && /^turns?:/i.test(url))
                     && typeof server.username === "string" && server.username.length > 0
                     && typeof server.credential === "string" && server.credential.length > 0;
-            })
-            .map(server => ({
-                urls: server.urls,
-                username: server.username,
-                credential: server.credential,
-                credentialType: server.credentialType === "oauth" ? "oauth" : "password"
-            }));
-        const HAS_TURN_RELAY = TURN_ICE_SERVERS.length > 0;
+            });
+        }
+        let TURN_ICE_SERVERS = normalizeTurnServers(window.VOIDFORGE_TURN_SERVERS);
+        try {
+            const saved = JSON.parse(localStorage.getItem(TURN_STORAGE_KEY) || "null");
+            if (saved) TURN_ICE_SERVERS = normalizeTurnServers(saved);
+        } catch (_) {}
+        let HAS_TURN_RELAY = TURN_ICE_SERVERS.length > 0;
         const PEER_CONFIG = {
             host: "0.peerjs.com", port: 443, path: "/", secure: true, debug: 1,
             config: {
@@ -4187,6 +4205,45 @@ body.in-game-ui #inGameShadersButton{display:block}
                 bundlePolicy: "max-bundle"
             }
         };
+        function refreshTurnConfigStatus(message) {
+            const el = $("#turnConfigStatus");
+            if (!el) return;
+            el.textContent = message || (HAS_TURN_RELAY
+                ? "TURN relay loaded · temporary credentials may expire after one hour"
+                : "Direct connection only · no TURN credentials loaded");
+            el.style.color = HAS_TURN_RELAY ? "#86efac" : "#94a3b8";
+        }
+        function applyTurnCredentials(data) {
+            const servers = normalizeTurnServers(data);
+            if (!servers.length) throw new Error("No valid TURN server entries found in this JSON file.");
+            TURN_ICE_SERVERS = servers;
+            HAS_TURN_RELAY = true;
+            PEER_CONFIG.config.iceServers = [...STUN_ICE_SERVERS, ...TURN_ICE_SERVERS];
+            localStorage.setItem(TURN_STORAGE_KEY, JSON.stringify(servers));
+            refreshTurnConfigStatus("TURN relay ready · reconnect or create a new room to use it");
+        }
+        const turnFileInput = $("#turnCredentialsFile");
+        if (turnFileInput) turnFileInput.addEventListener("change", async () => {
+            const file = turnFileInput.files && turnFileInput.files[0];
+            if (!file) return;
+            try {
+                const data = JSON.parse(await file.text());
+                applyTurnCredentials(data);
+            } catch (error) {
+                refreshTurnConfigStatus("Import failed: " + (error.message || "Invalid JSON"));
+            } finally {
+                turnFileInput.value = "";
+            }
+        });
+        const turnClearButton = $("#turnClearButton");
+        if (turnClearButton) turnClearButton.addEventListener("click", () => {
+            localStorage.removeItem(TURN_STORAGE_KEY);
+            TURN_ICE_SERVERS = normalizeTurnServers(window.VOIDFORGE_TURN_SERVERS);
+            HAS_TURN_RELAY = TURN_ICE_SERVERS.length > 0;
+            PEER_CONFIG.config.iceServers = [...STUN_ICE_SERVERS, ...TURN_ICE_SERVERS];
+            refreshTurnConfigStatus("Saved TURN credentials removed");
+        });
+        refreshTurnConfigStatus();
         const mp = {
             peer: null,
             isHost: false,
