@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const source = fs.readFileSync(
-  path.resolve(__dirname, "../multiplayer-snake/server.js"),
+  path.resolve(__dirname, "../games/multiplayer-snake/server.js"),
   "utf8"
 );
 
