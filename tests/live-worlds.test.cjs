@@ -33,3 +33,20 @@ test("Live Worlds uses stronger room codes and buffers ICE candidates until sign
   assert.match(page, /maxlength="8"/);
   assert.doesNotMatch(page, /maximum-scale=1|user-scalable=no/);
 });
+
+
+test("Live Worlds rejects malformed remote player state and bounds chat history", () => {
+  const game = read("live-worlds/live-worlds.js");
+  assert.match(game, /Number\.isFinite\(p\.x\)/);
+  assert.match(game, /Math\.abs\(p\.x\)<=42/);
+  assert.match(game, /while\(ui\.feed\.children\.length>100\)/);
+  assert.match(game, /Date\.now\(\)-lastChatAt<700/);
+});
+
+test("Live Worlds prevents duplicate room actions and cleans up failed connections", () => {
+  const game = read("live-worlds/live-worlds.js");
+  assert.match(game, /if\(connectionBusy\)return/);
+  assert.match(game, /await leaveGame\(\)/);
+  assert.match(game, /const oldPeer=peer,oldRoom=roomRef/);
+  assert.match(game, /if\(document\.hidden\)/);
+});
