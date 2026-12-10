@@ -52,6 +52,8 @@ test("Tetris uses a seven-piece bag and a real top-out state", () => {
 test("Among Us waits for a valid server role before starting the match", () => {
   const lobby = read("among-us/frontend/src/game/scenes/Lobby.js");
   assert.match(lobby, /async handleStartGame/);
+  assert.match(lobby, /const lobbyReady = await this.readyPromise/);
+  assert.match(lobby, /!lobbyReady \|\| !this.player/);
   assert.match(lobby, /await fetch\(apiUrl/);
   assert.match(lobby, /typeof result\?\.isImposter !== 'boolean'/);
   assert.match(lobby, /isImposter: result\.isImposter/);
