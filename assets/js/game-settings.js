@@ -35,19 +35,45 @@
 
   // Count game animation callbacks rather than the launcher's own display refresh.
   const nativeRAF = window.requestAnimationFrame.bind(window);
-  function scheduleGameFrame(callback) {
-    nativeRAF(timestamp => {
-      if (current.pauseOnBlur && !document.hasFocus()) {
-        scheduleGameFrame(callback);
+  const nativeCancelRAF = window.cancelAnimationFrame.bind(window);
+  const gameFrames = new Map();
+  let nextGameFrameId = 1;
+
+  function scheduleNativeGameFrame(id, callback) {
+    const nativeId = nativeRAF(timestamp => {
+      if (!gameFrames.has(id)) return;
+      if (document.hidden || (current.pauseOnBlur && !document.hasFocus())) {
+        scheduleNativeGameFrame(id, callback);
         reportPerformance();
         return;
       }
+      gameFrames.delete(id);
       frameCount++;
-      callback(timestamp);
-      reportPerformance();
+      try {
+        callback(timestamp);
+      } finally {
+        reportPerformance();
+      }
     });
+    gameFrames.set(id, nativeId);
   }
+
+  function scheduleGameFrame(callback) {
+    if (typeof callback !== "function") return 0;
+    const id = nextGameFrameId++;
+    scheduleNativeGameFrame(id, callback);
+    return id;
+  }
+
   window.requestAnimationFrame = callback => scheduleGameFrame(callback);
+  window.cancelAnimationFrame = id => {
+    if (gameFrames.has(id)) {
+      nativeCancelRAF(gameFrames.get(id));
+      gameFrames.delete(id);
+      return;
+    }
+    nativeCancelRAF(id);
+  };
 
   function applyMediaSettings(root = document) {
     const media = root.querySelectorAll ? root.querySelectorAll("audio,video") : [];
