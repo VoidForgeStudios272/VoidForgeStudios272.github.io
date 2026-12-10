@@ -205,12 +205,14 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if isAdmin();
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['coins', 'titleIds', 'createdAt', 'redeemedBy', 'redeemedAt'])
+        && request.resource.data.keys().hasOnly(['coins', 'titleIds', 'titleNames', 'createdAt', 'redeemedBy', 'redeemedAt'])
         && request.resource.data.coins is int
         && request.resource.data.coins >= 0
         && request.resource.data.coins <= 1000000
         && request.resource.data.titleIds is list
         && request.resource.data.titleIds.size() <= 10
+        && request.resource.data.titleNames is list
+        && request.resource.data.titleNames.size() <= 10
         && request.resource.data.createdAt == request.time
         && request.resource.data.redeemedBy == null
         && request.resource.data.redeemedAt == null;
@@ -236,6 +238,7 @@ service cloud.firestore {
         && validRewardCodeClaim(request.resource.data.lastRewardCode, uid)
         && request.resource.data.coins == getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.coins
         && request.resource.data.titles.hasAll(getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.titleIds)
+        && request.resource.data.titles.size() == getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.titleIds.size()
       );
       allow update: if isAdmin() || (
         signedIn()
@@ -246,6 +249,7 @@ service cloud.firestore {
         && request.resource.data.titles is list
         && request.resource.data.titles.hasAll(resource.data.titles)
         && request.resource.data.titles.hasAll(getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.titleIds)
+        && request.resource.data.titles.size() <= resource.data.titles.size() + getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.titleIds.size()
         && request.resource.data.lastRewardCode is string
         && request.resource.data.updatedAt == request.time
         && validRewardCodeClaim(request.resource.data.lastRewardCode, uid)
