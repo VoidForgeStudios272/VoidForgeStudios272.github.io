@@ -445,7 +445,7 @@
         throw new Error("The reward code contains invalid rewards.");
       }
       if (requestedCoins) {
-        const match = requestedCoins.match(/^(\\d+)c$/i);
+        const match = requestedCoins.match(/^(\d+)c$/i);
         if (!match || Number(match[1]) !== coins) throw new Error("The URL reward amount does not match this code.");
       } else if (coins !== 0) {
         throw new Error("The URL is missing its coin reward amount.");
