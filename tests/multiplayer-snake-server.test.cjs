@@ -12,6 +12,7 @@ test("multiplayer Snake runs on a bounded fixed-rate server loop", () => {
   assert.match(source, /1000 \/ CONFIG\.TICK_RATE/);
   assert.match(source, /let gameLoopTimer = null/);
   assert.match(source, /clearTimeout\(gameLoopTimer\)/);
+  assert.match(source, /process\.on\("SIGTERM"/);
   assert.doesNotMatch(source, /setImmediate\(gameLoop\)/);
 });
 
