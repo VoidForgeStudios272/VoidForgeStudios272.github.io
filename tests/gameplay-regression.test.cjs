@@ -86,3 +86,15 @@ test("Among Us meeting end requires the caller or host unless server-triggered",
   assert.match(events, /meetingEnd\(\{ roomId: data\.roomId \}, true\)/);
   assert.match(app, /callerId: sessionStorage\.getItem\('playerId'\)/);
 });
+
+test("Among Us server actions are bound to the connected socket identity", () => {
+  const events = read("among-us/backend/src/events/gameEvents.js");
+  const rooms = read("among-us/backend/src/events/roomEvents.js");
+  const mapping = read("among-us/backend/src/socketPlayers.js");
+  assert.match(mapping, /new Map\(\)/);
+  assert.match(rooms, /socketToPlayerId\.set\(socket\.id/);
+  assert.match(rooms, /socketToPlayerId\.get\(socket\.id\)/);
+  assert.match(events, /requestedId !== playerId/);
+  assert.match(events, /socketToPlayerId\.get\(socket\.id\) !== killerId/);
+  assert.match(events, /String\(data\.callerId \|\| ""\) !== socketPlayerId/);
+});
