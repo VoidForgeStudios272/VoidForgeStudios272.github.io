@@ -49,3 +49,18 @@ After granting the claim, sign out and back in at `/admin.html`. The panel refre
 - `rooms/global/messages`: existing global chat and special chat events.
 
 Player discovery currently uses account UIDs and display names from recent global chat messages. The panel does not expose private chat membership.
+
+
+## 5. One-time startup reward links
+
+The Admin dashboard → **Players & rewards** tab now includes a one-time reward link generator. Choose a coin amount and an optional title, then generate and share the link privately.
+
+A link looks like:
+
+```text
+https://voidforgestudios272.github.io/?rewards=100c&title=Admin&rewardCode=<one-time-code>
+```
+
+The `rewardCode` is required. The visible `rewards` and `title` parameters must match the administrator-issued code; changing them does not change the reward. A code can be redeemed only once, and the Firestore transaction applies the claim to the signed-in player's existing `playerRewards/{uid}` record.
+
+Publish the updated `firestore.rules` file in Firebase Console → Firestore Database → Rules before using generated links. The launcher will show a message if the rules have not been published.
