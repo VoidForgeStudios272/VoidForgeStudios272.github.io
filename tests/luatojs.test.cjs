@@ -57,3 +57,10 @@ test("stops ipairs at the first nil sequence hole", async () => {
 test("provides protected calls and table pack/unpack helpers", async () => {
   assert.deepEqual(await run('local result = pcall(function() error("expected") end)\nprint(result[1])\nlocal values = table.pack("a", "b")\nlocal unpacked = table.unpack(values, 1, 2)\nprint(values.n, unpacked[1], unpacked[2])'), [[false], [2, "a", "b"]]);
 });
+
+test("implements Lua floor division and modulo for negative values", async () => {
+  assert.deepEqual(await run('print(7 // 2, -7 // 2, -7 % 2)'), [[3, -4, 1]]);
+});
+test("includes Lua-style math helpers and protected error handling", async () => {
+  assert.deepEqual(await run('print(math.floor(2.8), math.mod(-7, 2), math.pi > 3)\nlocal ok = xpcall(function() error("bad") end, function(e) return "handled: " .. e end)\nprint(ok[1], ok[2])'), [[2, 1, true], [false, "handled: bad"]]);
+});
