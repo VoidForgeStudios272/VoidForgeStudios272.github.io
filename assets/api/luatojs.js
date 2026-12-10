@@ -208,7 +208,7 @@ const LuaToJS = (() => {
     "const tostring = v => v===null?'nil':String(v);",
     "const tonumber = (v,base=10) => { if(v==null||typeof v==='boolean'||(typeof v==='string'&&!v.trim()))return null; if(typeof v==='string'&&base!==10){if(!Number.isInteger(base)||base<2||base>36)return null;const n=parseInt(v,base);return Number.isNaN(n)?null:n;} const n=Number(v); return Number.isNaN(n)?null:n; };",
     "const type = v => v===null?'nil':Array.isArray(v)?'table':typeof v==='function'?'function':typeof v==='number'?'number':typeof v==='string'?'string':typeof v==='boolean'?'boolean':'table';",
-    "const ipairs = __luaIpairs, pairs = __luaPairs, assert = (v,m='assertion failed!') => { if(!__luaTruthy(v)) throw new Error(m); return v; }, error = m => { throw new Error(String(m)); };",
+    "const ipairs = __luaIpairs, pairs = __luaPairs, assert = (v,m='assertion failed!') => { if(!__luaTruthy(v)) throw String(m); return v; }, error = m => { throw String(m); };",
     "const pcall = (fn,...args) => { try { return [true,fn(...args)]; } catch(e) { return [false,e&&e.message?e.message:String(e)]; } };",
     "const xpcall = (fn,handler,...args) => { try { return [true,fn(...args)]; } catch(e) { try { return [false,handler(e)]; } catch(h) { return [false,String(h)]; } } };",
     "const select = (i,...args) => i==='#'?args.length:args.slice(i<0?Math.max(0,args.length+i):i-1);",
