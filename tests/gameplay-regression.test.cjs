@@ -104,6 +104,6 @@ test("Among Us stores the server-issued socket player ID before room actions", (
   const rooms = read("among-us/backend/src/events/roomEvents.js");
   assert.match(menu, /sessionStorage\.setItem\('playerId', String\(data\.playerId\)\)/);
   assert.match(rooms, /const playerId = String\(socket\.id\)/);
-  assert.match(rooms, /registeredId !== String\(data\.playerId\)/);
+  assert.match(rooms, /String\(data\.playerId\) !== registeredId/);
   assert.match(rooms, /requesterId !== room\.host\?\.id/);
 });
