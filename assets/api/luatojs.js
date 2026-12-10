@@ -145,7 +145,9 @@ const LuaToJS = (() => {
         if(op==="and")left="__luaAnd("+left+", () => "+right+")";
         else if(op==="or")left="__luaOr("+left+", () => "+right+")";
         else if(op==="..")left="__luaConcat("+left+", "+right+")";
-        else {const js=op==="~="?"!==":op==="=="?"===":op==="^"?"**":op==="//"?"Math.floor("+left+" / "+right+")":op;left="("+left+" "+js+" "+right+")";}
+        else if(op==="//")left="Math.floor("+left+" / "+right+")";
+        else if(op==="%")left="__luaMod("+left+", "+right+")";
+        else {const js=op==="~="?"!==":op==="=="?"===":op==="^"?"**":op;left="("+left+" "+js+" "+right+")";}
       }
       return left;
     }
@@ -191,6 +193,7 @@ const LuaToJS = (() => {
     "const __luaAnd = (a, b) => __luaTruthy(a) ? b() : a;",
     "const __luaOr = (a, b) => __luaTruthy(a) ? a : b();",
     "const __luaConcat = (a,b) => String(a===null?'nil':a) + String(b===null?'nil':b);",
+    "const __luaMod = (a,b) => a-Math.floor(a/b)*b;",
     "const __luaTable = (entries) => {",
     "  const arr = entries.length && entries.every(([k]) => /^[1-9]\\d*$/.test(String(k)));",
     "  if (arr) { const a=[]; for (const [k,v] of entries) a[Number(k)-1]=v; return a; }",
