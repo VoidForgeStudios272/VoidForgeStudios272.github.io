@@ -51,12 +51,12 @@ scene.add(new THREE.HemisphereLight(0xa8d9ff,0x172035,2));const sun=new THREE.Di
 const mat=(color,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness:.55,metalness:.18,emissive,emissiveIntensity:.5});
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,34),mat(0x12263a));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);const grid=new THREE.GridHelper(34,34,0x326080,0x203b55);grid.position.y=.012;scene.add(grid);
 const geo={box:new THREE.BoxGeometry(1,1,1),sphere:new THREE.SphereGeometry(.5,18,14),cyl:new THREE.CylinderGeometry(.45,.5,1,12)};
-let objects=[],enemies=[],projectiles=[],coins=[],player=null,running=false,paused=false,ended=false,score=0,best=+(localStorage.getItem('vf3d-'+MODE+'-best')||0),last=0,clock=0,hp=100,wave=0,credits=120;
+let objects=[],enemies=[],projectiles=[],coins=[],player=null,running=false,paused=false,ended=false,score=0,best=(()=>{try{return +(localStorage.getItem('vf3d-'+MODE+'-best')||0)}catch{return 0}})(),last=0,clock=0,hp=100,wave=0,credits=120,rafId=0;
 bestEl.textContent=best;
 function add(mesh,list=objects){mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);list.push(mesh);return mesh}
 function cube(x,y,z,sx,sy,sz,color,list=objects){let m=new THREE.Mesh(geo.box,mat(color));m.position.set(x,y,z);m.scale.set(sx,sy,sz);return add(m,list)}
 function ball(x,y,z,r,color,list=objects){let m=new THREE.Mesh(geo.sphere,mat(color,color));m.position.set(x,y,z);m.scale.setScalar(r*2);return add(m,list)}
-function clear(list){for(const o of list)scene.remove(o);list.length=0}
+function clear(list){for(const item of list){const o=item?.mesh||item;if(o?.isObject3D)scene.remove(o)}list.length=0}
 function makePlayer(){player=new THREE.Group();const body=new THREE.Mesh(geo.box,mat(0x39cfff,0x087da8));body.scale.set(.75,1,.95);body.position.y=.65;player.add(body);const visor=new THREE.Mesh(geo.box,mat(0xc9f7ff));visor.scale.set(.48,.22,.08);visor.position.set(0,.82,-.49);player.add(visor);player.position.set(0,0,5);scene.add(player)}
 function spawnEnemy(x,z,color=0xff6684,size=.7){let m=new THREE.Mesh(geo.sphere,mat(color,color));m.scale.setScalar(size);m.position.set(x,size,z);m.castShadow=true;scene.add(m);let e={mesh:m,hp:2,speed:1.5};enemies.push(e);return e}
 function spawnCoin(x,z){let m=new THREE.Mesh(new THREE.TorusGeometry(.28,.09,8,18),mat(0xffd56a,0x9b6500));m.position.set(x,.75,z);m.rotation.x=Math.PI/2;scene.add(m);coins.push(m)}
@@ -66,8 +66,9 @@ window.addEventListener('keydown',e=>{const k=mapKey(e.key);if(k){e.preventDefau
 function mapKey(k){return ({ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'action',Enter:'action'})[k]||null}
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);setKey(k,true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>setKey(k,false)))});
 function setScore(v){score=v;scoreEl.textContent=Math.floor(score)}
-function finish(){running=false;ended=true;statusEl.textContent='GAME OVER';if(score>best){best=Math.floor(score);localStorage.setItem('vf3d-'+MODE+'-best',best);bestEl.textContent=best}}
+function finish(){running=false;ended=true;cancelAnimationFrame(rafId);statusEl.textContent='GAME OVER';if(score>best){best=Math.floor(score);try{localStorage.setItem('vf3d-'+MODE+'-best',best)}catch{}bestEl.textContent=best}}
 function setup(){
+ cancelAnimationFrame(rafId);Object.keys(keys).forEach(k=>keys[k]=false);
  if(player)scene.remove(player);
  clear(objects);clear(enemies);clear(projectiles);clear(coins);scene.children.filter(o=>o.userData.dynamic).forEach(o=>scene.remove(o));
  setScore(0);clock=0;hp=100;wave=0;credits=120;ended=false;paused=false;running=true;makePlayer();
@@ -76,7 +77,7 @@ function setup(){
  if(MODE==='platform'){player.position.set(-8,0,4);player.userData.vy=0;camera.position.set(0,9,18);for(let i=0;i<7;i++)cube(-7+i*2.4,-.25,2-i*.65,2.1,.5,2,0x28708a);for(let i=0;i<9;i++)spawnCoin(-7+i*1.8,1-i*.4)}
  if(MODE==='horror'){player.position.set(-7,0,7);camera.position.set(0,20,16);for(let i=0;i<8;i++)cube(-7+(i%4)*4,1,-6+Math.floor(i/4)*8,.35,2,3,0x27394d);for(let i=0;i<6;i++)spawnEnemy((Math.random()-.5)*14,(Math.random()-.5)*14,0xb72d58,.55);for(let i=0;i<7;i++)spawnCoin((Math.random()-.5)*14,(Math.random()-.5)*14)}
  if(MODE==='arena'){player.position.set(0,0,6);camera.position.set(0,16,19);for(let i=0;i<6;i++)spawnEnemy((Math.random()-.5)*13,-5-Math.random()*8,[0xff647e,0xffb44e,0xb58aff][i%3],.65)}
- camera.lookAt(0,0,0);statusEl.textContent='PLAYING';last=0;requestAnimationFrame(loop)
+ camera.lookAt(0,0,0);statusEl.textContent='PLAYING';last=0;rafId=requestAnimationFrame(loop)
 }
 function shoot(from,to,color=0x57dfff){const m=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),mat(color,color));m.position.copy(from);scene.add(m);projectiles.push({mesh:m,dir:new THREE.Vector3().subVectors(to,from).normalize(),life:2,enemy:false})}
 function update(dt){
@@ -90,12 +91,12 @@ function update(dt){
  if(MODE!=='race'&&MODE!=='platform'&&player){player.rotation.y=Math.atan2(moveX,moveZ);player.children.forEach(c=>{c.rotation.z=0})}
 }
 function render(){postFX.render(1/60)}
-function loop(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;if(!paused)update(dt);render();requestAnimationFrame(loop)}
+function loop(t){if(!running)return;const dt=Math.min(.04,(t-last)/1000||0);last=t;if(!document.hidden&&!paused)update(dt);if(!document.hidden)render();rafId=requestAnimationFrame(loop)}
 document.querySelector('#start').onclick=setup;document.querySelector('#pause').onclick=()=>{if(!running)return;paused=!paused;statusEl.textContent=paused?'PAUSED':'PLAYING';if(!paused){last=0}};
 if(MODE==='race')document.querySelector('#hint').textContent='← → steer • Avoid the traffic. Touch pad works on phones.';
 if(MODE==='tower')document.querySelector('#hint').textContent='Move with the pad • ACTION places a turret (40 credits). Stop enemies reaching the base.';
 if(MODE==='platform')document.querySelector('#hint').textContent='Move with the pad • ACTION jumps • Collect all sparks to unlock the exit.';
 if(MODE==='horror')document.querySelector('#hint').textContent='Move with the pad • ACTION fires a pulse • Collect sparks and escape the shadows.';
 if(MODE==='arena')document.querySelector('#hint').textContent='Move with the pad • ACTION fires • Survive the enemy waves.';
-render();window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
+render();window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;Object.keys(keys).forEach(k=>keys[k]=false);statusEl.textContent='PAUSED · Game paused while hidden'}});window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(rafId);postFX.dispose?.();renderer.dispose();},{once:true});
 </script></body></html>
