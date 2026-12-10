@@ -77,3 +77,12 @@ test("Among Us kill events validate the imposter and server-side distance", () =
   assert.match(events, /if \(distance > 60\) return/);
   assert.match(events, /x: coordinates\[2\]/);
 });
+
+test("Among Us meeting end requires the caller or host unless server-triggered", () => {
+  const events = read("among-us/backend/src/events/gameEvents.js");
+  const app = read("among-us/frontend/src/App.jsx");
+  assert.match(events, /systemTriggered = false/);
+  assert.match(events, /!systemTriggered && \(!data\.callerId/);
+  assert.match(events, /meetingEnd\(\{ roomId: data\.roomId \}, true\)/);
+  assert.match(app, /callerId: sessionStorage\.getItem\('playerId'\)/);
+});
