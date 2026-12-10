@@ -7,7 +7,6 @@ const voteIcon = '/assets/meeting/voted.png';
 const ivotedIcon = '/assets/meeting/ivoted.png';
 const cancelIcon = '/assets/meeting/cancel.png';
 const confirmIcon = '/assets/meeting/confirm.png';
-const localPlayerId = sessionStorage.getItem('playerId');
 // player: {id, name, voted, color}
 export default function MeetingTile({player, votes, VoteCallBack}) {
   const [selected, setSelected] = useState(false);
@@ -15,7 +14,9 @@ export default function MeetingTile({player, votes, VoteCallBack}) {
 
   const handleConfirm = () => {
     setSelected(false);
-    VoteCallBack({callerId: localPlayerId, votedForId: player.id});
+    const callerId = sessionStorage.getItem('playerId');
+    if (!callerId) return;
+    VoteCallBack({callerId, votedForId: player.id});
     setLocalPlayerVoted(true);
 
   }
