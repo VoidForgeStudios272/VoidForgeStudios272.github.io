@@ -66,8 +66,8 @@ test("the launcher uses the original interactive Milky Way loading screen", () =
 
 test("missions and Neon Rift are included in the offline shell", () => {
   const source = read("sw.js");
-  assert.match(source, /CACHE_NAME = "voidforge-shell-v28"/);
-  for (const asset of ["./missions.html", "./games/neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
+  assert.match(source, /CACHE_NAME = "voidforge-shell-v29"/);
+  for (const asset of ["./missions.html", "./games/neon-rift/index.html", "./games/skyline-sprint/index.html", "./games/skyline-sprint/cover.svg", "./games/crystal-caverns/index.html", "./games/crystal-caverns/cover.svg", "./assets/js/mission-calendar.js"]) {
     assert.ok(source.includes(`new URL("${asset}", self.registration.scope)`), `Missing offline mission asset: ${asset}`);
   }
 });
