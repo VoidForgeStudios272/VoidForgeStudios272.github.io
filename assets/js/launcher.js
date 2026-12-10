@@ -1002,10 +1002,6 @@
       game.subtitle ||
       "";
 
-    const status =
-      game.status ||
-      "Available";
-
     const platform =
       game.platform ||
       "Browser";
@@ -1163,14 +1159,6 @@
 
     header.appendChild(
       headingGroup
-    );
-
-    header.appendChild(
-      createElement(
-        "span",
-        "game-status",
-        status
-      )
     );
 
     content.appendChild(
