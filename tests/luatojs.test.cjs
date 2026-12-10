@@ -55,5 +55,5 @@ test("stops ipairs at the first nil sequence hole", async () => {
   assert.deepEqual(await run('local items = {10, nil, 30}\nfor i, v in ipairs(items) do print(i, v) end'), []);
 });
 test("provides protected calls and table pack/unpack helpers", async () => {
-  assert.deepEqual(await run('local result = pcall(function() error("expected") end)\nprint(result[1])\nlocal values = table.pack("a", "b")\nprint(values.n, table.unpack(values, 1, 2))'), [[false], [2, "a", "b"]]);
+  assert.deepEqual(await run('local result = pcall(function() error("expected") end)\nprint(result[1])\nlocal values = table.pack("a", "b")\nlocal unpacked = table.unpack(values, 1, 2)\nprint(values.n, unpacked[1], unpacked[2])'), [[false], [2, "a", "b"]]);
 });
