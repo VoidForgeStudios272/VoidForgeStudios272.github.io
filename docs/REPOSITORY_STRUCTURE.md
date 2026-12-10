@@ -4,38 +4,44 @@
 
 1. **Keep the website deployable from the repository root.** The root `index.html`
    is the GitHub Pages entry point.
-2. **Do not move files just to make the tree look tidy.** Existing paths can be
-   referenced by games, bookmarks, manifests, the service worker and external links.
+2. **Preserve public paths.** Existing game folders and root HTML pages are linked
+   from the launcher, bookmarks, manifests, service-worker cache and external links.
 3. **Separate shared code from game code.** Shared launcher code belongs in
    `assets/`; game-specific code stays with its game.
 4. **Keep configuration public-safe.** Browser configuration is visible to every
    visitor. Never place server secrets in frontend files.
 5. **Make structural changes in small, testable batches.**
 
-## Target layout
+## Current layout
 
 | Location | Responsibility |
 |---|---|
+| `index.html`, `games.json` | Launcher entry point and game registry |
+| `manifest.webmanifest`, `sw.js` | PWA metadata and offline caching |
 | `assets/api/` | Reusable browser APIs and tools |
 | `assets/config/` | Public client configuration |
 | `assets/css/` | Shared stylesheets |
 | `assets/icons/` | Icons and brand assets |
 | `assets/js/` | Shared launcher JavaScript |
 | `assets/lang/` | YAML translations |
-| `docs/` | Project documentation |
+| `docs/` | Project documentation and setup guides |
 | `tests/` | Automated tests |
 | `.github/workflows/` | CI and deployment |
-| Game directories | Game-specific source and assets |
+| Root game folders | Existing public game URLs and game-specific assets |
+| `Apps/`, `apps/` | Existing app areas; paths are case-sensitive |
+| `server.js`, `package.json` | Optional local/backend server and root scripts |
 
 ## Safe file-move procedure
 
 Before moving any existing file:
 
 - Search for its path in HTML, CSS, JavaScript, JSON, YAML and workflow files.
-- Check `games.json`, service-worker precache lists, manifests and import paths.
+- Check `games.json`, `sw.js`, manifests, imports and deployment configuration.
 - Update every reference in the same change.
 - Run `npm test`.
-- Verify the GitHub Pages workflow and test the affected game URLs after deployment.
+- Verify the GitHub Pages workflow and test affected public URLs after deployment.
+
+Do not merge `Apps/` and `apps/` casually: GitHub Pages paths are case-sensitive.
 
 ## Naming conventions
 
