@@ -10,10 +10,14 @@ export class WaitingLobby extends BaseGameScene {
         super('WaitingLobby');
         this.handleStartGame = this.handleStartGame.bind(this);
         this.startingMatch = false;
+        this.ready = false;
+        this.readyPromise = Promise.resolve(false);
     }
 
     init(data) {
         this.startingMatch = false;
+        this.ready = false;
+        this.readyPromise = Promise.resolve(false);
         this.config = data || {};
         console.log('Lobby Scene started with', data);
     }
@@ -31,6 +35,10 @@ export class WaitingLobby extends BaseGameScene {
 
         this.startingMatch = true;
         try {
+            const lobbyReady = await this.readyPromise;
+            if (!lobbyReady || !this.player) {
+                throw new Error('The lobby is still loading. Please wait a moment and try again.');
+            }
             const params = new URLSearchParams({ roomId, playerId });
             const response = await fetch(apiUrl('/isImposter/?' + params.toString()), {
                 headers: { Accept: 'application/json' }
@@ -74,7 +82,16 @@ export class WaitingLobby extends BaseGameScene {
     }
 
     create() {
-        this.createCommon();
+        this.ready = false;
+        this.readyPromise = this.createCommon().then(() => {
+            this.ready = true;
+            return true;
+        }).catch(error => {
+            this.ready = false;
+            console.error('Lobby setup failed:', error);
+            EventBus.emit('game-start-error', { message: 'The lobby could not finish loading. Please rejoin.' });
+            return false;
+        });
         // Remove only this scene's previous handler; do not clear the shared event bus.
         EventBus.off('start-game', this.handleStartGame, this);
         EventBus.on('start-game', this.handleStartGame, this);
@@ -85,6 +102,7 @@ export class WaitingLobby extends BaseGameScene {
     }
 
     shutdown() {
+        this.ready = false;
         EventBus.off('start-game', this.handleStartGame, this);
         super.shutdown();
     }
