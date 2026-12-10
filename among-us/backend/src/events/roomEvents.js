@@ -14,10 +14,18 @@ export const registerRoomEvents = (io, socket) => {
         socketToPlayerId.set(socket.id, playerId);
         socket.emit('player:registered', { playerId });
     }
-    const playerUnregister = (data) => {
-        console.log("Player unregister received:", data);
-        PlayersManager.deletePlayer(data.playerId);
-        // TODO REMOVE FROM THE ROOM TOO AND SEND WIN CONDITION CHECK
+    const playerUnregister = (data = {}) => {
+        const playerId = socketToPlayerId.get(socket.id);
+        if (!playerId || String(data.playerId || "") !== playerId) return;
+        const player = PlayersManager.getPlayer(playerId);
+        if (player?.roomId) {
+            const roomId = player.roomId;
+            const result = RoomsManager.players.remove(roomId, player);
+            socket.to(roomId).emit("player:left", { playerId });
+            if (result.deleted) io.emit("room:deleted", { roomId });
+        }
+        PlayersManager.deletePlayer(playerId);
+        socketToPlayerId.delete(socket.id);
         socket.emit('player:unregistered');
     }
     /**
@@ -33,6 +41,10 @@ export const registerRoomEvents = (io, socket) => {
             return;
         }
         const room = RoomsManager.createRoom(data.roomId, player);
+        if (!room) {
+            socket.emit("room:join:error", { message: "That room code is already in use." });
+            return;
+        }
         io.emit("room:created", {roomId: data.roomId, room: room});
         roomJoin({playerId: data.hostId, roomId: data.roomId});
     }
@@ -159,27 +171,20 @@ export const registerRoomEvents = (io, socket) => {
             socketToPlayerId.delete(socket.id);
         }
     }
-    const playerDisconnect = (data) => {
-        console.log("Player disconnected:", data);
-        const player = PlayersManager.getPlayer(data.playerId);
-        if (player) {
+    const playerDisconnect = (data = {}) => {
+        const playerId = socketToPlayerId.get(socket.id);
+        if (!playerId || String(data.playerId || "") !== playerId) return;
+        const player = PlayersManager.getPlayer(playerId);
+        if (player?.roomId) {
             const roomId = player.roomId;
-            const {deleted} = RoomsManager.players.remove(roomId, player);
-            socket.to(roomId).emit("player:left", {playerId: player.id});
-            PlayersManager.deletePlayer(data.playerId);
-
-            // Check win condition after player removal
+            const result = RoomsManager.players.remove(roomId, player);
+            socket.to(roomId).emit("player:left", { playerId });
             const win = RoomsManager.checkWin(roomId);
-            if (!(win === null)) {
-                io.to(roomId).emit("game:ended", {roomId, isImposter: win});
-            }
-
-            if (deleted) {
-                io.emit("room:deleted", {roomId});
-            }
+            if (win !== null) io.to(roomId).emit("game:ended", { roomId, isImposter: win });
+            if (result.deleted) io.emit("room:deleted", { roomId });
         }
-        // Clean up socket mapping
-        delete socketToPlayerId[socket.id];
+        PlayersManager.deletePlayer(playerId);
+        socketToPlayerId.delete(socket.id);
     }
     socket.on("log", (data) => {
         console.log(data)
