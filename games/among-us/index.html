@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Among Us inspired menu concept for VoidForge Studios.">
+  <title>Among Us — VoidForge Studios</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+<style id="voidforge-mobile-compat">:root{color-scheme:dark}*,*::before,*::after{box-sizing:border-box}html{width:100%;min-width:0;min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}body{width:100%;min-width:0;max-width:100%;min-height:100svh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}img,svg,video,iframe,canvas{max-width:100%}canvas{touch-action:none;-webkit-user-select:none;user-select:none}button,[role="button"],input,select,textarea{font:inherit;touch-action:manipulation}button,[role="button"]{min-height:44px}:focus-visible{outline:2px solid #75baff;outline-offset:3px}@media(max-width:700px),(pointer:coarse){body{min-height:100dvh;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}h1{font-size:clamp(21px,6vw,32px);overflow-wrap:anywhere}main,.app,.shell,.game,.container,.game-container,.gameContainer,.stage,.wrapper,.arena{width:100%;max-width:100%;min-width:0}canvas{max-width:100%;height:auto}button,[role="button"]{min-width:44px;min-height:46px}.controls,.pad,.actions,.mobile,.mobile-controls,#mobile,#mobileControls{max-width:100%;gap:8px;flex-wrap:wrap}.stats,.toolbar,.topbar,.header,.bottom,.bar{max-width:100%;flex-wrap:wrap}input,select,textarea{max-width:100%;min-width:0}}@media(orientation:landscape) and (max-height:520px){body{min-height:100dvh}.shell,.app,.game{padding-top:6px;padding-bottom:6px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}</style></head>
+<body>
+  <div class="space" aria-hidden="true">
+    <div class="stars stars-one"></div><div class="stars stars-two"></div>
+    <div class="planet"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="ship ship-one">✦</div><div class="ship ship-two">✧</div>
+  </div>
+  <header class="topbar">
+    <div class="studio"><span class="studio-mark">V</span><span>VOIDFORGE <small>STUDIOS</small></span></div>
+    <div class="top-actions">
+      <span class="status"><i></i> SYSTEM ONLINE</span>
+      <button class="icon-button" id="settingsTop" aria-label="Open settings" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="menu-shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> CREW CONTROL // MAIN DECK</div>
+      <h1>AMONG <span>US</span></h1>
+      <p class="tagline">Who can you trust?</p>
+      <div class="hero-art" aria-label="A red crewmate floating in space">
+        <div class="crew-shadow"></div>
+        <div class="crew" id="heroCrew"><div class="crew-backpack"></div><div class="crew-body"><div class="crew-glass"></div></div><div class="crew-feet"></div></div>
+        <div class="art-label">CREW MEMBER <b>#008</b></div>
+        <div class="art-crosshair">＋</div>
+      </div>
+      <div class="build">VOIDFORGE EDITION <span>•</span> MENU CONCEPT 1.0</div>
+    </section>
+
+    <section class="menu-panel" aria-label="Main menu">
+      <div class="panel-head"><div><span class="tiny-label">WELCOME BACK</span><h2>Ready for launch?</h2></div><div class="player-chip"><span class="mini-avatar">●</span><span>PLAYER <b id="playerName">CREWMATE</b></span></div></div>
+      <div class="main-actions">
+        <button class="menu-button primary" data-action="online"><span class="button-icon">⌁</span><span><b>ONLINE</b><small>Find a crew or host a room</small></span><strong>›</strong></button>
+        <button class="menu-button" data-action="local"><span class="button-icon">⌂</span><span><b>LOCAL</b><small>Play with nearby players</small></span><strong>›</strong></button>
+        <button class="menu-button" data-action="freeplay"><span class="button-icon">▣</span><span><b>FREEPLAY</b><small>Explore the ship at your pace</small></span><strong>›</strong></button>
+      </div>
+      <div class="secondary-actions">
+        <button class="tile-button" data-action="customize"><span>♟</span><b>CUSTOMIZE</b><small>Suit up your crewmate</small></button>
+        <button class="tile-button" data-action="settings"><span>⚙</span><b>SETTINGS</b><small>Make it yours</small></button>
+        <button class="tile-button" data-action="account"><span>◎</span><b>ACCOUNT</b><small>Player profile</small></button>
+      </div>
+      <div class="panel-foot"><span><i class="pulse"></i> ALL SYSTEMS NOMINAL</span><span>REGION: AUTO <b>•</b> v1.0.0</span></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© VOIDFORGE STUDIOS</span><span>UNOFFICIAL FAN-MADE MENU CONCEPT</span></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-kicker">VOIDFORGE // CREW TERMINAL</div>
+      <h2 id="modalTitle">ONLINE</h2>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

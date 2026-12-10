@@ -1,195 +1,26 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b12">
-<title>Imposter — VoidForge Studios</title>
-<style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#111622;--panel2:#171e2c;--line:#293244;--text:#f4f6fb;--muted:#9aa6b9;--mint:#79e2b5;--pink:#ff718b;--gold:#f4c66b;--radius:22px}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 15% 0%,#1a2332 0,transparent 42%),radial-gradient(ellipse at 90% 80%,#201525 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #79e2b5;outline-offset:3px}
-.shell{width:min(100% - 32px,980px);margin:auto;padding:24px 0 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#79e2b5,#287c67);color:#07130f;font-weight:1000;font-size:21px;box-shadow:0 8px 28px #79e2b52a}.brand b{display:block;letter-spacing:-.4px}.brand small{color:var(--muted);font-size:10px;letter-spacing:2.5px;font-weight:800}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
-main{max-width:760px;margin:0 auto}.hero{text-align:center;margin:12px 0 28px}.eyebrow{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--mint);text-transform:uppercase}.hero h1{font-size:clamp(42px,9vw,76px);letter-spacing:-4px;line-height:1;margin:12px 0}.hero h1 span{color:var(--mint)}.hero p{max-width:500px;margin:14px auto;color:var(--muted);font-size:16px}
-.panel{background:linear-gradient(145deg,#151c29f2,#101520f5);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,4vw,30px);box-shadow:0 22px 70px #0005}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.panel h2{font-size:23px;letter-spacing:-.7px;margin:0}.muted{color:var(--muted)}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:800;color:#c7d0df}.field input,.field select{width:100%;min-height:48px;background:#0b101a;border:1px solid var(--line);border-radius:13px;padding:0 14px;color:var(--text)}.field input::placeholder{color:#647086}
-.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.player-row{display:flex;align-items:center;gap:9px;background:#0c121d;border:1px solid var(--line);border-radius:13px;padding:7px 9px}.player-row .num{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#202a3a;color:var(--mint);font-size:11px;font-weight:900;flex:none}.player-row input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:7px 2px}.player-row button{border:0;background:transparent;color:#738097;font-size:18px;padding:4px}.player-actions{display:flex;gap:10px;margin:12px 0 20px}.btn{border:1px solid var(--line);background:#1a2332;color:var(--text);border-radius:13px;padding:12px 16px;font-weight:800;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:#53647d}.btn.primary{background:var(--mint);color:#07130f;border-color:var(--mint)}.btn.primary:hover{background:#9af0cc}.btn.danger{color:var(--pink)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.btn.full{width:100%;min-height:52px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#101b20;border:1px solid #24483d;border-radius:13px;padding:12px 14px;color:#b7d9cc;font-size:12px;margin:16px 0}.hidden{display:none!important}
-.stepbar{display:flex;gap:7px;margin:0 0 20px}.stepbar span{height:4px;flex:1;border-radius:8px;background:#263142}.stepbar span.done{background:var(--mint)}.center{text-align:center}.big-icon{width:76px;height:76px;margin:8px auto 18px;display:grid;place-items:center;border-radius:25px;background:#1c2c2a;border:1px solid #31564b;font-size:34px}.role-card{max-width:440px;margin:0 auto;text-align:center;padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#192435,#101722)}.role-card.imposter{border-color:#7b3549;background:linear-gradient(145deg,#321b2b,#171520)}.role-label{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--muted)}.secret-word{font-size:clamp(32px,8vw,52px);font-weight:950;letter-spacing:-1.5px;margin:14px 0}.role-card.imposter .secret-word{color:var(--pink)}.turn-name{font-size:28px;font-weight:900;letter-spacing:-1px;margin:8px 0}.subcard{padding:16px;border-radius:15px;background:#0b111b;border:1px solid var(--line);margin:16px 0}.turn-track{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.turn-chip{padding:7px 11px;border-radius:99px;background:#1b2534;color:var(--muted);font-size:12px}.turn-chip.active{background:#244c40;color:#a8f2d2}.turn-chip.done{background:#172b26;color:#79e2b5;text-decoration:line-through}.vote-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vote-option{min-height:58px;text-align:left;display:flex;align-items:center;gap:12px;background:#0c121d;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--text);font-weight:800}.vote-option.selected{border-color:var(--mint);background:#152b25}.avatar{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#243246;color:var(--mint);font-weight:900;flex:none}.result{border-radius:18px;padding:22px;text-align:center;background:#10251f;border:1px solid #285c48}.result.bad{background:#2a1822;border-color:#71334a}.result h2{font-size:32px;margin:6px}.score-list{display:grid;gap:8px;margin:16px 0}.score-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:#0c121d;border:1px solid var(--line);border-radius:12px}.score-row strong{color:var(--mint)}.footer{text-align:center;color:#657186;font-size:11px;margin-top:24px}
-@media(max-width:560px){.shell{width:min(100% - 22px,980px);padding-top:16px}.top{margin-bottom:24px}.pill{font-size:10px}.players,.settings-grid,.vote-list{grid-template-columns:1fr}.hero h1{letter-spacing:-2.5px}.player-actions .btn{flex:1;padding:11px 8px}.panel{border-radius:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-/* Motion system */
-:root{--ease:cubic-bezier(.2,.8,.2,1)}
-html{scroll-behavior:smooth}
-button,.panel,.player-row,.vote-option,.turn-chip,.role-card,.subcard,.result,.pill,.big-icon{transition:transform .22s var(--ease),border-color .22s ease,background-color .22s ease,box-shadow .22s ease,opacity .22s ease}
-button:not(:disabled):active{transform:scale(.97)}
-.btn:hover,.vote-option:hover{box-shadow:0 10px 28px #0004}
-.panel{animation:panelIn .55s var(--ease) both}
-.hero{animation:heroIn .7s var(--ease) both}
-.brand .mark{animation:markFloat 4s ease-in-out infinite}
-.player-row{animation:itemIn .35s var(--ease) both}
-.player-row:nth-child(2n){animation-delay:.04s}
-.player-row:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px #79e2b51a}
-.big-icon{animation:iconPop .55s var(--ease) both,iconFloat 4s ease-in-out 1s infinite}
-.role-card:not(.hidden){animation:roleReveal .55s var(--ease) both}
-.secret-word{animation:wordIn .45s var(--ease) both}
-.vote-option{animation:itemIn .3s var(--ease) both}
-.vote-option:nth-child(2n){animation-delay:.04s}
-.turn-chip.active{box-shadow:0 0 0 3px #79e2b51c;animation:pulse 1.8s ease-in-out infinite}
-.result{animation:resultIn .6s var(--ease) both}
-.score-row{animation:itemIn .35s var(--ease) both}
-.pill{backdrop-filter:blur(10px)}
-@keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes itemIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes roleReveal{0%{opacity:0;transform:perspective(700px) rotateX(-12deg) scale(.96)}100%{opacity:1;transform:perspective(700px) rotateX(0) scale(1)}}
-@keyframes wordIn{from{opacity:0;transform:scale(.82);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
-@keyframes iconPop{0%{opacity:0;transform:scale(.6) rotate(-12deg)}75%{transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes iconFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-@keyframes markFloat{0%,100%{box-shadow:0 8px 28px #79e2b52a}50%{box-shadow:0 10px 36px #79e2b55a}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #79e2b51c}50%{box-shadow:0 0 0 6px #79e2b50a}}
-@keyframes resultIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.top-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#111a27;color:var(--text);font-size:16px}
-.icon-btn[aria-pressed="true"]{border-color:#79e2b5;color:var(--mint);background:#152b25}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel,.hero,.brand .mark,.player-row,.big-icon,.role-card,.secret-word,.vote-option,.turn-chip.active,.result,.score-row{animation:none!important}*,*:before,*:after{transition:none!important}}
-
-</style>
-<style id="voidforge-mobile-compat">:root{color-scheme:dark}*,*::before,*::after{box-sizing:border-box}html{width:100%;min-width:0;min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}body{width:100%;min-width:0;max-width:100%;min-height:100svh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}img,svg,video,iframe,canvas{max-width:100%}canvas{touch-action:none;-webkit-user-select:none;user-select:none}button,[role="button"],input,select,textarea{font:inherit;touch-action:manipulation}button,[role="button"]{min-height:44px}:focus-visible{outline:2px solid #75baff;outline-offset:3px}@media(max-width:700px),(pointer:coarse){body{min-height:100dvh;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}h1{font-size:clamp(21px,6vw,32px);overflow-wrap:anywhere}main,.app,.shell,.game,.container,.game-container,.gameContainer,.stage,.wrapper,.arena{width:100%;max-width:100%;min-width:0}canvas{max-width:100%;height:auto}button,[role="button"]{min-width:44px;min-height:46px}.controls,.pad,.actions,.mobile,.mobile-controls,#mobile,#mobileControls{max-width:100%;gap:8px;flex-wrap:wrap}.stats,.toolbar,.topbar,.header,.bottom,.bar{max-width:100%;flex-wrap:wrap}input,select,textarea{max-width:100%;min-width:0}}@media(orientation:landscape) and (max-height:520px){body{min-height:100dvh}.shell,.app,.game{padding-top:6px;padding-bottom:6px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moving game · VoidForge Studios</title>
+  <script>
+    (() => {
+      const slug = location.pathname.split("/").filter(Boolean)[0];
+      if (!slug) return;
+      const destination = new URL("/games/" + encodeURIComponent(slug) + "/", location.origin);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination.href);
+    })();
+  </script>
+</head>
 <body>
-<div class="shell">
-<header class="top"><div class="brand"><div class="mark">V</div><div><b>VOIDFORGE</b><small>STUDIOS · PARTY GAMES</small></div></div><div class="top-actions"><button class="icon-btn" id="soundToggle" type="button" aria-label="Soundeffekte umschalten" aria-pressed="true" title="Soundeffekte">♫</button><button class="icon-btn" id="fullscreenToggle" type="button" aria-label="Vollbild umschalten" title="Vollbild">⛶</button><span class="pill">● LOCAL PARTY GAME</span></div></header>
-<main>
-<section class="hero"><div class="eyebrow">THE SOCIAL DEDUCTION GAME</div><h1>Find the <span>Imposter.</span></h1><p>Ein geheimes Wort. Ein Spieler kennt es nicht. Könnt ihr den Imposter entlarven?</p></section>
-<div class="stepbar" id="stepbar"><span class="done"></span><span></span><span></span><span></span></div>
-<section class="panel" id="setup">
-<div class="panel-head"><div><div class="eyebrow">01 / LOBBY</div><h2>Wer spielt mit?</h2></div><span class="pill" id="playerCount">4 Spieler</span></div>
-<p class="muted">Gebt eure Namen ein. Gebt das Gerät danach reihum weiter, damit jeder seine Rolle geheim ansehen kann.</p>
-<div class="players" id="players"></div>
-<div class="player-actions"><button class="btn" id="addPlayer" type="button">＋ Spieler hinzufügen</button><button class="btn danger" id="removePlayer" type="button">− Entfernen</button></div>
-<div class="settings-grid">
-<div class="field"><label for="category">Wort-Kategorie</label><select id="category"><option value="all">🎲 Zufallsmix</option><option value="food">🍕 Essen & Trinken</option><option value="animals">🐾 Tiere</option><option value="places">🌍 Orte & Reisen</option><option value="objects">📦 Gegenstände</option><option value="people">🎭 Menschen & Berufe</option><option value="nature">🌿 Natur</option><option value="entertainment">🎮 Unterhaltung</option><option value="sports">⚽ Sport</option><option value="technology">💻 Technik</option><option value="school">📚 Schule</option><option value="vehicles">🚗 Fahrzeuge</option><option value="household">🏠 Haushalt</option></select></div>
-<div class="field"><label for="rounds">Hinweis-Runden</label><select id="rounds"><option value="1">1 Runde</option><option value="2" selected>2 Runden</option><option value="3">3 Runden</option></select></div>
-</div>
-<div class="note">🔒 <b>Privat auf einem Gerät:</b> Die Rollen werden nur nacheinander angezeigt. Niemand sollte beim Weitergeben auf den Bildschirm schauen.</div>
-<button class="btn primary full" id="start" type="button">Spiel starten <span>→</span></button>
-<a class="btn full" href="online.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">🌐 Online mit Freunden spielen →</a>
-</section>
-<section class="panel hidden" id="reveal">
-<div class="panel-head"><div><div class="eyebrow">02 / GEHEIME ROLLEN</div><h2>Nur für deine Augen</h2></div><span class="pill" id="revealProgress">1 / 4</span></div>
-<div class="center"><div class="big-icon">🔐</div><p class="muted">Gib das Gerät an diese Person weiter:</p><div class="turn-name" id="revealName">Spieler 1</div><p class="muted" id="revealHint">Tippe erst dann auf Anzeigen, wenn niemand sonst auf den Bildschirm schaut.</p></div>
-<div class="role-card hidden" id="roleCard"><div class="role-label" id="roleLabel">DEIN GEHEIMES WORT</div><div class="secret-word" id="secretWord">Pizza</div><p class="muted" id="roleDescription">Gib einen passenden Hinweis, ohne das Wort zu verraten.</p></div>
-<button class="btn primary full" id="showRole" type="button">Rolle anzeigen</button>
-<button class="btn full hidden" id="hideRole" type="button">Verstanden · Weitergeben →</button>
-</section>
-<section class="panel hidden" id="clues">
-<div class="panel-head"><div><div class="eyebrow">03 / HINWEISE</div><h2>Zeigt, dass ihr es wisst.</h2></div><span class="pill" id="roundBadge">Runde 1 / 2</span></div>
-<div class="center"><p class="muted">Reihum nennt jeder genau ein Wort, das zum geheimen Begriff passt. Verratet nicht zu viel!</p><div class="subcard"><div class="eyebrow">JETZT AM ZUG</div><div class="turn-name" id="clueName">Spieler 1</div><div class="muted" id="cluePosition">Hinweis 1 von 4</div></div></div>
-<div class="turn-track" id="clueTrack"></div>
-<button class="btn primary full" id="nextClue" type="button">Hinweis gegeben · Weiter →</button>
-<button class="btn full" id="toVote" type="button">Zur Abstimmung wechseln</button>
-</section>
-<section class="panel hidden" id="vote">
-<div class="panel-head"><div><div class="eyebrow">04 / ABSTIMMUNG</div><h2>Wer ist der Imposter?</h2></div><span class="pill" id="voteProgress">1 / 4</span></div>
-<div class="center"><p class="muted">Diskutiert gemeinsam. Danach stimmt jeder einzeln ab. Die Auswahl wird vor dem nächsten Spieler verborgen.</p><div class="turn-name" id="voterName">Spieler 1 stimmt ab</div></div>
-<div class="vote-list" id="voteList"></div>
-<button class="btn primary full" id="castVote" type="button" disabled style="margin-top:16px">Stimme abgeben</button>
-</section>
-<section class="panel hidden" id="guess">
-<div class="panel-head"><div><div class="eyebrow">LETZTE CHANCE</div><h2>Der Imposter darf raten!</h2></div><span class="pill">Geheime Antwort</span></div>
-<div class="center"><div class="big-icon">🕵️</div><p class="muted" id="guessPrompt">Der Imposter wurde entlarvt. Kann er das geheime Wort erraten?</p><div class="turn-name" id="guessName">Imposter</div></div>
-<div class="field"><label for="guessInput">Was war das geheime Wort?</label><input id="guessInput" autocomplete="off" placeholder="Dein Tipp …"></div>
-<button class="btn primary full" id="submitGuess" type="button">Tipp bestätigen</button>
-<button class="btn full" id="skipGuess" type="button" style="margin-top:9px">Nicht raten</button>
-</section>
-<section class="panel hidden" id="result">
-<div class="eyebrow">RUNDE BEENDET</div><div class="result" id="resultBox"><div class="big-icon">🏆</div><h2 id="resultTitle">Die Crew gewinnt!</h2><p id="resultText" class="muted"></p></div>
-<div class="subcard"><div class="eyebrow">DAS GEHEIME WORT</div><div class="secret-word" id="answerWord">Pizza</div><p class="muted" id="answerCategory"></p><p id="imposterReveal"></p></div>
-<h2 style="font-size:18px">Punktestand</h2><div class="score-list" id="scoreList"></div>
-<button class="btn primary full" id="nextGame" type="button">Nächste Runde spielen ↻</button>
-<button class="btn full" id="newLobby" type="button" style="margin-top:9px">Neue Spielrunde einrichten</button>
-</section>
-</main>
-<div class="footer">VOIDFORGE STUDIOS · IMPOSTER · MADE FOR GAME NIGHT</div>
-</div>
-<script>
-"use strict";
-const WORDS={
-food:["Pizza","Sushi","Hamburger","Schokolade","Pfannkuchen","Spaghetti","Popcorn","Eiscreme","Käsekuchen","Pommes","Wassermelone","Brezel","Tacos","Kaffee","Zitronenkuchen","Currywurst","Lasagne","Croissant","Döner","Mango"],
-animals:["Elefant","Pinguin","Delfin","Känguru","Giraffe","Fuchs","Schildkröte","Eule","Hai","Koala","Flamingo","Igel","Löwe","Papagei","Krokodil","Panda","Fledermaus","Wolf"],
-places:["Flughafen","Strand","Schule","Krankenhaus","Kino","Bibliothek","Schwimmbad","Berge","Museum","Bahnhof","Campingplatz","Restaurant","Zoo","Leuchtturm","Supermarkt","Weltraumstation"],
-objects:["Regenschirm","Kopfhörer","Zahnbürste","Rucksack","Fernbedienung","Sonnenbrille","Schlüssel","Wecker","Kamera","Taschenlampe","Skateboard","Kühlschrank","Kissen","Schere","Ladegerät","Spielkonsole"],
-people:["Feuerwehrmann","Lehrerin","Astronaut","Detektiv","Koch","Pilotin","Zauberer","Tierarzt","Influencer","Schiedsrichter","Forscherin","Musiker","Polizistin","Architekt"],
-nature:["Regenbogen","Vulkan","Wasserfall","Schneeflocke","Gewitter","Wüste","Nordlicht","Dschungel","Sonnenfinsternis","Korallenriff","Gletscher","Sternschnuppe","Ozean","Lavastrom"],
-entertainment:["Minecraft","Achterbahn","Superheld","Zaubershow","Videospiel","Geisterbahn","Dinosaurier","Roboter","Weltraum","Detektivfilm","Comic","Karaoke","Piratenschiff","Zeitmaschine"],
-sports:["Fußball","Basketball","Tennis","Schwimmen","Skifahren","Boxen","Volleyball","Skateboarden","Tischtennis","Handball","Surfen","Badminton","Leichtathletik"]
-};
-const CATEGORY_NAMES={food:"Essen & Trinken",animals:"Tiere",places:"Orte & Reisen",objects:"Gegenstände",people:"Menschen & Berufe",nature:"Natur",entertainment:"Unterhaltung",sports:"Sport",technology:"Technik",school:"Schule",vehicles:"Fahrzeuge",household:"Haushalt"};
-
-const WORD_EXPANSION={
-food:["Bratwurst","Kartoffelsalat","Gummibärchen","Donut","Müsli","Avocado","Blaubeeren","Kürbissuppe","Rührei","Milchshake","Flammkuchen","Ravioli","Kokosnuss","Erdbeere","Kaugummi","Keks","Pudding","Baguette","Olive","Honig","Suppe","Burrito","Falafel","Muffin","Pfirsich","Ananas","Knödel","Nudelsalat","Waffel","Marshmallow","Raclette","Pistazie","Kakao","Bratapfel","Pancake","Toast","Gurke","Tomatensuppe","Sahnetorte","Chips"],
-animals:["Waschbär","Eichhörnchen","Faultier","Otter","Zebra","Kamel","Nashorn","Gorilla","Biber","Stinktier","Esel","Pfau","Maus","Frosch","Schlange","Biene","Schmetterling","Spinne","Qualle","Seepferdchen","Krebs","Schwan","Möwe","Lama","Alpaka","Dachs","Hamster","Meerschweinchen","Ameise","Marienkäfer","Käfer","Motte","Ratte","Kuh","Pferd","Schaf","Ziege","Huhn","Ente","Truthahn"],
-places:["Eiffelturm","Schloss","Wasserpark","Bauernhof","Waldhütte","Wolkenkratzer","U-Bahn-Station","Rathaus","Fußballstadion","Vergnügungspark","Insel","Höhle","Pyramide","Tempel","Brücke","Hafen","Marktplatz","Bäckerei","Friseursalon","Tankstelle","Autobahn","Skihütte","Zeltplatz","Aquarium","Planetarium","Theater","Oper","Dachboden","Keller","Garten","Spielplatz","Turnhalle","Klassenzimmer","Hotel","Schiff","U-Boot","Raumstation","Wanderweg","Schlucht","Regenwald"],
-objects:["Laptop","Smartphone","Mikrofon","Maus","Tastatur","Monitor","Drohne","Fernglas","Kompass","Thermoskanne","Schlafsack","Zelt","Hammer","Schraubenzieher","Bohrmaschine","Nähmaschine","Mixer","Toaster","Staubsauger","Waschmaschine","Ventilator","Heizung","Koffer","Geldbörse","Armbanduhr","Ring","Kette","Tagebuch","Notizbuch","Bleistift","Radiergummi","Lineal","Globus","Kerze","Vase","Blumentopf","Schneekugel","Jojo","Frisbee","Würfel"],
-people:["Bäcker","Busfahrerin","Zahnarzt","Kapitän","Fotografin","Gärtner","Schauspielerin","Programmierer","Erfinderin","Journalist","Kellnerin","Mechaniker","Künstlerin","Richter","Prinzessin","Clown","Rettungssanitäter","Bürgermeisterin","Geologe","Pfleger","Pilot","Schriftstellerin","Schneider","Trainer","Zauberin","Kassierer","Astronautin","Kameramann","Archäologin","Bergführer"],
-nature:["Tornado","Erdbeben","Sonnenaufgang","Mondfinsternis","Stalaktit","Lavahöhle","Schwarzes Loch","Milchstraße","Polarstern","Sumpf","Savanne","Steppe","Taifun","Hurrikan","Lawine","Schneesturm","Quelle","Bach","See","Teich","Moor","Klippe","Fjord","Geysir","Treibsand","Blätterwald","Edelstein","Kristall","Fossil","Pilz","Kaktus","Bambus","Efeu","Moos","Tanne","Seerose","Distel","Eiche","Birke","Sonnenblume"],
-entertainment:["Super Mario","Pokémon","Tetris","Schach","Brettspiel","Escape Room","Puppenhaus","Lego","Zauberstab","Drachen","Einhorn","Vampir","Werwolf","Zombie","Geheimagent","Ninja","Ritterburg","Schatzkarte","Goldmine","Geisterschloss","Filmset","Filmstudio","Theaterstück","Zirkus","Puppentheater","Musical","Hörspiel","Podcast","Streaming","Rätselheft","Kartentrick","Laserschwert","Rakete","Zeitreise","Monster","Fee","Meerjungfrau","Hexe","Prinz","Burg"],
-sports:["Golf","Rugby","Cricket","Eishockey","Eiskunstlauf","Turnen","Klettern","Reiten","Fechten","Judo","Karate","Taekwondo","Rudern","Segeln","Tauchen","Windsurfen","Bouldern","Bowling","Darts","Billard","Tanzen","Yoga","Joggen","Radrennen","Marathon","Wandern","Angeln","Polo","Baseball","American Football","Ringen","Gewichtheben","Schießen","Paddeln","Parkour","Rollschuhlaufen"],
-technology:["Tablet","Smartwatch","Drucker","3D-Drucker","Roboterarm","VR-Brille","Spielcontroller","USB-Stick","Festplatte","WLAN-Router","Server","Satellit","Solaranlage","Elektroauto","Ladestation","Sprachassistent","Beamer","Scanner","Webcam","Bluetooth-Lautsprecher","Powerbank","Grafikkarte","Prozessor","Betriebssystem","App","Passwort","QR-Code","Hologramm","Kabel","Joystick","Datenbrille","Smart-TV","Spielautomat","Taschenrechner","Navigationsgerät","E-Reader","Mikrochip","Sensor","Fernrohr","Alarmanlage"],
-school:["Hausaufgaben","Pausengong","Tafel","Schulranzen","Federmäppchen","Kreide","Lehrbuch","Mathetest","Hausmeister","Schulbus","Sportfest","Referat","Klassenfahrt","Bibliotheksausweis","Stundenplan","Kunstunterricht","Chemielabor","Mensa","Schulhof","Zeugnis","Klassensprecher","Kugelschreiber","Heft","Geodreieck","Atlas","Vokabeltest","Turnbeutel","Spind","Projektwoche","Schulglocke","Whiteboard","Malkasten","Schere","Klebestift","Schulcomputer","Mikroskop","Taschenrechner","Pause","Sitzordnung","Klassenfoto"],
-vehicles:["Fahrrad","Motorrad","Rennwagen","Traktor","Feuerwehrauto","Krankenwagen","Polizeiauto","Doppeldeckerbus","Straßenbahn","Lokomotive","Dampflok","Segelboot","Fähre","Kreuzfahrtschiff","Jetski","Helikopter","Heißluftballon","Segelflugzeug","Rennrad","Lastwagen","Gabelstapler","Bagger","Müllwagen","Wohnmobil","Schneemobil","Kutsche","Tretboot","Kajak","Kanadier","U-Bahn","Seilbahn","Gondel","Rikscha","Panzer","Raumschiff","Rettungsboot","Limousine","Cabrio","Taxi","Moped"],
-household:["Sofa","Esstisch","Nachttisch","Bücherregal","Kleiderschrank","Spiegel","Duschvorhang","Badewanne","Waschbecken","Geschirrspüler","Mikrowelle","Backofen","Pfanne","Kochtopf","Schneidebrett","Besteck","Teller","Tasse","Teekanne","Salzstreuer","Bettdecke","Matratze","Wecker","Fußmatte","Vorhang","Teppich","Wäschekorb","Bügeleisen","Wäscheständer","Türklingel","Schlüsselbrett","Stehlampe","Kronleuchter","Besen","Wischmopp","Mülleimer","Putzlappen","Werkzeugkiste","Kleiderbügel","Kleiderhaken"]
-};
-Object.keys(WORD_EXPANSION).forEach(key=>{WORDS[key]=[...(WORDS[key]||[]),...WORD_EXPANSION[key]]});
-
-const $=id=>document.getElementById(id);
-function saveSettings(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({players,soundEnabled,category:$("category")?.value||"all",rounds:$("rounds")?.value||"2"}))}catch{}}
-function playTone(freq=520,duration=.075,type="sine"){if(!soundEnabled)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.045,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);osc.onended=()=>ctx.close()}catch{}}
-function buzz(ms=18){if(navigator.vibrate)navigator.vibrate(ms)}
-$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));
-$("soundToggle").textContent=soundEnabled?"♫":"♪";
-$("soundToggle").addEventListener("click",()=>{soundEnabled=!soundEnabled;$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));$("soundToggle").textContent=soundEnabled?"♫":"♪";saveSettings();playTone(660)});
-$("fullscreenToggle").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{}});
-document.addEventListener("fullscreenchange",()=>$("fullscreenToggle").textContent=document.fullscreenElement?"⤢":"⛶");
-document.addEventListener("click",e=>{if(e.target.closest("button")&&!e.target.closest("button").disabled){playTone(430,.045);}},true);
-const STORAGE_KEY="voidforge-imposter-v2";
-function readSaved(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}catch{return {}}}
-const saved=readSaved();
-let players=Array.isArray(saved.players)&&saved.players.length>=3?saved.players.map(p=>({name:String(p.name||"Spieler").slice(0,22),score:Math.max(0,Number(p.score)||0)})):[{name:"Spieler 1",score:0},{name:"Spieler 2",score:0},{name:"Spieler 3",score:0},{name:"Spieler 4",score:0}];
-let soundEnabled=saved.soundEnabled!==false;
-let roles=[],word="",category="",imposter=-1,round=1,maxRounds=2,clueIndex=0,voterIndex=0,selectedVote=-1,votes=[],lastWord="",usedWords=new Set(),winner="",roundFinished=false;
-const screens=["setup","reveal","clues","vote","guess","result"];
-function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));const step={setup:0,reveal:1,clues:2,vote:3,guess:3,result:3}[id]||0;[...$("stepbar").children].forEach((e,i)=>e.classList.toggle("done",i<=step))}
-function renderPlayers(){const box=$("players");box.replaceChildren();players.forEach((p,i)=>{const row=document.createElement("div");row.className="player-row";const n=document.createElement("span");n.className="num";n.textContent=String(i+1).padStart(2,"0");const input=document.createElement("input");input.value=p.name;input.maxLength=22;input.setAttribute("aria-label","Name Spieler "+(i+1));input.addEventListener("input",()=>{p.name=input.value});const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Spieler entfernen");del.addEventListener("click",()=>{if(players.length<=3)return;players.splice(i,1);renderPlayers()});row.append(n,input,del);box.append(row)});$("playerCount").textContent=players.length+" Spieler";$("addPlayer").disabled=false;$("removePlayer").disabled=players.length<=3}
-$("addPlayer").addEventListener("click",()=>{players.push({name:"Spieler "+(players.length+1),score:0});renderPlayers();saveSettings()});
-$("removePlayer").addEventListener("click",()=>{if(players.length>3){players.pop();renderPlayers();saveSettings()}});
-function chooseWord(){const key=$("category").value;const available=key==="all"?Object.keys(WORDS):[key];let pool=available.flatMap(cat=>(WORDS[cat]||[]).map(value=>({cat,value}))).filter(item=>!usedWords.has(item.value));if(!pool.length){usedWords.clear();pool=available.flatMap(cat=>(WORDS[cat]||[]).map(value=>({cat,value}))).filter(item=>item.value!==lastWord)}const picked=pool[Math.floor(Math.random()*pool.length)];category=picked.cat;word=picked.value;lastWord=word;usedWords.add(word)}
-function beginRound(){players.forEach((p,i)=>{p.name=p.name.trim()||"Spieler "+(i+1)});saveSettings();if(new Set(players.map(p=>p.name.toLocaleLowerCase())).size!==players.length){alert("Bitte verwendet unterschiedliche Spielernamen.");return}maxRounds=Number($("rounds").value);round=1;chooseWord();imposter=Math.floor(Math.random()*players.length);roles=players.map((_,i)=>i===imposter?"imposter":"crew");startReveal()}
-$("start").addEventListener("click",beginRound);
-function startReveal(){clueIndex=0;show("reveal");renderReveal()}
-function renderReveal(){$("revealProgress").textContent=(clueIndex+1)+" / "+players.length;$("revealName").textContent=players[clueIndex].name;$("roleCard").classList.add("hidden");$("showRole").classList.remove("hidden");$("hideRole").classList.add("hidden");$("revealHint").textContent="Tippe erst dann auf Anzeigen, wenn niemand sonst auf den Bildschirm schaut."}
-$("showRole").addEventListener("click",()=>{const isSpy=roles[clueIndex]==="imposter";$("roleCard").classList.remove("hidden");$("roleCard").classList.toggle("imposter",isSpy);$("roleLabel").textContent=isSpy?"DU BIST DER IMPOSTER":"DEIN GEHEIMES WORT";$("secretWord").textContent=isSpy?"IMPOSTER":word;$("roleDescription").textContent=isSpy?"Du kennst das Wort nicht. Höre gut zu, bluffe und versuche es zu erraten.": "Merke dir das Wort. Gib einen passenden Hinweis, ohne es direkt zu verraten.";$("showRole").classList.add("hidden");$("hideRole").classList.remove("hidden")});
-$("hideRole").addEventListener("click",()=>{clueIndex++;if(clueIndex<players.length)renderReveal();else startClues()});
-function startClues(){round=1;clueIndex=0;show("clues");renderClue()}
-function renderClue(){$("roundBadge").textContent="Runde "+round+" / "+maxRounds;$("clueName").textContent=players[clueIndex].name;$("cluePosition").textContent="Hinweis "+(clueIndex+1)+" von "+players.length;$("clueTrack").replaceChildren();players.forEach((p,i)=>{const chip=document.createElement("span");chip.className="turn-chip"+(i<clueIndex?" done":i===clueIndex?" active":"");chip.textContent=p.name;$("clueTrack").append(chip)});$("nextClue").textContent=clueIndex===players.length-1?(round<maxRounds?"Runde abschließen →":"Zur Abstimmung →"):"Hinweis gegeben · Weiter →";$("toVote").classList.toggle("hidden",round===maxRounds&&clueIndex===0)}
-$("nextClue").addEventListener("click",()=>{clueIndex++;if(clueIndex>=players.length){if(round<maxRounds){round++;clueIndex=0;renderClue()}else startVote()}else renderClue()});
-$("toVote").addEventListener("click",startVote);
-function startVote(){voterIndex=0;votes=Array(players.length).fill(-1);selectedVote=-1;show("vote");renderVote()}
-function renderVote(){$("voteProgress").textContent=(voterIndex+1)+" / "+players.length;$("voterName").textContent=players[voterIndex].name+" stimmt ab";$("voteList").replaceChildren();players.forEach((p,i)=>{if(i===voterIndex)return;const b=document.createElement("button");b.type="button";b.className="vote-option"+(selectedVote===i?" selected":"");const av=document.createElement("span");av.className="avatar";av.textContent=p.name.trim().charAt(0).toUpperCase();const label=document.createElement("span");label.textContent=p.name;b.append(av,label);b.addEventListener("click",()=>{selectedVote=i;renderVote()});$("voteList").append(b)});$("castVote").disabled=selectedVote<0;$("castVote").textContent=voterIndex===players.length-1?"Abstimmung abschließen":"Stimme geheim abgeben →"}
-$("castVote").addEventListener("click",()=>{if(selectedVote<0)return;votes[voterIndex]=selectedVote;voterIndex++;selectedVote=-1;if(voterIndex<players.length)renderVote();else resolveVotes()});
-function resolveVotes(){const counts=players.map((_,i)=>votes.filter(v=>v===i).length);const high=Math.max(...counts);const top=counts.map((n,i)=>n===high?i:-1).filter(i=>i>=0);if(top.length!==1){winner="tie";finishRound("tie");return}const eliminated=top[0];if(eliminated===imposter){$("guessName").textContent=players[imposter].name;$("guessInput").value="";show("guess")}else{winner="imposter";finishRound("imposter")}}
-$("submitGuess").addEventListener("click",()=>{const guess=$("guessInput").value.trim();if(!guess){$("guessInput").focus();return}finishRound(guess.localeCompare(word,"de",{sensitivity:"base"})===0?"guess":"crew")});
-$("guessInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitGuess").click()});
-$("skipGuess").addEventListener("click",()=>finishRound("crew"));
-function finishRound(outcome){roundFinished=true;let title="",message="",crewWon=false,imposterWon=false;if(outcome==="tie"){title="Unentschieden!";message="Die Stimmen sind gleich verteilt. Niemand wurde eindeutig entlarvt – der Imposter entkommt.";imposterWon=true}else if(outcome==="imposter"){title="Der Imposter entkommt!";message=players[imposter].name+" wurde nicht gewählt. Die Crew lag daneben.";imposterWon=true}else if(outcome==="guess"){title="Der Imposter gewinnt!";message=players[imposter].name+" wurde entlarvt, hat aber das geheime Wort richtig erraten: "+word;imposterWon=true}else{title="Die Crew gewinnt!";message="Der Imposter wurde entlarvt und konnte das Wort nicht erraten.";crewWon=true}
-if(crewWon)players.forEach((p,i)=>{if(i!==imposter)p.score++});if(imposterWon)players[imposter].score+=outcome==="guess"?2:1;saveSettings();buzz(55);
-$("resultTitle").textContent=title;$("resultText").textContent=message;$("resultBox").classList.toggle("bad",imposterWon);$("answerWord").textContent=word;$("answerCategory").textContent="Kategorie: "+(CATEGORY_NAMES[category]||category);$("imposterReveal").textContent="Der Imposter war: "+players[imposter].name;
-$("scoreList").replaceChildren();[...players].sort((a,b)=>b.score-a.score).forEach(p=>{const row=document.createElement("div");row.className="score-row";const name=document.createElement("span");name.textContent=p.name;const score=document.createElement("strong");score.textContent=p.score+" Punkt"+(p.score===1?"":"e");row.append(name,score);$("scoreList").append(row)});show("result")}
-$("nextGame").addEventListener("click",()=>{chooseWord();imposter=Math.floor(Math.random()*players.length);roles=players.map((_,i)=>i===imposter?"imposter":"crew");startReveal()});
-$("newLobby").addEventListener("click",()=>{renderPlayers();show("setup")});
-if(saved.category&&[...$("category").options].some(o=>o.value===saved.category))$("category").value=saved.category;
-if(saved.rounds)$("rounds").value=saved.rounds;
-$("category").addEventListener("change",saveSettings);$("rounds").addEventListener("change",saveSettings);
-renderPlayers();show("setup");
-</script>
-<script id="voidforge-studio-profile">window.addEventListener('voidforge:game-settings-change',event=>{const q=event.detail?.settings||{};if(q.category!==undefined){const el=document.getElementById('category');if(el){el.value=q.category;el.dispatchEvent(new Event('change',{bubbles:true}));}}if(q.rounds!==undefined){const el=document.getElementById('rounds');if(el){el.value=String(q.rounds);el.dispatchEvent(new Event('change',{bubbles:true}));}}if(q.soundEnabled!==undefined){const el=document.getElementById('soundToggle');if(el&&String(el.getAttribute('aria-pressed'))!==String(!!q.soundEnabled))el.click();}});</script></body>
+  <p>This game has moved to <a id="destination" href="../games/">the VoidForge games library</a>.</p>
+  <script>
+    const slug = location.pathname.split("/").filter(Boolean)[0];
+    if (slug) document.getElementById("destination").href = "../games/" + encodeURIComponent(slug) + "/";
+  </script>
+</body>
 </html>

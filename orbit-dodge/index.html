@@ -1,21 +1,26 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Orbit Dodge · VoidForge</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#172c50,#070c16 65%);color:#eef5ff;font:15px system-ui;display:grid;place-items:center;padding:18px}.game{width:min(100%,760px)}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}h1{font-size:clamp(24px,5vw,38px);margin:0;letter-spacing:-1.5px}h1 span{color:#79adff}.stats{display:flex;gap:10px}.stat{padding:9px 13px;border:1px solid #ffffff20;background:#ffffff09;border-radius:12px;color:#9fb4d3}.stat b{display:block;color:#fff;font-size:19px}canvas{display:block;width:100%;aspect-ratio:16/10;background:#080f1d;border:1px solid #5278aa55;border-radius:20px;box-shadow:0 25px 70px #0008;touch-action:none}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;color:#9fb4d3;font-size:13px}.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,#65a2ff,#326bd0);color:white;font-weight:750;cursor:pointer}.pad{display:flex;justify-content:center;gap:14px;margin-top:14px}.pad button{width:68px;height:52px;border:1px solid #8eb8ff44;border-radius:14px;background:#162b49;color:white;font-size:22px;touch-action:none}@media(min-width:700px){.pad{display:none}}
-</style><style id="voidforge-mobile-compat">:root{color-scheme:dark}*,*::before,*::after{box-sizing:border-box}html{width:100%;min-width:0;min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}body{width:100%;min-width:0;max-width:100%;min-height:100svh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}img,svg,video,iframe,canvas{max-width:100%}canvas{touch-action:none;-webkit-user-select:none;user-select:none}button,[role="button"],input,select,textarea{font:inherit;touch-action:manipulation}button,[role="button"]{min-height:44px}:focus-visible{outline:2px solid #75baff;outline-offset:3px}@media(max-width:700px),(pointer:coarse){body{min-height:100dvh;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}h1{font-size:clamp(21px,6vw,32px);overflow-wrap:anywhere}main,.app,.shell,.game,.container,.game-container,.gameContainer,.stage,.wrapper,.arena{width:100%;max-width:100%;min-width:0}canvas{max-width:100%;height:auto}button,[role="button"]{min-width:44px;min-height:46px}.controls,.pad,.actions,.mobile,.mobile-controls,#mobile,#mobileControls{max-width:100%;gap:8px;flex-wrap:wrap}.stats,.toolbar,.topbar,.header,.bottom,.bar{max-width:100%;flex-wrap:wrap}input,select,textarea{max-width:100%;min-width:0}}@media(orientation:landscape) and (max-height:520px){body{min-height:100dvh}.shell,.app,.game{padding-top:6px;padding-bottom:6px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}</style></head><body><main class="game"><header><div><h1>ORBIT <span>DODGE</span></h1><small style="color:#8da6c8">Avoid the incoming energy gates</small></div><div class="stats"><div class="stat">SCORE<b id="score">0</b></div><div class="stat">BEST<b id="best">0</b></div></div></header><canvas id="c" width="800" height="500" aria-label="Orbit Dodge game area"></canvas><div class="bar"><span id="msg">Move with ← → or A / D. Touch the controls on mobile.</span><button class="btn" id="start">Start game</button></div><div class="pad"><button id="left">←</button><button id="right">→</button></div></main><script>
-(()=>{"use strict";
-const c=document.querySelector("#c"),x=c.getContext("2d"),scoreEl=document.querySelector("#score"),bestEl=document.querySelector("#best"),msg=document.querySelector("#msg"),start=document.querySelector("#start");
-let player,blocks,score=0,best=0,running=false,last=0,spawn=0,keys={},raf=0;
-try{best=Number(localStorage.getItem("orbitBest")||0)||0}catch{}bestEl.textContent=best;
-function reset(){cancelAnimationFrame(raf);player={x:400,y:435,r:15};blocks=[];score=0;spawn=0;scoreEl.textContent="0";running=true;last=0;start.textContent="Restart";msg.textContent="Stay alive and dodge the gates!";raf=requestAnimationFrame(loop)}
-function move(dir){if(running)player.x=Math.max(22,Math.min(778,player.x+dir*24))}
-function end(){if(!running)return;running=false;cancelAnimationFrame(raf);best=Math.max(best,Math.floor(score));try{localStorage.setItem("orbitBest",String(best))}catch{}bestEl.textContent=String(best);msg.textContent="Game over · You scored "+Math.floor(score);start.textContent="Play again"}
-function loop(t){if(!running)return;const dt=Math.min((t-last)/16.67||1,2);last=t;if(document.hidden){raf=requestAnimationFrame(loop);return}if(keys.arrowleft||keys.a||keys.left)move(-1);if(keys.arrowright||keys.d||keys.right)move(1);spawn+=dt;if(spawn>Math.max(20,54-score*.12)){spawn=0;const gap=110+Math.random()*65,center=90+Math.random()*620;blocks.push({y:-35,gap,center,h:24,speed:3+Math.min(5,score/100)})}x.clearRect(0,0,800,500);const bg=x.createLinearGradient(0,0,0,500);bg.addColorStop(0,"#101f38");bg.addColorStop(1,"#080e1a");x.fillStyle=bg;x.fillRect(0,0,800,500);x.strokeStyle="#8db9ff12";for(let i=0;i<12;i++){x.beginPath();x.moveTo(i*75,0);x.lineTo(i*75,500);x.stroke()}for(const b of blocks){b.y+=b.speed*dt;x.fillStyle="#ff668c";x.shadowColor="#ff426d";x.shadowBlur=18;x.fillRect(0,b.y,b.center-b.gap/2,b.h);x.fillRect(b.center+b.gap/2,b.y,800,b.h);x.shadowBlur=0;if(player.y+player.r>b.y&&player.y-player.r<b.y+b.h&&(player.x-player.r<b.center-b.gap/2||player.x+player.r>b.center+b.gap/2)){end();return}}blocks=blocks.filter(b=>b.y<530);score+=dt*.18;scoreEl.textContent=String(Math.floor(score));x.beginPath();x.arc(player.x,player.y,player.r,0,Math.PI*2);x.fillStyle="#a9d0ff";x.shadowColor="#63a5ff";x.shadowBlur=25;x.fill();x.shadowBlur=0;x.beginPath();x.arc(player.x,player.y,5,0,Math.PI*2);x.fillStyle="#fff";x.fill();raf=requestAnimationFrame(loop)}
-window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();if(e.key===" "&&!running){reset();return}keys[e.key.toLowerCase()]=true});
-window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false});
-[["left",-1],["right",1]].forEach(([id,d])=>{const b=document.getElementById(id);b.addEventListener("pointerdown",e=>{e.preventDefault();keys[d<0?"left":"right"]=true});["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>b.addEventListener(type,()=>keys[d<0?"left":"right"]=false))});
-c.addEventListener("pointermove",e=>{if(!running||e.buttons===0)return;const r=c.getBoundingClientRect();player.x=Math.max(15,Math.min(785,(e.clientX-r.left)/r.width*800))});
-start.addEventListener("click",reset);document.addEventListener("visibilitychange",()=>{last=0});window.addEventListener("pagehide",()=>{running=false;cancelAnimationFrame(raf)},{once:true});
-window.addEventListener("voidforge:game-settings-change",e=>{const q=e.detail?.settings||{};});
-x.fillStyle="#fff";x.font="20px system-ui";x.textAlign="center";x.fillText("Press Start to play",400,250);
-})();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moving game · VoidForge Studios</title>
+  <script>
+    (() => {
+      const slug = location.pathname.split("/").filter(Boolean)[0];
+      if (!slug) return;
+      const destination = new URL("/games/" + encodeURIComponent(slug) + "/", location.origin);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination.href);
+    })();
+  </script>
+</head>
+<body>
+  <p>This game has moved to <a id="destination" href="../games/">the VoidForge games library</a>.</p>
+  <script>
+    const slug = location.pathname.split("/").filter(Boolean)[0];
+    if (slug) document.getElementById("destination").href = "../games/" + encodeURIComponent(slug) + "/";
+  </script>
+</body>
+</html>

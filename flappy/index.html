@@ -1,17 +1,26 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080612"><title>VoidForge Flappy</title><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:22px 10px 30px;background:radial-gradient(ellipse at top,#21183e,#080612 68%);color:#fff;text-align:center;font:16px system-ui}.wrap{width:min(96vw,500px);margin:auto}h1{margin:0;font-size:clamp(28px,7vw,42px)}p{color:#aaa4c4}canvas{display:block;width:100%;height:auto;background:linear-gradient(#121a39,#1c3150);border:1px solid #51466f;border-radius:16px;touch-action:none}.controls{display:flex;justify-content:center;gap:9px;margin:14px}.btn{min-height:46px;padding:11px 22px;border:1px solid #ffffff25;border-radius:12px;background:linear-gradient(120deg,#17677c,#49316e);color:#fff;font-weight:800}.status{min-height:24px;color:#70e7ff;font-weight:700}.hint{font-size:12px;color:#8f88a8}
-</style></head><body><main class="wrap"><h1>VoidForge Flappy</h1><p>Tap or press Space to fly through the gates.</p><canvas id="game" width="480" height="640" aria-label="Flappy game"></canvas><div class="controls"><button class="btn" id="action">Start Game</button></div><p class="status" id="status" aria-live="polite">Ready when you are.</p><p class="hint">Your best score is saved on this device.</p></main>
-<script>
-(()=>{"use strict";const c=document.getElementById("game"),ctx=c.getContext("2d"),$=id=>document.getElementById(id),W=480,H=640;let birdY=300,velocity=0,score=0,best=0,pipes=[],mode="ready",last=0,spawnTimer=0,gravity=.34,flapStrength=7.6,pipeSpeed=2.8,raf=0;
-try{best=Number(localStorage.getItem("voidforge-flappy-best")||0)||0}catch{}
-function reset(){birdY=300;velocity=0;score=0;pipes=[];spawnTimer=0;mode="ready";$("status").textContent="Tap Start to begin."; $("action").textContent="Start Game";draw()}
-function start(){if(mode==="over"){reset();return}if(mode==="ready"){mode="playing";$("status").textContent="Score 0";$("action").textContent="Flap"}flap()}
-function flap(){if(mode==="ready"){mode="playing";$("action").textContent="Flap"}if(mode==="playing")velocity=-flapStrength}
-function end(){mode="over";if(score>best){best=score;try{localStorage.setItem("voidforge-flappy-best",String(best))}catch{}}$("status").textContent="Game over · Score "+score+" · Best "+best;$("action").textContent="Play Again"}
-function draw(){ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#172a4a");sky.addColorStop(1,"#17203a");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);ctx.fillStyle="#ffffff12";for(let i=0;i<8;i++){ctx.beginPath();ctx.arc((i*83+40)%W,80+(i%3)*42,24,0,Math.PI*2);ctx.fill()}pipes.forEach(p=>{ctx.fillStyle="#55d6a5";ctx.fillRect(p.x,0,58,p.gapY-76);ctx.fillRect(p.x,p.gapY+76,58,H-p.gapY-76);ctx.fillStyle="#2b9d7a";ctx.fillRect(p.x-4,p.gapY-90,66,14);ctx.fillRect(p.x-4,p.gapY+76,66,14)});ctx.fillStyle="#ffd36a";ctx.beginPath();ctx.arc(104,birdY,16,0,Math.PI*2);ctx.fill();ctx.fillStyle="#17101e";ctx.beginPath();ctx.arc(110,birdY-5,3,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 32px system-ui";ctx.textAlign="center";ctx.fillText(String(score),W/2,48);if(mode!=="playing"){ctx.fillStyle="#07101bd9";ctx.fillRect(35,260,W-70,112);ctx.fillStyle="#fff";ctx.font="bold 24px system-ui";ctx.fillText(mode==="over"?"GAME OVER":"READY",W/2,305);ctx.font="15px system-ui";ctx.fillText(mode==="over"?"Tap Play Again":"Tap Start or press Space",W/2,338)}}
-function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min((t-last||16.67)/16.67,2);last=t;if(document.hidden){return}if(mode==="playing"){velocity+=gravity*dt;birdY+=velocity*dt;spawnTimer+=dt;if(spawnTimer>=92){spawnTimer=0;pipes.push({x:W,gapY:150+Math.random()*330,passed:false})}pipes.forEach(p=>{p.x-=pipeSpeed*dt;if(!p.passed&&p.x+58<104){p.passed=true;score++;$("status").textContent="Score "+score}if(104+16>p.x&&104-16<p.x+58&&(birdY-16<p.gapY-76||birdY+16>p.gapY+76))end()});pipes=pipes.filter(p=>p.x>-70);if(birdY<16||birdY>H-16)end()}draw()}
-function action(){if(mode==="over")reset();else if(mode==="ready")start();else flap()}
-c.addEventListener("pointerdown",e=>{e.preventDefault();action()});$("action").addEventListener("click",action);window.addEventListener("keydown",e=>{if(e.code==="Space"||e.key==="ArrowUp"){e.preventDefault();action()}});document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="playing"){mode="ready";$("status").textContent="Paused — tap Start to resume.";}});window.addEventListener("voidforge:game-settings-change",e=>{const s=e.detail?.settings||{};if(Number.isFinite(+s.gravity))gravity=Math.max(.1,Math.min(.8,+s.gravity));if(Number.isFinite(+s.flapStrength))flapStrength=Math.max(4,Math.min(12,+s.flapStrength));if(Number.isFinite(+s.pipeSpeed))pipeSpeed=Math.max(1,Math.min(6,+s.pipeSpeed))});reset();raf=requestAnimationFrame(tick);window.addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
-})();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moving game · VoidForge Studios</title>
+  <script>
+    (() => {
+      const slug = location.pathname.split("/").filter(Boolean)[0];
+      if (!slug) return;
+      const destination = new URL("/games/" + encodeURIComponent(slug) + "/", location.origin);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination.href);
+    })();
+  </script>
+</head>
+<body>
+  <p>This game has moved to <a id="destination" href="../games/">the VoidForge games library</a>.</p>
+  <script>
+    const slug = location.pathname.split("/").filter(Boolean)[0];
+    if (slug) document.getElementById("destination").href = "../games/" + encodeURIComponent(slug) + "/";
+  </script>
+</body>
+</html>

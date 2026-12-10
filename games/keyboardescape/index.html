@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SkyForge Multiplayer</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#050912;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+canvas{
+  display:block;
+  touch-action:none;
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+  color:#fff;
+}
+
+#menu{
+  position:fixed;
+  z-index:20;
+  width:min(500px,calc(100vw - 24px));
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  padding:28px;
+  border-radius:22px;
+  background:rgba(5,11,24,.94);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 100px rgba(0,0,0,.55);
+  transition:all .25s ease;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+.logo{
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-2px;
+}
+
+.logo span{
+  color:#43b9ff;
+}
+
+.sub{
+  color:#8796ad;
+  font-size:13px;
+  margin-top:5px;
+  margin-bottom:22px;
+}
+
+label{
+  display:block;
+  color:#7f8da4;
+  font-size:11px;
+  font-weight:800;
+  margin:12px 0 6px;
+}
+
+input{
+  width:100%;
+  height:46px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.055);
+  border-radius:12px;
+  outline:none;
+  color:#fff;
+  padding:0 13px;
+}
+
+input:focus{
+  border-color:#43b9ff;
+}
+
+.btn{
+  width:100%;
+  height:48px;
+  border:0;
+  border-radius:12px;
+  margin-top:10px;
+  font-weight:900;
+  transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+
+#menu .btn:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.12);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+
+#menu .btn:active{
+  transform:translateY(1px) scale(.99);
+}
+
+.primary{
+  background:linear-gradient(135deg,#078cff,#6c4dff);
+}
+
+.secondary{
+  background:rgba(255,255,255,.08);
+}
+
+.smallRow{
+  display:flex;
+  gap:8px;
+}
+
+.smallRow input{
+  flex:1;
+}
+
+.smallRow button{
+  width:100px;
+  border:0;
+  border-radius:12px;
+  background:#1b2c46;
+  font-weight:800;
+}
+
+#joinBox{
+  display:none;
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+#roomBox{
+  display:none;
+  margin-top:10px;
+  padding:10px;
+  border-radius:14px;
+  background:rgba(60,180,255,.07);
+  border:1px solid rgba(60,180,255,.15);
+}
+
+.roomTitle{
+  color:#69c8ff;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+#roomId{
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+#inviteLink{
+  margin-top:8px;
+  color:#8999b1;
+  font-size:10px;
+  word-break:break-all;
+  line-height:1.5;
+}
+
+#status{
+  min-height:20px;
+  margin-top:14px;
+  color:#9aaac1;
+  font-size:12px;
+}
+
+#menu.playing{
+  left:50%;
+  top:14px;
+  transform:translateX(-50%);
+  width:min(280px,calc(100vw - 28px));
+  padding:11px;
+  border-radius:15px;
+  z-index:40;
+  max-height:calc(100vh - 28px);
+  overflow:auto;
+}
+
+#menu.playing .logo{font-size:20px;letter-spacing:-1px}
+#menu.playing .sub,
+#menu.playing > label,
+#menu.playing > #name,
+#menu.playing > #create,
+#menu.playing > #showJoin,
+#menu.playing > #joinBox{display:none!important}
+#menu.playing #roomBox{display:block!important;margin-top:0}
+#menu.playing #status{margin-top:6px;font-size:11px}
+
+.roomActions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:9px;
+}
+
+.roomActions button{
+  height:40px;
+  border:0;
+  border-radius:10px;
+  color:#fff;
+  background:rgba(255,255,255,.09);
+  font-weight:900;
+  cursor:pointer;
+}
+
+.roomActions button:hover{background:rgba(255,255,255,.15)}
+
+#closeRoomPanel{
+  width:100%;
+  margin-top:8px;
+  height:36px;
+  border:0;
+  border-radius:10px;
+  color:#9fb0c7;
+  background:rgba(255,255,255,.05);
+  font-weight:800;
+}
+
+@media(max-width:700px){
+  #menu.playing{
+    left:50%;
+    top:8px;
+    width:min(260px,calc(100vw - 16px));
+    padding:9px;
+  }
+}
+
+#game{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+}
+
+#game > *{
+  pointer-events:auto;
+}
+
+#top{
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none;
+}
+
+.hud{
+  padding:10px 14px;
+  border-radius:13px;
+  background:rgba(5,10,20,.65);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+}
+
+#players{
+  color:#9eb0c9;
+  font-size:12px;
+  margin-top:3px;
+}
+
+#ping{
+  color:#63d1ff;
+  font-size:12px;
+}
+
+#crosshair{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:18px;
+  height:18px;
+  transform:translate(-50%,-50%);
+  opacity:.65;
+  pointer-events:none;
+}
+
+#crosshair:before,
+#crosshair:after{
+  content:"";
+  position:absolute;
+  background:white;
+}
+
+#crosshair:before{
+  width:2px;
+  height:18px;
+  left:8px;
+}
+
+#crosshair:after{
+  width:18px;
+  height:2px;
+  top:8px;
+}
+
+#chat{
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  width:min(350px,calc(100vw - 24px));
+}
+
+#messages{
+  max-height:180px;
+  overflow:auto;
+}
+
+.msg{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  padding:7px 10px;
+  margin:4px 0;
+  border-radius:10px;
+  background:rgba(5,10,20,.7);
+  font-size:12px;
+}
+
+.msg b{
+  color:#55c4ff;
+}
+
+#chatForm{
+  display:flex;
+  gap:6px;
+  margin-top:7px;
+}
+
+#chatInput{
+  height:40px;
+}
+
+#chatSend{
+  width:55px;
+  border:0;
+  border-radius:10px;
+  background:#078cff;
+  font-weight:900;
+}
+
+#leave{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  width:75px;
+  height:40px;
+  border:0;
+  border-radius:10px;
+  background:#a72d3b;
+  font-size:11px;
+  font-weight:900;
+}
+
+/* MOBILE CONTROLS */
+
+#mobile{
+  display:none;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+#lookArea{
+  position:absolute;
+  right:0;
+  top:0;
+  width:58%;
+  height:72%;
+  pointer-events:auto;
+  touch-action:none;
+}
+
+#joystick{
+  position:absolute;
+  left:22px;
+  bottom:28px;
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.12);
+  pointer-events:auto;
+  touch-action:none;
+}
+
+#stick{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:56px;
+  height:56px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(67,185,255,.78);
+}
+
+.action{
+  position:absolute;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:50%;
+  background:rgba(8,18,35,.8);
+  font-size:11px;
+  font-weight:900;
+  pointer-events:auto;
+  touch-action:none;
+}
+
+#jump{
+  right:24px;
+  bottom:42px;
+  width:72px;
+  height:72px;
+}
+
+#run{
+  right:108px;
+  bottom:30px;
+  width:58px;
+  height:58px;
+}
+
+@media(max-width:700px){
+  #mobile{
+    display:block;
+  }
+
+  #chat{
+    width:250px;
+    bottom:175px;
+  }
+
+  #messages{
+    max-height:100px;
+  }
+
+  #ping{
+    display:none;
+  }
+
+  #menu{
+    padding:22px;
+  }
+
+  .logo{
+    font-size:30px;
+  }
+}
+
+@media(pointer:fine){
+  #mobile{
+    display:none!important;
+  }
+}
+/* DEVICE CAPABILITY DETECTION */
+#deviceInfo{margin-top:10px;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);color:#91a2ba;font-size:10px;line-height:1.45}
+#deviceInfo b{color:#d9e8ff}
+.deviceBadges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.deviceBadge{padding:4px 7px;border-radius:7px;background:rgba(67,185,255,.09);border:1px solid rgba(67,185,255,.14)}
+.deviceBadge.off{opacity:.45;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.06)}
+html[data-input-mode="touch"] #mobile,html[data-input-mode="hybrid"] #mobile{display:block!important}
+html[data-input-mode="mouse"] #mobile{display:none!important}
+
+/* FIT ALL UI TO VIEWPORT */
+html,body{width:100%;height:100%;overflow:hidden;}
+*{box-sizing:border-box;}
+#panel{width:min(92vw,360px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;}
+#panel input,#panel button{max-width:100%;}
+#hud{max-width:calc(100vw - 24px);}
+#crosshair{pointer-events:none;}
+#chatbox{max-width:calc(100vw - 24px);}
+#deviceInfo{max-height:22dvh;overflow:auto;}
+@media(max-width:700px){
+ #panel{width:min(94vw,330px);max-height:calc(100dvh - 16px);padding:12px;}
+ #panel h1{font-size:20px;}
+ #panel .row{gap:6px;}
+ #panel button{font-size:12px;padding:8px 10px;}
+ #hud{font-size:11px;max-width:calc(100vw - 16px);}
+ #chatbox{width:min(92vw,420px);max-width:calc(100vw - 16px);}
+ #mobile{transform:scale(.82);transform-origin:bottom center;}
+}
+@media(max-width:400px){
+ #panel{width:96vw;padding:10px;}
+ #panel h1{font-size:18px;}
+ #mobile{transform:scale(.7);}
+}
+@media(max-height:600px){
+ #panel{max-height:calc(100dvh - 8px);}
+ #deviceInfo{max-height:15dvh;}
+ #mobile{transform:scale(.68);}
+}
+
+/* =========================================================
+   CLEAN ROOM HUD
+========================================================= */
+#roomBox{
+  position:fixed!important;
+  top:12px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(340px,calc(100vw - 24px));
+  margin:0!important;
+  padding:14px!important;
+  border-radius:18px!important;
+  background:rgba(7,13,24,.92)!important;
+  border:1px solid rgba(105,200,255,.20)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.05)!important;
+  backdrop-filter:blur(18px) saturate(130%);
+  z-index:100;
+}
+#roomBox.compact{
+  display:none!important;
+}
+#roomBox .roomTitle:first-child{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 8px!important;
+  color:#a9ddff;
+  font-size:9px;
+  letter-spacing:.12em;
+}
+#roomBox .roomTitle:first-child:after{
+  content:'ROOM';
+  color:#6e8099;
+  font-size:8px;
+}
+#roomId{
+  min-width:0;
+  height:38px!important;
+  padding:0 12px!important;
+  border:1px solid rgba(105,200,255,.16)!important;
+  border-radius:11px!important;
+  background:rgba(255,255,255,.055)!important;
+  color:#fff!important;
+  font-size:14px!important;
+  letter-spacing:1px!important;
+  text-align:center;
+}
+#copyId{
+  width:72px!important;
+  height:38px!important;
+  border-radius:11px!important;
+  background:rgba(67,185,255,.13)!important;
+  border:1px solid rgba(67,185,255,.18)!important;
+  color:#cfeeff!important;
+}
+#inviteLink{
+  margin-top:8px!important;
+  padding:8px 10px;
+  border-radius:9px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);
+  max-height:40px;
+  overflow:hidden;
+}
+#roomBox .btn.secondary{
+  height:34px!important;
+  margin-top:7px!important;
+  font-size:10px!important;
+}
+.roomActions{gap:7px;margin-top:7px!important}
+.roomActions button{height:34px!important;font-size:10px!important}
+#closeRoomPanel{
+  height:30px!important;
+  margin-top:7px!important;
+  font-size:9px;
+  background:transparent!important;
+}
+#roomToggle{
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:110;
+  display:none;
+  align-items:center;
+  gap:7px;
+  max-width:calc(100vw - 24px);
+  height:34px;
+  padding:0 12px;
+  border:1px solid rgba(105,200,255,.20);
+  background:rgba(7,13,24,.88);
+  backdrop-filter:blur(16px);
+  color:#dcecff;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.06em;
+  box-shadow:0 10px 35px rgba(0,0,0,.35);
+  cursor:pointer;
+}
+#roomToggle.has-room{display:flex}
+#roomToggleCode{color:#65c8ff;letter-spacing:.12em}
+#roomToggle:before{
+  content:'';
+  width:6px;height:6px;border-radius:50%;
+  background:#55d88b;
+  box-shadow:0 0 10px rgba(85,216,139,.8);
+}
+@media(max-width:700px){
+  #roomToggle{top:8px;height:32px;font-size:9px}
+  #roomBox{top:8px!important;width:min(320px,calc(100vw - 16px));padding:12px!important}
+}
+@media(max-height:600px){
+  #roomBox{top:6px!important;padding:10px!important}
+  #roomBox #inviteLink{display:none}
+  #roomBox .roomTitle[style]{display:none}
+}
+
+/* =========================================================
+   POLISHED IN-GAME ROOM UI
+========================================================= */
+#menu.playing{
+  position:fixed!important;
+  left:50%!important;
+  top:0!important;
+  transform:translateX(-50%)!important;
+  width:100%!important;
+  height:0!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+#menu.playing > *{pointer-events:none!important}
+#menu.playing #roomBox{pointer-events:auto!important}
+#menu.playing #roomToggle{pointer-events:auto!important}
+#menu.playing #status,
+#menu.playing #deviceInfo{display:none!important}
+
+#menu.playing #roomBox{
+  display:none!important;
+  position:fixed!important;
+  top:58px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(350px,calc(100vw - 28px))!important;
+  box-sizing:border-box!important;
+  padding:16px!important;
+  margin:0!important;
+  border-radius:20px!important;
+  background:rgba(8,15,28,.94)!important;
+  border:1px solid rgba(105,200,255,.22)!important;
+  box-shadow:0 20px 60px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(22px) saturate(135%)!important;
+}
+#menu.playing #roomBox:not(.compact){display:block!important}
+
+#menu.playing #roomBox .roomTitle:first-child{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  margin:0 0 9px!important;
+  color:#8fd6ff!important;
+  font-size:10px!important;
+  letter-spacing:.14em!important;
+}
+#menu.playing #roomBox .roomTitle:first-child:after{content:'ONLINE';color:#59dc96;font-size:8px}
+#menu.playing #roomId{
+  width:100%!important;
+  min-width:0!important;
+  height:44px!important;
+  box-sizing:border-box!important;
+  padding:0 12px!important;
+  border-radius:12px!important;
+  font-size:13px!important;
+  letter-spacing:.7px!important;
+  text-align:center!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#menu.playing #copyId{
+  flex:0 0 68px!important;
+  width:68px!important;
+  height:44px!important;
+  font-size:10px!important;
+  font-weight:900!important;
+}
+#menu.playing #inviteLink{
+  margin-top:10px!important;
+  padding:9px 10px!important;
+  max-height:38px!important;
+  border-radius:10px!important;
+  font-size:9px!important;
+  text-align:center!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+#menu.playing #roomBox .roomTitle[style]{
+  margin-top:11px!important;
+  margin-bottom:6px!important;
+  font-size:8px!important;
+}
+#menu.playing #copyLink{height:36px!important;margin-top:7px!important;font-size:9px!important}
+#menu.playing .roomActions{grid-template-columns:1fr 1fr!important;gap:7px!important}
+#menu.playing .roomActions button{height:36px!important;font-size:9px!important}
+#menu.playing #closeRoomPanel{height:30px!important;font-size:9px!important}
+
+#roomToggle{
+  top:14px!important;
+  height:38px!important;
+  max-width:min(300px,calc(100vw - 30px))!important;
+  padding:0 14px!important;
+  gap:8px!important;
+  font-size:10px!important;
+  letter-spacing:.05em!important;
+  white-space:nowrap!important;
+}
+#roomToggleCode{
+  display:block!important;
+  max-width:190px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+#roomToggle:after{
+  content:'⌄';
+  color:#71849d;
+  font-size:13px;
+  line-height:1;
+  margin-left:1px;
+}
+#roomToggle.has-room:hover{border-color:rgba(105,200,255,.38);background:rgba(10,20,36,.94)}
+#roomToggle.has-room:active{transform:translateX(-50%) scale(.98)}
+
+@media(max-width:700px){
+  #roomToggle{top:9px!important;height:34px!important;padding:0 11px!important;font-size:9px!important}
+  #roomToggleCode{max-width:145px!important}
+  #menu.playing #roomBox{top:50px!important;width:min(330px,calc(100vw - 20px))!important;padding:13px!important;border-radius:17px!important}
+}
+@media(max-height:600px){
+  #menu.playing #roomBox{top:46px!important;padding:11px!important}
+  #menu.playing #inviteLink,#menu.playing #copyLink{display:none!important}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+  <div class="logo">SKY<span>FORGE</span></div>
+  <div class="sub">Public WebRTC multiplayer platform</div>
+
+  <label>PLAYER NAME</label>
+  <input id="name" maxlength="18" placeholder="Enter your name">
+
+  <button id="create" class="btn primary">CREATE ROOM</button>
+  <button id="showJoin" class="btn secondary">JOIN ROOM</button>
+
+  <div id="roomBox">
+    <div class="roomTitle">YOUR ROOM ID</div>
+    <div class="smallRow">
+      <input id="roomId" readonly>
+      <button id="copyId">COPY</button>
+    </div>
+
+    <div class="roomTitle" style="margin-top:14px">INVITE LINK</div>
+    <div id="inviteLink"></div>
+    <button id="copyLink" class="btn secondary">COPY INVITE LINK</button>
+
+    <div class="roomActions">
+      <button id="shareRoom">SHARE ROOM</button>
+      <button id="newRoom">NEW ROOM</button>
+    </div>
+    <button id="closeRoomPanel">HIDE ROOM PANEL</button>
+  </div>
+  <button id="roomToggle" type="button">ROOM · <span id="roomToggleCode">----</span></button>
+
+  <div id="joinBox">
+    <label>ROOM ID OR INVITE LINK</label>
+    <input id="joinInput" placeholder="Paste Room ID or invite link">
+    <button id="join" class="btn primary">JOIN ROOM</button>
+  </div>
+
+  <div id="status">Ready.</div>
+  <div id="deviceInfo" aria-live="polite">
+    <b>DEVICE SUPPORT</b>
+    <div id="deviceSummary">Detecting...</div>
+    <div class="deviceBadges" id="deviceBadges"></div>
+  </div>
+</div>
+
+<div id="game">
+  <div id="top">
+    <div class="hud">
+      <b>SKYFORGE</b>
+      <div id="players">Players: 1</div>
+    </div>
+    <div id="ping" class="hud">P2P</div>
+  </div>
+
+  <div id="crosshair"></div>
+
+  <div id="chat">
+    <div id="messages"></div>
+    <form id="chatForm">
+      <input id="chatInput" maxlength="100" placeholder="Chat...">
+      <button id="chatSend">→</button>
+    </form>
+  </div>
+
+  <button id="leave">LEAVE</button>
+
+  <div id="mobile">
+    <div id="lookArea"></div>
+    <div id="joystick">
+      <div id="stick"></div>
+    </div>
+    <button id="jump" class="action">JUMP</button>
+    <button id="run" class="action">RUN</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { createBattleZoneShaders } from "../fortnite/js/battlezone-shaders.js";
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+const WORLD = 220;
+const WALK = 6;
+const RUN = 10;
+const GRAVITY = 22;
+const JUMP = 8;
+const NET_RATE = 30;
+
+/* =========================================================
+   CORRECTED PEERJS CONFIG
+========================================================= */
+const PEER_CONFIG = {
+  debug: 1,
+  config: {
+    iceServers: [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun1.l.google.com:19302" },
+      { urls: "stun:stun2.l.google.com:19302" }
+    ]
+  }
+};
+
+/* =========================================================
+   UI ELEMENTS
+========================================================= */
+const menu = document.getElementById("menu");
+const game = document.getElementById("game");
+const nameInput = document.getElementById("name");
+const createBtn = document.getElementById("create");
+const showJoin = document.getElementById("showJoin");
+const joinBox = document.getElementById("joinBox");
+const joinInput = document.getElementById("joinInput");
+const joinBtn = document.getElementById("join");
+const roomBox = document.getElementById("roomBox");
+const roomIdInput = document.getElementById("roomId");
+const inviteLink = document.getElementById("inviteLink");
+const copyId = document.getElementById("copyId");
+const copyLink = document.getElementById("copyLink");
+const status = document.getElementById("status");
+const playersText = document.getElementById("players");
+const pingText = document.getElementById("ping");
+const messages = document.getElementById("messages");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const leave = document.getElementById("leave");
+
+/* =========================================================
+   DEVICE / INPUT CAPABILITY DETECTION
+========================================================= */
+const deviceSummary = document.getElementById("deviceSummary");
+const deviceBadges = document.getElementById("deviceBadges");
+const mobileControls = document.getElementById("mobile");
+const DEVICE = {touch:false,keyboard:false,mouse:false,pen:false,gamepad:false,orientation:false,fullscreen:false,clipboard:false,webrtc:false,webgl:false,hover:false};
+
+function detectDeviceCapabilities(){
+  const nav=navigator;
+  DEVICE.touch=("ontouchstart" in window)||(nav.maxTouchPoints||0)>0;
+  DEVICE.mouse=matchMedia("(any-pointer:fine)").matches||matchMedia("(pointer:fine)").matches;
+  DEVICE.keyboard=DEVICE.mouse || !!nav.keyboard;
+  DEVICE.pen=DEVICE.touch && matchMedia("(any-pointer:fine)").matches;
+  DEVICE.gamepad=!!(nav.getGamepads && [...nav.getGamepads()].some(Boolean));
+  DEVICE.orientation="orientation" in screen || "onorientationchange" in window;
+  DEVICE.fullscreen=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+  DEVICE.clipboard=!!(nav.clipboard && window.isSecureContext);
+  DEVICE.webrtc=!!(window.RTCPeerConnection||window.webkitRTCPeerConnection);
+  DEVICE.webgl=!!window.WebGLRenderingContext;
+  DEVICE.hover=matchMedia("(any-hover:hover)").matches;
+
+  const type=DEVICE.touch&&DEVICE.mouse?"Hybrid / Touch + Keyboard + Pointer":DEVICE.touch?"Touch device":DEVICE.mouse?"Keyboard + Mouse / Pointer":"Basic pointer device";
+  deviceSummary.textContent=type;
+  document.documentElement.dataset.inputMode=DEVICE.touch&&DEVICE.mouse?"hybrid":DEVICE.touch?"touch":"mouse";
+
+  const items=[["⌨ Keyboard",DEVICE.keyboard],["🖱 Mouse",DEVICE.mouse],["👆 Touch",DEVICE.touch],["✎ Pen",DEVICE.pen],["🎮 Gamepad",DEVICE.gamepad],["↔ Orientation",DEVICE.orientation],["⛶ Fullscreen",DEVICE.fullscreen],["📋 Clipboard",DEVICE.clipboard],["🌐 WebRTC",DEVICE.webrtc],["⚡ WebGL",DEVICE.webgl]];
+  deviceBadges.innerHTML="";
+  for(const [label,supported] of items){
+    const el=document.createElement("span");
+    el.className="deviceBadge"+(supported?"":" off");
+    el.textContent=label+(supported?" ✓":" —");
+    deviceBadges.appendChild(el);
+  }
+  if(mobileControls) mobileControls.style.display=DEVICE.touch?"block":"";
+}
+
+addEventListener("gamepadconnected",detectDeviceCapabilities);
+addEventListener("gamepaddisconnected",detectDeviceCapabilities);
+addEventListener("resize",detectDeviceCapabilities);
+detectDeviceCapabilities();
+setTimeout(detectDeviceCapabilities,500);
+
+/* =========================================================
+   NETWORK STATE
+========================================================= */
+let peer = null;
+let myId = "";
+let hostId = "";
+let isHost = false;
+let started = false;
+const connections = new Map();
+const remotePlayers = new Map();
+let lastSend = 0;
+let lastPing = 0;
+
+/* =========================================================
+   THREE JS SCENE SETUP
+========================================================= */
+let scene, camera, renderer, clock, localMesh, world, postFX = null;
+
+/* =========================================================
+   PLAYER STATE
+========================================================= */
+const me = {
+  name: "",
+  pos: new THREE.Vector3(0, 0.02, 0),
+  vel: new THREE.Vector3(0, 0, 0),
+  yaw: 0,
+  pitch: 0,
+  grounded: false,
+  running: false
+};
+
+/* =========================================================
+   INPUT STATE
+========================================================= */
+const keys = {};
+let joyX = 0;
+let joyY = 0;
+let joyActive = false;
+let lookActive = false;
+let lookX = 0;
+let lookY = 0;
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+function initThree(){
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x071426);
+  scene.fog = new THREE.FogExp2(0x071426, .006);
+
+  camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, .05, 700);
+
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    powerPreference: "high-performance"
+  });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  document.body.appendChild(renderer.domElement);
+  postFX = createBattleZoneShaders(THREE, renderer, scene, camera, renderer.domElement, "voidforge.visuals.shared.v1");
+  postFX.setSize(innerWidth, innerHeight);
+
+  clock = new THREE.Clock();
+
+  const hemi = new THREE.HemisphereLight(0xaad8ff, 0x172235, 1.7);
+  scene.add(hemi);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 3);
+  sun.position.set(60, 100, 50);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  scene.add(sun);
+
+  world = new THREE.Group();
+  scene.add(world);
+
+  createWorld();
+  createLocalPlayer();
+
+  addEventListener("resize", resize);
+  animate();
+}
+
+/* =========================================================
+   WORLD CREATION
+========================================================= */
+function createWorld(){
+  const ground = new THREE.Mesh(
+    new THREE.BoxGeometry(WORLD, 2, WORLD),
+    new THREE.MeshStandardMaterial({ color: 0x172a40, roughness: .8 })
+  );
+  ground.position.y = -1;
+  ground.receiveShadow = true;
+  world.add(ground);
+
+  const grid = new THREE.GridHelper(WORLD, 55, 0x4d789d, 0x29435e);
+  grid.position.y = .02;
+  grid.material.transparent = true;
+  grid.material.opacity = .35;
+  world.add(grid);
+
+  const material = new THREE.MeshStandardMaterial({ color: 0x294761, roughness: .65 });
+
+  for(let i = 0; i < 80; i++){
+    const x = (Math.random() - .5) * (WORLD - 10);
+    const z = (Math.random() - .5) * (WORLD - 10);
+    const w = 2 + Math.random() * 6;
+    const h = 1 + Math.random() * 8;
+    const d = 2 + Math.random() * 6;
+
+    const block = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    block.position.set(x, h/2, z);
+    block.castShadow = true;
+    block.receiveShadow = true;
+    world.add(block);
+  }
+
+  createPlatform(-25, 10, -20, 18, 2, 18);
+  createPlatform(30, 14, -5, 20, 2, 15);
+  createPlatform(0, 20, 35, 15, 2, 15);
+
+  const starGeo = new THREE.BufferGeometry();
+  const count = 1200;
+  const positions = new Float32Array(count * 3);
+
+  for(let i = 0; i < count; i++){
+    positions[i*3] = (Math.random() - .5) * 500;
+    positions[i*3+1] = 30 + Math.random() * 230;
+    positions[i*3+2] = (Math.random() - .5) * 500;
+  }
+
+  starGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: .7 }));
+  scene.add(stars);
+}
+
+function createPlatform(x, y, z, w, h, d){
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({ color: 0x37617e, roughness: .6 })
+  );
+  mesh.position.set(x, y, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  world.add(mesh);
+}
+
+/* =========================================================
+   CHARACTER CREATION
+========================================================= */
+function createCharacter(color, name){
+  const group = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.CapsuleGeometry(.38, .95, 5, 10),
+    new THREE.MeshStandardMaterial({ color, roughness: .55 })
+  );
+  body.position.y = .9;
+  body.castShadow = true;
+  group.add(body);
+
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(.34, 16, 12),
+    new THREE.MeshStandardMaterial({ color: 0xd7efff })
+  );
+  head.position.y = 1.65;
+  head.castShadow = true;
+  group.add(head);
+
+  const tag = createNameTag(name);
+  tag.position.y = 2.35;
+  group.add(tag);
+
+  return group;
+}
+
+function createLocalPlayer(){
+  localMesh = createCharacter(0x269eff, me.name);
+  scene.add(localMesh);
+}
+
+function createNameTag(name){
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "rgba(4,10,20,.8)";
+  ctx.beginPath();
+  ctx.roundRect(35, 20, 442, 88, 22);
+  ctx.fill();
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 46px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(name, 256, 64);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false })
+  );
+  sprite.scale.set(3.2, .8, 1);
+  return sprite;
+}
+
+/* =========================================================
+   REMOTE PLAYERS MANAGEMENT
+========================================================= */
+function addRemote(data){
+  if(data.id === myId || remotePlayers.has(data.id)) return;
+
+  const mesh = createCharacter(playerColor(data.id), data.name);
+  mesh.position.set(data.x || 0, data.y || 0, data.z || 0);
+  scene.add(mesh);
+
+  remotePlayers.set(data.id, {
+    mesh,
+    target: new THREE.Vector3(data.x || 0, data.y || 0, data.z || 0),
+    yaw: data.yaw || 0,
+    name: data.name,
+    lastUpdate: performance.now()
+  });
+
+  updatePlayerCount();
+}
+
+function updateRemote(data){
+  let p = remotePlayers.get(data.id);
+  if(!p){
+    addRemote(data);
+    p = remotePlayers.get(data.id);
+  }
+  if(!p) return;
+
+  p.target.set(data.x, data.y, data.z);
+  p.yaw = data.yaw || 0;
+  p.lastUpdate = performance.now();
+}
+
+function removeRemote(id){
+  const p = remotePlayers.get(id);
+  if(!p) return;
+
+  scene.remove(p.mesh);
+  remotePlayers.delete(id);
+  updatePlayerCount();
+}
+
+function updatePlayerCount(){
+  playersText.textContent = "Players: " + (remotePlayers.size + 1);
+}
+
+function playerColor(id){
+  let n = 0;
+  for(let i = 0; i < id.length; i++){
+    n = ((n << 5) - n) + id.charCodeAt(i);
+    n |= 0;
+  }
+  const colors = [0xff4d6d, 0xffb84d, 0x4dffb8, 0x8c7bff, 0xff66d9, 0x55d6ff, 0xd4ff4d];
+  return colors[Math.abs(n) % colors.length];
+}
+
+/* =========================================================
+   NETWORK COMMUNICATIONS
+========================================================= */
+function packet(type, data = {}){
+  return { type, ...data };
+}
+
+function send(conn, data){
+  if(conn && conn.open){
+    try { conn.send(data); } catch(e){ console.warn(e); }
+  }
+}
+
+function broadcast(data, except = null){
+  for(const [id, conn] of connections){
+    if(id === except) continue;
+    send(conn, data);
+  }
+}
+
+createBtn.onclick = createRoom;
+
+function createRoom(){
+  const name = cleanName(nameInput.value);
+  if(!name){
+    status.textContent = "Enter a player name first.";
+    nameInput.focus();
+    return;
+  }
+
+  me.name = name;
+  isHost = true;
+  status.textContent = "Connecting to PeerJS broker...";
+  createBtn.disabled = true;
+
+  peer = new Peer(PEER_CONFIG);
+
+  peer.on("open", id => {
+    myId = id;
+    hostId = id;
+    showRoom(id);
+    status.textContent = "ROOM READY — share Room ID or invite link.";
+    startGame();
+  });
+
+  peer.on("connection", conn => { setupConnection(conn); });
+  peer.on("disconnected", () => {
+    status.textContent = "Signaling disconnected. Reconnecting...";
+    try { peer.reconnect(); } catch{}
+  });
+  peer.on("error", error => {
+    console.error("Peer error:", error);
+    status.textContent = "PeerJS error: " + error.type;
+    createBtn.disabled = false;
+  });
+}
+
+function showRoom(id){
+  roomBox.style.display = "none";
+  roomBox.classList.add("compact");
+  roomToggle.classList.add("has-room");
+  roomToggleCode.textContent = id;
+  roomToggle.title = "Room code: " + id;
+  roomIdInput.value = id;
+  const link = location.origin + location.pathname + "#room=" + encodeURIComponent(id);
+  inviteLink.textContent = link;
+  joinInput.value = "";
+}
+
+showJoin.onclick = () => {
+  joinBox.style.display = joinBox.style.display === "block" ? "none" : "block";
+};
+
+joinBtn.onclick = joinRoom;
+
+function joinRoom(){
+  const name = cleanName(nameInput.value);
+  if(!name){
+    status.textContent = "Enter a player name first.";
+    nameInput.focus();
+    return;
+  }
+
+  let room = joinInput.value.trim();
+  if(!room){
+    status.textContent = "Enter a Room ID.";
+    return;
+  }
+
+  if(room.includes("#room=")) room = room.split("#room=")[1];
+  try { room = decodeURIComponent(room); } catch{}
+  room = room.replace(/^room=/, "").trim();
+
+  me.name = name;
+  isHost = false;
+  hostId = room;
+
+  status.textContent = "Connecting to Room " + room + "...";
+  joinBtn.disabled = true;
+
+  peer = new Peer(PEER_CONFIG);
+
+  peer.on("open", id => {
+    myId = id;
+    const conn = peer.connect(hostId, { reliable: false, serialization: "json" });
+    setupConnection(conn);
+  });
+
+  peer.on("error", error => {
+    console.error(error);
+    status.textContent = "Unable to join: " + error.type;
+    joinBtn.disabled = false;
+  });
+}
+
+const shareRoom = document.getElementById("shareRoom");
+const newRoom = document.getElementById("newRoom");
+const closeRoomPanel = document.getElementById("closeRoomPanel");
+const roomToggle = document.getElementById("roomToggle");
+const roomToggleCode = document.getElementById("roomToggleCode");
+
+async function copyInvite(){
+  const url = inviteLink.textContent.trim();
+  if(!url) return;
+  try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = "Invite link copied!";
+  } catch {
+    window.prompt("Copy this invite link:", url);
+  }
+}
+
+roomToggle.onclick = () => {
+  roomBox.classList.toggle("compact");
+  roomBox.style.display = roomBox.classList.contains("compact") ? "none" : "block";
+};
+
+roomBox.addEventListener("click", e => {
+  if(roomBox.classList.contains("compact") && !e.target.closest("input,button")){
+    roomBox.classList.remove("compact");
+  }
+});
+
+shareRoom.onclick = async () => {
+  const url = inviteLink.textContent.trim();
+  if(!url) return;
+  if(navigator.share){
+    try { await navigator.share({ title: "SkyForge Room", text: "Join my SkyForge room", url }); } catch{}
+  } else {
+    await copyInvite();
+  }
+};
+
+newRoom.onclick = () => {
+  if(peer){ try { peer.destroy(); } catch{} }
+  location.hash = "";
+  location.reload();
+};
+
+closeRoomPanel.onclick = () => {
+  roomBox.classList.add("compact");
+  roomToggle.classList.add("has-room");
+};
+
+function setupConnection(conn){
+  conn.on("open", () => {
+    connections.set(conn.peer, conn);
+
+    send(conn, packet("hello", {
+      id: myId, name: me.name, x: me.pos.x, y: me.pos.y, z: me.pos.z, yaw: me.yaw
+    }));
+
+    if(isHost){
+      sendWorldState(conn);
+      broadcast(packet("playerJoined", {
+        id: myId, name: me.name, x: me.pos.x, y: me.pos.y, z: me.pos.z, yaw: me.yaw
+      }), conn.peer);
+    }
+
+    startGame();
+  });
+
+  conn.on("data", data => { handlePacket(conn, data); });
+  conn.on("close", () => {
+    connections.delete(conn.peer);
+    removeRemote(conn.peer);
+    if(isHost) broadcast(packet("playerLeft", { id: conn.peer }));
+  });
+  conn.on("error", error => { console.warn("Connection error", error); });
+}
+
+function sendWorldState(conn){
+  const list = [{ id: myId, name: me.name, x: me.pos.x, y: me.pos.y, z: me.pos.z, yaw: me.yaw }];
+  for(const [id, p] of remotePlayers){
+    list.push({
+      id, name: p.name, x: p.mesh.position.x, y: p.mesh.position.y, z: p.mesh.position.z, yaw: p.mesh.rotation.y
+    });
+  }
+  send(conn, packet("worldState", { players: list }));
+}
+
+function handlePacket(conn, data){
+  if(!data || !data.type) return;
+
+  switch(data.type){
+    case "hello":
+      addRemote(data);
+      if(isHost){
+        sendWorldState(conn);
+        broadcast(packet("playerJoined", data), conn.peer);
+      }
+      break;
+    case "worldState":
+      for(const p of data.players || []){
+        if(p.id !== myId) addRemote(p);
+      }
+      break;
+    case "playerJoined":
+      if(data.id !== myId){
+        addRemote(data);
+        systemMessage(data.name + " joined the game.");
+      }
+      if(isHost) broadcast(data, conn.peer);
+      break;
+    case "playerState":
+      if(data.id !== myId) updateRemote(data);
+      if(isHost) broadcast(data, conn.peer);
+      break;
+    case "playerLeft":
+      removeRemote(data.id);
+      if(isHost) broadcast(data, conn.peer);
+      break;
+    case "chat":
+      addChat(data.name, data.message);
+      if(isHost) broadcast(data, conn.peer);
+      break;
+    case "ping":
+      send(conn, packet("pong", { time: data.time }));
+      break;
+    case "pong":
+      lastPing = performance.now() - data.time;
+      pingText.textContent = "P2P " + Math.round(lastPing) + " ms";
+      break;
+  }
+}
+
+function startGame(){
+  if(started) return;
+  started = true;
+  game.style.display = "block";
+  menu.classList.add("playing");
+  updateLocalName();
+}
+
+function updateLocalName(){
+  if(!localMesh) return;
+  const tag = localMesh.children.find(x => x.isSprite);
+  if(tag) tag.quaternion.copy(camera.quaternion);
+}
+
+/* =========================================================
+   MOVEMENT LOGIC
+========================================================= */
+function updateMovement(dt){
+  if(!started) return;
+
+  let padX=0,padY=0,padRun=false;
+  if(navigator.getGamepads){
+    const pad=[...navigator.getGamepads()].find(Boolean);
+    if(pad){
+      const dz=v=>Math.abs(v)<.14?0:(Math.abs(v)-.14)/.86*Math.sign(v);
+      padX=dz(pad.axes?.[0]||0);
+      padY=dz(pad.axes?.[1]||0);
+      padRun=!!pad.buttons?.[10]?.pressed||!!pad.buttons?.[5]?.pressed;
+    }
+  }
+  let forward = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - joyY - padY;
+  let side = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joyX + padX;
+
+  const length = Math.hypot(forward, side);
+  if(length > 1){
+    forward /= length;
+    side /= length;
+  }
+
+  const speed = (me.running || keys.ShiftLeft || keys.ShiftRight || padRun) ? RUN : WALK;
+  const sin = Math.sin(me.yaw);
+  const cos = Math.cos(me.yaw);
+
+  const vx = (-sin * forward + cos * side) * speed;
+  const vz = (-cos * forward - sin * side) * speed;
+
+  me.vel.x = THREE.MathUtils.damp(me.vel.x, vx, 12, dt);
+  me.vel.z = THREE.MathUtils.damp(me.vel.z, vz, 12, dt);
+  me.vel.y -= GRAVITY * dt;
+
+  me.pos.addScaledVector(me.vel, dt);
+
+  if(me.pos.y <= 0){
+    me.pos.y = 0;
+    me.vel.y = 0;
+    me.grounded = true;
+  } else {
+    me.grounded = false;
+  }
+
+  const limit = WORLD / 2 - 2;
+  me.pos.x = THREE.MathUtils.clamp(me.pos.x, -limit, limit);
+  me.pos.z = THREE.MathUtils.clamp(me.pos.z, -limit, limit);
+
+  if(me.pos.y < -25){
+    me.pos.set(0, 5, 0);
+    me.vel.set(0, 0, 0);
+  }
+
+  localMesh.position.copy(me.pos);
+  localMesh.rotation.y = me.yaw;
+
+  camera.position.set(me.pos.x, me.pos.y + 1.55, me.pos.z);
+  camera.rotation.order = "YXZ";
+  camera.rotation.y = me.yaw;
+  camera.rotation.x = me.pitch;
+}
+
+function jump(){
+  if(!started || !me.grounded) return;
+  me.vel.y = JUMP;
+  me.grounded = false;
+}
+
+function sendPlayerState(){
+  const now = performance.now();
+  if(now - lastSend < 1000 / NET_RATE) return;
+  lastSend = now;
+
+  const data = packet("playerState", {
+    id: myId, name: me.name, x: me.pos.x, y: me.pos.y, z: me.pos.z, yaw: me.yaw
+  });
+
+  if(isHost){
+    broadcast(data);
+  } else {
+    send(connections.get(hostId), data);
+  }
+}
+
+function updateRemotePlayers(){
+  for(const p of remotePlayers.values()){
+    p.mesh.position.lerp(p.target, .18);
+
+    let diff = p.yaw - p.mesh.rotation.y;
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+    p.mesh.rotation.y += diff * .18;
+
+    p.mesh.children.forEach(child => {
+      if(child.isSprite) child.quaternion.copy(camera.quaternion);
+    });
+  }
+}
+
+/* =========================================================
+   CHAT SYSTEM
+========================================================= */
+chatForm.onsubmit = e => {
+  e.preventDefault();
+  const message = chatInput.value.trim();
+  if(!message) return;
+
+  const data = packet("chat", {
+    id: myId, name: me.name, message: message.substring(0, 100)
+  });
+
+  addChat(me.name, data.message);
+
+  if(isHost){
+    broadcast(data);
+  } else {
+    send(connections.get(hostId), data);
+  }
+
+  chatInput.value = "";
+};
+
+function addChat(name, message){
+  const div = document.createElement("div");
+  div.className = "msg";
+  const b = document.createElement("b");
+  b.textContent = name;
+  div.appendChild(b);
+  div.appendChild(document.createTextNode(": " + message));
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+
+  while(messages.children.length > 30){
+    messages.firstChild.remove();
+  }
+}
+
+function systemMessage(text){
+  const div = document.createElement("div");
+  div.className = "msg";
+  div.style.opacity = ".6";
+  div.textContent = text;
+  messages.appendChild(div);
+}
+
+setInterval(() => {
+  if(!started) return;
+  const conn = isHost ? connections.values().next().value : connections.get(hostId);
+  if(!conn) return;
+  send(conn, packet("ping", { time: performance.now() }));
+}, 3000);
+
+/* =========================================================
+   DESKTOP INPUT LISTENERS
+========================================================= */
+addEventListener("keydown", e => {
+  keys[e.code] = true;
+  if(e.code === "Space" && !e.repeat){
+    e.preventDefault();
+    jump();
+  }
+});
+
+addEventListener("keyup", e => { keys[e.code] = false; });
+
+document.addEventListener("click", e => {
+  if(started && DEVICE.mouse && renderer &&
+     document.pointerLockElement !== renderer.domElement &&
+     !e.target.closest("input,button,form")){
+    renderer.domElement.requestPointerLock();
+  }
+});
+
+addEventListener("mousemove", e => {
+  if(document.pointerLockElement !== renderer.domElement) return;
+  me.yaw -= e.movementX * .0025;
+  me.pitch -= e.movementY * .0025;
+  me.pitch = THREE.MathUtils.clamp(me.pitch, -1.35, 1.35);
+});
+
+/* =========================================================
+   MOBILE INPUT LISTENERS
+========================================================= */
+const joystick = document.getElementById("joystick");
+const stick = document.getElementById("stick");
+
+joystick.addEventListener("pointerdown", e => {
+  joyActive = true;
+  joystick.setPointerCapture(e.pointerId);
+  moveJoystick(e);
+});
+
+joystick.addEventListener("pointermove", e => {
+  if(joyActive) moveJoystick(e);
+});
+
+joystick.addEventListener("pointerup", resetJoystick);
+joystick.addEventListener("pointercancel", resetJoystick);
+
+function moveJoystick(e){
+  const rect = joystick.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  let x = e.clientX - cx;
+  let y = e.clientY - cy;
+
+  const max = rect.width * .32;
+  const len = Math.hypot(x, y);
+
+  if(len > max){
+    x = x / len * max;
+    y = y / len * max;
+  }
+
+  joyX = x / max;
+  joyY = y / max;
+
+  stick.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+}
+
+function resetJoystick(){
+  joyActive = false;
+  joyX = 0;
+  joyY = 0;
+  stick.style.transform = "translate(-50%,-50%)";
+}
+
+const lookArea = document.getElementById("lookArea");
+
+lookArea.addEventListener("pointerdown", e => {
+  if(!DEVICE.touch) return;
+  lookActive = true;
+  lookX = e.clientX;
+  lookY = e.clientY;
+  lookArea.setPointerCapture(e.pointerId);
+});
+
+lookArea.addEventListener("pointermove", e => {
+  if(!lookActive) return;
+  const dx = e.clientX - lookX;
+  const dy = e.clientY - lookY;
+  lookX = e.clientX;
+  lookY = e.clientY;
+
+  me.yaw -= dx * .007;
+  me.pitch -= dy * .007;
+  me.pitch = THREE.MathUtils.clamp(me.pitch, -1.35, 1.35);
+});
+
+lookArea.addEventListener("pointerup", () => { lookActive = false; });
+lookArea.addEventListener("pointercancel", () => { lookActive = false; });
+
+document.getElementById("jump").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  jump();
+});
+
+const run = document.getElementById("run");
+run.addEventListener("pointerdown", () => { me.running = true; });
+run.addEventListener("pointerup", () => { me.running = false; });
+run.addEventListener("pointercancel", () => { me.running = false; });
+
+/* =========================================================
+   ROOM COPYING & AUTO-JOIN
+========================================================= */
+copyId.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(roomIdInput.value);
+    copyId.textContent = "COPIED";
+    setTimeout(() => { copyId.textContent = "COPY"; }, 1200);
+  } catch {
+    roomIdInput.select();
+  }
+};
+
+copyLink.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(inviteLink.textContent);
+    copyLink.textContent = "LINK COPIED";
+    setTimeout(() => { copyLink.textContent = "COPY INVITE LINK"; }, 1200);
+  } catch{}
+};
+
+function checkURL(){
+  if(location.hash.startsWith("#room=")){
+    let id = location.hash.substring(6);
+    try { id = decodeURIComponent(id); } catch{}
+    joinInput.value = id;
+    joinBox.style.display = "block";
+    status.textContent = "Invite room detected — enter your name and join.";
+  }
+}
+checkURL();
+
+leave.onclick = () => {
+  try { broadcast(packet("playerLeft", { id: myId })); } catch{}
+  try { for(const c of connections.values()) c.close(); } catch{}
+  try { peer.destroy(); } catch{}
+  location.href = location.pathname;
+};
+
+/* =========================================================
+   RESIZE & RENDER LOOP
+========================================================= */
+function resize(){
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateDynamicAspect ? camera.updateDynamicAspect() : camera.updateMatrix();
+  camera.updateProjectionMatrix();
+  if (postFX) postFX.setSize(innerWidth, innerHeight);
+  else renderer.setSize(innerWidth, innerHeight);
+}
+
+let lastPadJump=false;
+function pollGamepad(){
+  if(!navigator.getGamepads||!started) return;
+  const pad=[...navigator.getGamepads()].find(Boolean);
+  if(!pad) return;
+  const pressed=!!pad.buttons?.[0]?.pressed;
+  if(pressed&&!lastPadJump) jump();
+  lastPadJump=pressed;
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), .05);
+  pollGamepad();
+
+  updateMovement(dt);
+  updateRemotePlayers();
+  sendPlayerState();
+
+  if(localMesh){
+    localMesh.children.forEach(child => {
+      if(child.isSprite) child.quaternion.copy(camera.quaternion);
+    });
+  }
+
+  postFX.render(dt);
+}
+
+/* =========================================================
+   HELPERS & STARTUP
+========================================================= */
+function cleanName(value){
+  return value.replace(/[<>]/g, "").trim().substring(0, 18);
+}
+
+try {
+  initThree();
+} catch(error){
+  console.error("Three.js initialization failed:", error);
+  status.textContent = "3D engine failed to initialize. Check WebGL/browser support.";
+  createBtn.disabled = false;
+}
+</script>
+
+</body>
+</html>
