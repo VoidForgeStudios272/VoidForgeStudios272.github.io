@@ -16,7 +16,7 @@ test("shared arcade games pause in the background and clean up their timers", ()
 
 for (const game of ["neon-racer", "forge-defense", "skybound", "last-light", "arena-clash"]) {
   test(game + " cancels duplicate loops and disposes run resources", () => {
-    const html = read(game + "/index.html");
+    const html = read("games/" + game + "/index.html");
     assert.match(html, /rafId=0/);
     assert.match(html, /cancelAnimationFrame\(rafId\)/);
     assert.match(html, /rafId=requestAnimationFrame\(loop\)/);
