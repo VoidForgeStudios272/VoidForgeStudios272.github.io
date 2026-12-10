@@ -1,25 +1,60 @@
-# VoidForge Studios Web Launcher
+# VoidForge Studios
 
-A static, GitHub Pages-compatible launcher for VoidForge Studios browser games.
+A static, GitHub Pages-compatible gaming launcher for VoidForge Studios browser games.
 
-## Asset organization
+## Project layout
 
-- `assets/css/` — launcher, game themes, and redesign styles
-- `assets/js/` — launcher runtime, game settings, and shared arcade scripts
-- `assets/icons/` — brand marks, favicons, and fake-site logos
-- `assets/config/` — browser-side service configuration
-- `assets/api/` — reusable browser APIs such as LuaToJS
-- `assets/lang/` — English, German, French, and Spanish translations
+The repository keeps the GitHub Pages entry points at the root. This is intentional:
+GitHub Pages must be able to find the root `index.html`, and existing game URLs,
+service-worker entries, bookmarks, and launcher links must remain stable.
 
-Keep game-specific assets inside each game's own folder.
+```text
+/
+├── index.html                 # Main launcher (GitHub Pages entry point)
+├── games.json                 # Arcade/game registry
+├── manifest.webmanifest       # PWA manifest
+├── service-worker.js          # Offline shell and asset caching
+├── assets/
+│   ├── api/                   # Reusable browser APIs and tools (e.g. LuaToJS)
+│   ├── config/                # Public browser configuration (never secrets)
+│   ├── css/                   # Launcher styles and shared themes
+│   ├── icons/                 # Favicons, app icons and brand marks
+│   ├── js/                    # Launcher runtime and shared JavaScript
+│   └── lang/                  # YAML translations
+├── games/                     # Shared game resources, when applicable
+├── tests/                     # Automated Node.js tests
+├── docs/                      # Architecture, conventions and maintenance notes
+├── .github/                   # GitHub workflows and repository templates
+├── package.json               # Local scripts and dependencies
+└── README.md
+```
+
+Individual game folders may also live at the repository root when their existing
+URLs or launcher registry entries depend on those paths. Do not move a game folder
+until every reference in `games.json`, HTML, JavaScript, CSS, the service worker,
+workflows and saved links has been updated and tested.
+
+## Where files belong
+
+- `assets/css/`: shared launcher stylesheets only.
+- `assets/js/`: shared launcher/runtime scripts only.
+- `assets/icons/`: app icons, favicons and brand marks.
+- `assets/api/`: reusable browser APIs and developer tools.
+- `assets/config/`: public client configuration. Never commit private keys,
+  service-account files, passwords, or other secrets.
+- `assets/lang/`: translation files; keep the existing YAML format.
+- `tests/`: automated tests. Keep test filenames descriptive and use the
+  existing `.test.cjs` / `.test.mjs` conventions.
+- `docs/`: human-readable technical documentation and maintenance guides.
+- `.github/workflows/`: GitHub Actions automation.
+
+Keep game-specific images, sounds, data and scripts beside the game that uses them.
+Avoid duplicating shared launcher code inside individual games.
 
 ## Adding a game
 
-The launcher reads every available game from `games.json`. Add an object with a
-unique `id` and an `entry` directory containing an `index.html` file; it will
-automatically appear in Library and Discover and launch in the shared game
-player. Game files are fetched normally by the service worker, so this works
-for every registered game rather than applying special handling to Minecraft.
+The launcher reads available games from `games.json`. Add an object with a unique
+`id` and an `entry` directory containing an `index.html` file:
 
 ```json
 {
@@ -30,70 +65,40 @@ for every registered game rather than applying special handling to Minecraft.
 }
 ```
 
+Before committing, verify that the entry path exists and that the game works on
+desktop and mobile.
+
+## Development
+
+Install dependencies and run the test suite:
+
+```sh
+npm install
+npm test
+```
+
+For local development:
+
+```sh
+npm start
+```
+
+The launcher is designed for static GitHub Pages hosting. Keep the deployable
+website files at the configured publishing root; do not move the site into
+`src/` or `public/` unless the deployment workflow is deliberately changed.
+
 ## Offline support
 
 The service worker pre-caches the launcher shell, game registry, translations,
-manifest, and core icons. It also stores successfully visited HTML pages and
-same-origin static game assets (scripts, styles, images, fonts, and data files)
-for offline reuse. External CDN and backend-dependent features still require a
-connection, and a first visit to a game still requires the network.
+manifest and core icons. When changing shell assets, update the cache version and
+keep the precache paths synchronized with the real file paths. External CDN and
+backend-dependent features still require a connection.
 
-The cache version is advanced when shell assets change. If an update appears
-stuck, close old VoidForge tabs and reopen the site so the new worker can take
-control.
+## Change checklist
 
-## Automated checks
-
-Run `npm test` to validate repository JSON/JSONC files, the PWA shell and
-manifest paths, inline JavaScript in HTML pages, the LuaToJS transpiler, and the
-GPU shader helpers. GitHub Actions also syntax-checks tracked `.js`, `.mjs`,
-and `.cjs` files.
-
-## Project links
-
-[Open VoidForge Studios](https://voidforgestudios272.github.io/)
-
-[GitHub repository](https://github.com/VoidForgeStudios272/VoidForgeStudios272.github.io)
-
-[GitHub Actions](https://github.com/VoidForgeStudios272/VoidForgeStudios272.github.io/actions)
-
-## Online chat (Firebase)
-
-VoidForge's Global Lobby uses Firebase Authentication (anonymous sign-in) and
-Cloud Firestore realtime listeners. The browser Firebase web config is public
-client configuration, not a server secret. Keep all access control in Firestore
-Security Rules; never put service-account credentials in this repository.
-
-1. Create a Firebase project and register a Web App.
-2. Enable **Authentication → Sign-in method → Anonymous**.
-3. Create a **Cloud Firestore** database.
-4. Copy the Web App config into `assets/config/firebase-config.js` (start from
-   `assets/config/firebase-config.example.js`).
-5. Publish the rules from `firestore.rules` in the Firebase Console under
-   Firestore → Rules.
-6. Reload the deployed site and open **Online Chat**.
-
-The initial implementation provides one public Global Lobby, live message
-updates, profile display names, a 75-message recent history, and 500-character
-message limits. Anonymous accounts are browser/device identities, not verified
-accounts. The public lobby is visible to all authenticated chat visitors; do
-not use it for private or sensitive information. Add App Check and stronger
-abuse controls before opening it to a large public audience.
-
-### Private chats
-
-The Online Chat page also includes invite-only private conversations. Create a
-room to generate an 8-character invite code, then share it with one person.
-The first valid join fills the second participant slot; each room supports at
-most two Firebase anonymous-authenticated users. Private messages are stored
-under `rooms/{roomId}/messages` and Firestore rules restrict reads and writes
-to the room's two members. The room list and invite code are saved locally in
-that browser, so clearing browser storage removes the shortcut to the room.
-Keep the invite code private: anyone who obtains it before the room is full can
-attempt to join. Firebase anonymous identities are browser/device identities,
-not verified accounts, and are not automatically recoverable on another device.
-
-
-## Live Worlds beta
-
-Live Worlds is an optional two-player 3D sandbox. Firestore is used only for room signaling; movement and chat travel over a WebRTC data channel. It uses a separate Firebase project and rules file from the main VoidForge chat backend. See [Live Worlds setup and Firestore rules](live-worlds/README.md) before enabling multiplayer.
+- Preserve existing URLs and game IDs unless a migration is intentional.
+- Update service-worker precache lists when shell files are added, removed or moved.
+- Update HTML/CSS/JS references when paths change.
+- Keep secrets out of the repository.
+- Run `npm test` before merging structural or runtime changes.
+- Check GitHub Actions after pushing.
