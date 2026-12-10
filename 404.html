@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>Page not found · VoidForge Studios</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#080d19;color:#edf4ff}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#19335d 0,transparent 55%),#080d19}
+    main{width:min(560px,100%);padding:36px;border:1px solid #ffffff20;border-radius:22px;background:#101a2acc;box-shadow:0 24px 80px #0008;text-align:center}
+    .mark{font-size:12px;letter-spacing:3px;color:#91caff;font-weight:800}h1{font-size:30px;margin:18px 0 8px}p{color:#aabbd1;line-height:1.6}
+    a{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;background:#a6d9ff;color:#081526;text-decoration:none;font-weight:800}
+  </style>
+  <script>
+    (() => {
+      const legacyGames = new Set(["live-worlds","fifa-26","minecraft","multiplayer-snake","pong","breakout","flappy","minesweeper","2048","tetris","tictactoe","memory","asteroids","invaders","imposter","orbit-dodge","word-forge","tile-shift","reaction-rush","neon-racer","forge-defense","skybound","last-light","arena-clash","starfall","driftline","color-cascade","orbit-pilot","dungeon-dash","bubble-pop","sudoku-lite","chess-arena","checkers","connect-four","word-scramble","typing-blitz","math-blaster","pattern-memory","maze-runner","laser-defender","fruit-slicer","stack-tower","gravity-flip","submarine-rescue","cosmic-miner","traffic-weave","pixel-farm","card-duel","rhythm-tap","block-breaker","lunar-lander","number-rush","emoji-match","target-practice","word-race","color-match","dodgeball","treasure-hunt","ice-slide","rocket-rescue","tower-climb","bug-squash","gem-match","quick-draw","logic-lock","spelling-bee","fraction-frenzy","memory-pairs","shape-shift","space-invaders-mini","pinball-flip","coin-catcher","river-crossing","dungeon-keys","neon-rift","neon-clicker","among-us","fortnite","keyboardescape"]);
+      const parts = location.pathname.split("/").filter(Boolean);
+      const slug = parts[0] || "";
+      if (!legacyGames.has(slug)) return;
+      const remainder = parts.slice(1).join("/");
+      const destination = new URL("/games/" + slug + "/" + remainder, location.origin);
+      destination.search = location.search;
+      destination.hash = location.hash;
+      location.replace(destination.href);
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <div class="mark">VOIDFORGE STUDIOS</div>
+    <h1>Page not found</h1>
+    <p>This address may have moved. Open the games library to find the current version.</p>
+    <a href="/">Back to VoidForge</a>
+  </main>
+</body>
+</html>
