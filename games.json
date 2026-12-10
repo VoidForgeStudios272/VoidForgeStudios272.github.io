@@ -1101,5 +1101,37 @@
       "Squid Game"
     ],
     "description": "Enter the arena in a 3D Red Light, Green Light challenge. Run when the doll looks away, freeze when it turns, and reach the finish."
+  },
+  {
+    "id": "skyline-sprint",
+    "name": "Skyline Sprint 3D",
+    "subtitle": "Neon City Runner",
+    "entry": "games/skyline-sprint",
+    "version": "1.0.0",
+    "platform": "Browser · 3D-style · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "3D",
+      "Runner",
+      "Action",
+      "Neon"
+    ],
+    "description": "Sprint through a neon city, switch lanes, jump over barriers and beat your distance record."
+  },
+  {
+    "id": "crystal-caverns",
+    "name": "Crystal Caverns 3D",
+    "subtitle": "First-Person Maze Adventure",
+    "entry": "games/crystal-caverns",
+    "version": "1.0.0",
+    "platform": "Browser · 3D raycasting · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "3D",
+      "Adventure",
+      "Maze",
+      "Collect"
+    ],
+    "description": "Explore a glowing first-person cavern maze, collect eight crystals and find the exit portal."
   }
 ]
