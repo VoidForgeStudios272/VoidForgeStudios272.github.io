@@ -107,3 +107,10 @@ test("Among Us stores the server-issued socket player ID before room actions", (
   assert.match(rooms, /String\(data\.playerId\) !== registeredId/);
   assert.match(rooms, /requesterId !== room\.host\?\.id/);
 });
+
+test("Among Us voting reads the current player ID when the vote is submitted", () => {
+  const tile = read("among-us/frontend/src/components/MeetingTile.jsx");
+  assert.match(tile, /const callerId = sessionStorage\.getItem\('playerId'\)/);
+  assert.match(tile, /VoteCallBack\(\{callerId, votedForId: player\.id\}\)/);
+  assert.doesNotMatch(tile, /const localPlayerId = sessionStorage/);
+});
