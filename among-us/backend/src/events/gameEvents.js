@@ -60,16 +60,16 @@ export const registerGameEvents = (io, socket) => {
 
     // ===== MEETING EVENTS ======
     const meetingStart = (data = {}) => {
-        const meeting = RoomsManager.meetings.create(data.roomId, data.callerId, meetingEnd);
+        const meeting = RoomsManager.meetings.create(data.roomId, data.callerId, ({ roomId }) => meetingEnd({ roomId }, true));
         if (!meeting) return;
         io.to(data.roomId).emit("meeting:started", { ...data, endTime: meeting.endTime });
     };
-    const meetingEnd = (data = {}) => {
+    const meetingEnd = (data = {}, systemTriggered = false) => {
         const room = RoomsManager.fetchRoom(data.roomId);
         const meeting = room?.currentMeeting;
         if (!meeting?.isActive) return;
-        if (data.callerId && String(data.callerId) !== meeting.callerId &&
-            String(data.callerId) !== String(room.host?.id || "")) return;
+        if (!systemTriggered && (!data.callerId || (String(data.callerId) !== meeting.callerId &&
+            String(data.callerId) !== String(room.host?.id || "")))) return;
 
         const results = RoomsManager.meetings.end(data.roomId);
         if (!results) return;
@@ -84,7 +84,7 @@ export const registerGameEvents = (io, socket) => {
         const allVoted = RoomsManager.meetings.vote(data.roomId, data.callerId, data.votedForId);
         if (allVoted === null) return;
         io.to(data.roomId).emit("meeting:voted", data);
-        if (allVoted) meetingEnd({ roomId: data.roomId });
+        if (allVoted) meetingEnd({ roomId: data.roomId }, true);
     };
 
     // socket.on("player:join", playerJoin); looks useless for now as room:join already does the job
