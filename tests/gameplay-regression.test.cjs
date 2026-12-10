@@ -29,6 +29,7 @@ test("Breakout has lives, a win condition and no forced page reload", () => {
   assert.match(html, /let paddle=300/);
   assert.match(html, /lives<=0/);
   assert.match(html, /remaining===0/);
+  assert.match(html, /Math\.min\(\(t-last\|\|16\.67\)\/16\.67,1\.5\)/);
   assert.doesNotMatch(html, /location\.reload\(|alert\(/);
 });
 
