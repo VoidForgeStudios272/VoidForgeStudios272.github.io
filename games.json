@@ -1116,7 +1116,8 @@
       "Action",
       "Neon"
     ],
-    "description": "Sprint through a neon city, switch lanes, jump over barriers and beat your distance record."
+    "description": "Sprint through a neon city, switch lanes, jump over barriers and beat your distance record.",
+    "image": "games/skyline-sprint/cover.svg"
   },
   {
     "id": "crystal-caverns",
@@ -1132,6 +1133,7 @@
       "Maze",
       "Collect"
     ],
-    "description": "Explore a glowing first-person cavern maze, collect eight crystals and find the exit portal."
+    "description": "Explore a glowing first-person cavern maze, collect eight crystals and find the exit portal.",
+    "image": "games/crystal-caverns/cover.svg"
   }
 ]
