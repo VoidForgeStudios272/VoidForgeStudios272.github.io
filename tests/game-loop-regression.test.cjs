@@ -1,0 +1,27 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+test("shared arcade games pause in the background and clean up their timers", () => {
+  const source = read("assets/js/arcade-pack.js");
+  assert.match(source, /function clearGameTimers\(\)/);
+  assert.match(source, /visibilitychange/);
+  assert.match(source, /Paused while this game was in the background/);
+  assert.match(source, /pagehide/);
+});
+
+for (const game of ["neon-racer", "forge-defense", "skybound", "last-light", "arena-clash"]) {
+  test(game + " cancels duplicate loops and disposes run resources", () => {
+    const html = read(game + "/index.html");
+    assert.match(html, /rafId=0/);
+    assert.match(html, /cancelAnimationFrame\(rafId\)/);
+    assert.match(html, /rafId=requestAnimationFrame\(loop\)/);
+    assert.match(html, /document\.hidden/);
+    assert.match(html, /function clear\(list\).*item\?\.mesh/s);
+    assert.match(html, /postFX\.dispose/);
+  });
+}
