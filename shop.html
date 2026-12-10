@@ -109,7 +109,7 @@ let state={...defaults};
 try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state={...defaults,...saved};}catch{}
 state.coins=Math.max(0,Number(state.coins)||0);for(const k of ["claimed","titles","items"])if(!Array.isArray(state[k]))state[k]=[];
 const $=id=>document.getElementById(id);let activeCategory="all";
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{$("notice").textContent="Your browser could not save this change.";}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(error){console.warn("[VoidForge Shop] Save failed:",error);$("notice").textContent="Your browser could not save this change. Free up storage and try again.";return false;}}
 function owned(item){return (item.category==="title"?state.titles:state.items).includes(item.id);}
 function rarityClass(r){return String(r).toLowerCase();}
 function wallpaperPreview(item){return "linear-gradient(135deg,"+item.colors[0]+","+item.colors[1]+" 52%,"+item.colors[2]+")";}
@@ -141,8 +141,8 @@ const btn=document.createElement("button");btn.className="action";btn.textConten
 card.append(art,body);grid.appendChild(card);
 });
 }
-function buy(item){if(owned(item)||state.coins<item.price)return;state.coins-=item.price;(item.category==="title"?state.titles:state.items).push(item.id);save();render();$("notice").textContent=item.name+" unlocked and added to your collection.";}
-function equip(item){if(!state.titles.includes(item.id))return;state.equipped=item.id;state.equippedTitleName=item.name;save();render();$("notice").textContent=item.name+" is now equipped. It will appear before your name in chat.";}
+function buy(item){if(owned(item)||state.coins<item.price)return;const previous={...state,claimed:[...state.claimed],titles:[...state.titles],items:[...state.items]};state.coins-=item.price;(item.category==="title"?state.titles:state.items).push(item.id);if(!save()){state=previous;render();return;}render();$("notice").textContent=item.name+" unlocked and added to your collection.";}
+function equip(item){if(!state.titles.includes(item.id))return;const previous={...state};state.equipped=item.id;state.equippedTitleName=item.name;if(!save()){state=previous;render();return;}render();$("notice").textContent=item.name+" is now equipped. It will appear before your name in chat.";}
 function downloadWallpaper(item){
 const canvas=document.createElement("canvas");
 canvas.width=1920;
@@ -214,6 +214,6 @@ $("notice").textContent=item.name+" wallpaper downloaded as PNG.";
 }
 document.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x===btn));render();}));
 $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
-window.addEventListener("storage",e=>{if(e.key===KEY){try{state={...defaults,...JSON.parse(e.newValue||"{}")};}catch{}render();}});
+window.addEventListener("storage",e=>{if(e.key!==KEY)return;try{const saved=JSON.parse(e.newValue||"null");if(!saved||typeof saved!=="object"||Array.isArray(saved))return;state={...defaults,...saved};state.coins=Math.max(0,Number(state.coins)||0);for(const key of ["claimed","titles","items"])if(!Array.isArray(state[key]))state[key]=[];render();}catch(error){console.warn("[VoidForge Shop] Ignored invalid cross-tab save:",error);}});
 render();
 })();</script></body></html>
