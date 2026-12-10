@@ -10,6 +10,7 @@
 4. **Keep configuration public-safe.** Browser configuration is visible to every
    visitor. Never place server secrets in frontend files.
 5. **Preserve game IDs.** Saved progress and launcher references may depend on them.
+6. **Keep the root clean.** Legacy game routes are handled by the root `404.html` fallback.
 
 ## Current layout
 
