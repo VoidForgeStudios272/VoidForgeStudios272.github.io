@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v28";
+const CACHE_NAME = "voidforge-shell-v29";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 
@@ -7,6 +7,10 @@ const SHELL = [
   new URL("./index.html", self.registration.scope).href,
   new URL("./missions.html", self.registration.scope).href,
   new URL("./games/neon-rift/index.html", self.registration.scope).href,
+  new URL("./games/skyline-sprint/index.html", self.registration.scope).href,
+  new URL("./games/skyline-sprint/cover.svg", self.registration.scope).href,
+  new URL("./games/crystal-caverns/index.html", self.registration.scope).href,
+  new URL("./games/crystal-caverns/cover.svg", self.registration.scope).href,
   new URL("./assets/icons/voidforge-mark.svg", self.registration.scope).href,
   new URL("./assets/icons/favicon.svg", self.registration.scope).href,
   new URL("./assets/icons/bookmark-icon.svg?v=15", self.registration.scope).href,
