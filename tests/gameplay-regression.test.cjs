@@ -98,3 +98,12 @@ test("Among Us server actions are bound to the connected socket identity", () =>
   assert.match(events, /socketToPlayerId\.get\(socket\.id\) !== killerId/);
   assert.match(events, /String\(data\.callerId \|\| ""\) !== socketPlayerId/);
 });
+
+test("Among Us stores the server-issued socket player ID before room actions", () => {
+  const menu = read("among-us/frontend/src/pages/Menu.jsx");
+  const rooms = read("among-us/backend/src/events/roomEvents.js");
+  assert.match(menu, /sessionStorage\.setItem\('playerId', String\(data\.playerId\)\)/);
+  assert.match(rooms, /const playerId = String\(socket\.id\)/);
+  assert.match(rooms, /registeredId !== String\(data\.playerId\)/);
+  assert.match(rooms, /requesterId !== room\.host\?\.id/);
+});
