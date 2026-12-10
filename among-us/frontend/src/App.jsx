@@ -197,7 +197,8 @@ function App() {
     if (!socket || !roomId) return;
     console.log('Ending meeting');
     socket.emit('meeting:end', {
-      roomId: roomId
+      roomId: roomId,
+      callerId: sessionStorage.getItem('playerId')
     });
   };
 
