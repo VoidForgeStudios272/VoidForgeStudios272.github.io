@@ -66,8 +66,8 @@ test("the launcher uses the original interactive Milky Way loading screen", () =
 
 test("missions and Neon Rift are included in the offline shell", () => {
   const source = read("sw.js");
-  assert.match(source, /CACHE_NAME = "voidforge-shell-v27"/);
-  for (const asset of ["./missions.html", "./neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
+  assert.match(source, /CACHE_NAME = "voidforge-shell-v28"/);
+  for (const asset of ["./missions.html", "./games/neon-rift/index.html", "./assets/js/mission-calendar.js"]) {
     assert.ok(source.includes(`new URL("${asset}", self.registration.scope)`), `Missing offline mission asset: ${asset}`);
   }
 });
@@ -125,8 +125,8 @@ test("same-origin game assets are cached while dynamic API endpoints are exclude
   const finalSlash = match[1].lastIndexOf("/");
   const extensionMatcher = new RegExp(match[1].slice(1, finalSlash), match[1].slice(finalSlash + 1));
 
-  assert.equal(extensionMatcher.test("/minecraft/assets/world.js"), true);
-  assert.equal(extensionMatcher.test("/fortnite/assets/texture.png"), true);
+  assert.equal(extensionMatcher.test("/games/minecraft/assets/world.js"), true);
+  assert.equal(extensionMatcher.test("/games/fortnite/assets/texture.png"), true);
   assert.equal(extensionMatcher.test("/assets/models/player.glb"), true);
   assert.equal(extensionMatcher.test("/api/jarvis"), false);
   const excludedMatch = source.match(/if \((\/.*\/i)\.test\(relativePath\)\)/);
@@ -164,7 +164,7 @@ test("PWA manifest includes standard install icons and iOS uses a PNG touch icon
 
 test("successful page navigations survive cache write failures", async () => {
   const response = await dispatchFetch({
-    url: "https://voidforge.invalid/asteroids/",
+    url: "https://voidforge.invalid/games/asteroids/",
     method: "GET",
     mode: "navigate",
     destination: "document"
