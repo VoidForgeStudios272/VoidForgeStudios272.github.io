@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101018"><title>Squid Game 3D · VoidForge</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101018;color:#fff;font-family:Inter,system-ui,sans-serif}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:fixed;inset:0;pointer-events:none;padding:clamp(12px,3vw,26px);display:flex;flex-direction:column;justify-content:space-between}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pill{background:#111827bd;border:1px solid #ffffff20;backdrop-filter:blur(14px);border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px #0005}.brand{font-weight:900;letter-spacing:.16em;font-size:12px;color:#ff4d8b}.stage{font-size:12px;color:#cbd5e1;margin-top:4px}.timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.center{position:absolute;top:15%;left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 12px #000;white-space:nowrap}.signal{font-size:clamp(20px,4vw,36px);font-weight:900;letter-spacing:.08em}.sub{font-size:12px;color:#cbd5e1;margin-top:5px}.bottom{display:flex;justify-content:space-between;align-items:end;gap:12px}.help{font-size:12px;line-height:1.55;color:#dbe4f0;max-width:290px}.controls{pointer-events:auto;display:flex;gap:9px;align-items:end}.move{width:58px;height:58px;border:1px solid #ffffff35;border-radius:17px;background:#111827c9;color:white;font-size:23px;touch-action:none}.move:active{background:#ec4899}.action{pointer-events:auto;border:0;border-radius:13px;background:#ec4899;color:white;font-weight:800;padding:12px 17px;cursor:pointer}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(130deg,#070910eF,#111827dd);padding:22px}.panel{width:min(480px,100%);border:1px solid #ffffff20;border-radius:24px;padding:30px;background:linear-gradient(145deg,#222235,#101018);box-shadow:0 25px 90px #0009;text-align:center}.symbol{font-size:42px;color:#ff4d8b;letter-spacing:.2em}.panel h1{font-size:clamp(28px,7vw,44px);margin:12px 0}.panel p{color:#cbd5e1;line-height:1.6}.panel button{margin-top:12px;width:100%;padding:15px;border:0;border-radius:13px;background:#ec4899;color:white;font-weight:900;font-size:15px;cursor:pointer}.hidden{display:none!important}.bar{height:5px;background:#ffffff20;border-radius:8px;overflow:hidden;margin-top:8px;width:160px}.bar i{display:block;height:100%;width:0;background:#fb7185}
+@media(min-width:800px){.controls{display:none}}
+</style></head><body><div id="game"></div>
+<div class="hud"><div class="top"><div class="pill"><div class="brand">VOIDFORGE • GAMES</div><div class="stage" id="stage">ROUND 01 / RED LIGHT</div></div><div class="pill" style="text-align:right"><div class="timer" id="timer">60</div><div class="stage">SECONDS LEFT</div></div></div><div class="center"><div class="signal" id="signal">RED LIGHT</div><div class="sub" id="hint">Stop moving when the doll turns around</div></div><div class="bottom"><div class="pill help">WASD / Arrow keys to move · Shift to sprint<br>Reach the finish line before time runs out.</div><div class="controls"><button class="move" data-dir="left">←</button><button class="move" data-dir="forward">↑</button><button class="move" data-dir="right">→</button><button class="move" data-dir="back">↓</button></div></div></div>
+<div class="overlay" id="intro"><div class="panel"><div class="symbol">○ △ □</div><h1>RED LIGHT<br>GREEN LIGHT</h1><p>A 3D survival challenge. Run while the doll faces away. Freeze instantly when it turns. Cross the arena to qualify.</p><p style="font-size:12px">Single-player • Keyboard & touch • Best time saved locally</p><button id="start">ENTER THE GAME</button></div></div>
+<div class="overlay hidden" id="result"><div class="panel"><div class="symbol" id="resultIcon">✓</div><h1 id="resultTitle">QUALIFIED</h1><p id="resultText">You reached the finish line.</p><button id="again">PLAY AGAIN</button><button id="exit" style="background:#303044">BACK TO VOIDFORGE</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{'use strict';
+const host=document.getElementById('game'),$=id=>document.getElementById(id);
+let scene,camera,renderer,player,doll,clock,active=false,green=true,elapsed=0,left=60,phase=0,turnAt=3.5,move={x:0,z:0},keys={},lastX=0,best=Number(localStorage.getItem('vf-squid-best')||0),raf;
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o}
+function build(){
+scene=new THREE.Scene();scene.background=new THREE.Color('#a9c7d8');scene.fog=new THREE.Fog('#a9c7d8',35,95);
+camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,180);camera.position.set(0,8,15);
+renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.replaceChildren(renderer.domElement);
+scene.add(new THREE.HemisphereLight('#e7f2ff','#54604a',2));const sun=new THREE.DirectionalLight('#fff1d6',2.4);sun.position.set(-12,22,10);sun.castShadow=true;scene.add(sun);
+box(34,.5,90,mat('#c5b88b'),0,-.35,-31);box(34,.12,90,mat('#b9a77a'),0,-.05,-31);
+for(let i=0;i<34;i++){const x=(Math.random()-.5)*31,z=-70+Math.random()*78;const trunk=box(.35,2,.35,mat('#76543c'),x,1,z);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.3,3,7),mat('#557b54'));crown.position.set(x,3,z);scene.add(crown)}
+// start and finish arches
+box(34,.35,.6,mat('#fff'),0,.15,9);box(34,.35,.6,mat('#e74d72'),0,.15,-72);
+for(let x of [-15,15]){box(.5,8,.5,mat('#ef476f'),x,4,-72);box(.5,8,.5,mat('#ef476f'),x,4,9)}
+// lane markings
+for(let z=4;z>-72;z-=8)box(34,.025,.08,mat('#e8dfc7'),0,.02,z);
+// doll platform and doll
+box(8,.6,5,mat('#d6c9a7'),0,.1,-73);
+doll=new THREE.Group();const skin=mat('#d9a17c'),pink=mat('#f28aa8'),black=mat('#181821');
+const body=new THREE.Mesh(new THREE.BoxGeometry(1.5,2,.75),pink);body.position.y=2.1;doll.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.72,20,16),skin);head.position.y=3.65;doll.add(head);
+for(let x of [-.25,.25]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),black);eye.position.set(x,3.72,.65);doll.add(eye)}
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.76,16,10,0,Math.PI*2,0,Math.PI/2),black);hair.position.y=3.95;doll.add(hair);
+for(let x of [-.85,.85]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.3,1.6,.35),skin);arm.position.set(x,2.1,0);doll.add(arm)}
+doll.position.set(0,0,-69);scene.add(doll);
+// player
+player=new THREE.Group();const suit=mat('#20a879'),dark=mat('#16252a'),face=mat('#c58d6b');
+const torso=new THREE.Mesh(new THREE.BoxGeometry(.9,1.2,.55),suit);torso.position.y=1.35;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),face);head.position.y=2.18;player.add(head);
+for(let x of [-.25,.25]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.27,.8,.3),dark);leg.position.set(x,.45,0);player.add(leg)}
+player.position.set(0,0,5);scene.add(player);
+for(let i=0;i<8;i++){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.7,1.7,.45),mat('#e95c75'));b.position.y=.9;g.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),skin);h.position.y=2;g.add(h);g.position.set((i%2?1:-1)*12,0,-8-i*8);scene.add(g)}
+clock=new THREE.Clock();
+}
+function reset(){if(raf)cancelAnimationFrame(raf);elapsed=0;left=60;phase=0;turnAt=2.8+Math.random()*1.8;green=true;move={x:0,z:0};keys={};player.position.set(0,0,5);player.rotation.y=0;active=true;$('intro').classList.add('hidden');$('result').classList.add('hidden');$('timer').textContent='60';$('signal').textContent='GREEN LIGHT';$('hint').textContent='Run toward the finish';$('stage').textContent='ROUND 01 / GREEN LIGHT';clock.start();loop()}
+function end(win,msg){active=false;$('result').classList.remove('hidden');$('resultIcon').textContent=win?'✓':'×';$('resultTitle').textContent=win?'QUALIFIED':'ELIMINATED';$('resultText').textContent=msg+(best?' • Best: '+best.toFixed(1)+'s':'');}
+function update(dt){if(!active)return;elapsed+=dt;left=Math.max(0,60-elapsed);$('timer').textContent=Math.ceil(left);
+phase+=dt;if(phase>turnAt){green=!green;phase=0;turnAt=green?2.5+Math.random()*2.2:1.7+Math.random()*2.1;doll.rotation.y=green?Math.PI:0;$('signal').textContent=green?'GREEN LIGHT':'RED LIGHT';$('signal').style.color=green?'#86efac':'#fb7185';$('hint').textContent=green?'Run toward the finish':'FREEZE — do not move';$('stage').textContent='ROUND 01 / '+(green?'GREEN LIGHT':'RED LIGHT')}
+let x=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),z=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);x+=move.x;z+=move.z;const len=Math.hypot(x,z)||1;x/=len;z/=len;const moving=Math.abs(x)+Math.abs(z)>.05;
+if(moving&&!green){end(false,'The doll saw you moving. Try again and freeze on red light.');return}
+if(moving){const speed=(keys.Shift?9:5.7)*dt;player.position.x=THREE.MathUtils.clamp(player.position.x+x*speed,-15,15);player.position.z=THREE.MathUtils.clamp(player.position.z+z*speed,-72,9);player.rotation.y=Math.atan2(x,z)}
+if(player.position.z<=-70){const t=elapsed;if(!best||t<best){best=t;localStorage.setItem('vf-squid-best',best)}end(true,'You crossed the finish line in '+t.toFixed(1)+' seconds.');return}
+if(left<=0)end(false,'Time is up. The finish line was too far away.');
+camera.position.x=THREE.MathUtils.lerp(camera.position.x,player.position.x*.48,.06);camera.position.z=THREE.MathUtils.lerp(camera.position.z,player.position.z+12,.07);camera.lookAt(player.position.x*.25,1.2,player.position.z-10);
+}
+function loop(){if(!active)return;const dt=Math.min(clock.getDelta(),.05);update(dt);renderer.render(scene,camera);raf=requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});window.addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('.move').forEach(b=>{const d=b.dataset.dir,vec={left:[-1,0],right:[1,0],forward:[0,-1],back:[0,1]};const set=v=>{move.x=0;move.z=0;if(v){move.x=vec[d][0];move.z=vec[d][1]}};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>set(false)))});
+$('start').onclick=reset;$('again').onclick=reset;$('exit').onclick=()=>location.href='../../index.html';addEventListener('resize',()=>{if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});build();
+})();
+</script></body></html>
