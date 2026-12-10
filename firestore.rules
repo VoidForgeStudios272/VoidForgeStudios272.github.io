@@ -221,6 +221,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['redeemedBy', 'redeemedAt'])
         && request.resource.data.redeemedBy == request.auth.uid
         && request.resource.data.redeemedAt == request.time;
+        && getAfter(/databases/$(database)/documents/playerRewards/$(request.auth.uid)).data.lastRewardCode == codeId;
       allow delete: if isAdmin();
     }
 
