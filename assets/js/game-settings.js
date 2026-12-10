@@ -49,7 +49,7 @@
       }
       frameCount++;
       try {
-        callback(timestamp);
+        callback.call(window, timestamp);
       } finally {
         gameFrames.delete(id);
         reportPerformance();
