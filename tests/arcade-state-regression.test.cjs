@@ -46,3 +46,11 @@ test("Reaction Rush cancels active countdowns when hidden", () => {
   assert.match(html, /clearTimeout\(timeout\)/);
   assert.match(html, /phase='idle'/);
 });
+
+test("Minesweeper protects the first revealed cell and clamps board settings", () => {
+  const html = read("minesweeper/index.html");
+  assert.match(html, /firstMove=true/);
+  assert.match(html, /if\(firstMove\)/);
+  assert.match(html, /mines\.delete\(i\)/);
+  assert.match(html, /Math\.max\(5,Math\.min\(18/);
+});
