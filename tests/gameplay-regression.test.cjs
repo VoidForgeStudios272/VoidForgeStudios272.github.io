@@ -1,0 +1,60 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+test("2048 spawns into every empty cell and persists a valid run", () => {
+  const html = read("2048/index.html");
+  assert.match(html, /function spawn\(\)/);
+  assert.match(html, /if\(!v\)empty\.push\(i\)/);
+  assert.match(html, /voidforge-2048-v2/);
+  assert.match(html, /function canMove\(\)/);
+  assert.match(html, /keepPlaying/);
+});
+
+test("Pong has bounded match flow, responsive timing and pause controls", () => {
+  const html = read("pong/index.html");
+  assert.match(html, /scoreA>=7/);
+  assert.match(html, /scoreB>=7/);
+  assert.match(html, /Math\.min\(\(time-last\|\|16\.67\)\/16\.67,2\)/);
+  assert.match(html, /visibilitychange/);
+  assert.match(html, /id="pause"/);
+});
+
+test("Breakout has lives, a win condition and no forced page reload", () => {
+  const html = read("breakout/index.html");
+  assert.match(html, /let paddle=300/);
+  assert.match(html, /lives<=0/);
+  assert.match(html, /remaining===0/);
+  assert.doesNotMatch(html, /location\.reload\(|alert\(/);
+});
+
+test("Flappy has a restart state and saves the best score", () => {
+  const html = read("flappy/index.html");
+  assert.match(html, /mode==="over"/);
+  assert.match(html, /voidforge-flappy-best/);
+  assert.match(html, /function end\(\)/);
+  assert.doesNotMatch(html, /location\.reload\(/);
+});
+
+test("Tetris uses a seven-piece bag and a real top-out state", () => {
+  const html = read("tetris/index.html");
+  assert.match(html, /shapes=\[\[\[1,1,1,1\]\]/);
+  assert.match(html, /function refillBag\(\)/);
+  assert.match(html, /mode="over"/);
+  assert.match(html, /function hardDrop\(\)/);
+  assert.match(html, /function togglePause\(\)/);
+});
+
+test("Among Us waits for a valid server role before starting the match", () => {
+  const lobby = read("among-us/frontend/src/game/scenes/Lobby.js");
+  assert.match(lobby, /async handleStartGame/);
+  assert.match(lobby, /await fetch\(apiUrl/);
+  assert.match(lobby, /typeof result\?\.isImposter !== 'boolean'/);
+  assert.match(lobby, /isImposter: result\.isImposter/);
+  assert.doesNotMatch(lobby, /removeAllListeners\('start-game'\)/);
+  assert.doesNotMatch(lobby, /data\.isImposter = fetch/);
+});
