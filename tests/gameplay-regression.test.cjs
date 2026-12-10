@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 test("2048 spawns into every empty cell and persists a valid run", () => {
-  const html = read("2048/index.html");
+  const html = read("games/2048/index.html");
   assert.match(html, /function spawn\(\)/);
   assert.match(html, /if\(!v\)empty\.push\(i\)/);
   assert.match(html, /voidforge-2048-v2/);
@@ -16,7 +16,7 @@ test("2048 spawns into every empty cell and persists a valid run", () => {
 });
 
 test("Pong has bounded match flow, responsive timing and pause controls", () => {
-  const html = read("pong/index.html");
+  const html = read("games/pong/index.html");
   assert.match(html, /scoreA>=7/);
   assert.match(html, /scoreB>=7/);
   assert.match(html, /Math\.min\(\(time-last\|\|16\.67\)\/16\.67,1\.5\)/);
@@ -25,7 +25,7 @@ test("Pong has bounded match flow, responsive timing and pause controls", () => 
 });
 
 test("Breakout has lives, a win condition and no forced page reload", () => {
-  const html = read("breakout/index.html");
+  const html = read("games/breakout/index.html");
   assert.match(html, /let paddle=300/);
   assert.match(html, /lives<=0/);
   assert.match(html, /remaining===0/);
@@ -34,7 +34,7 @@ test("Breakout has lives, a win condition and no forced page reload", () => {
 });
 
 test("Flappy has a restart state and saves the best score", () => {
-  const html = read("flappy/index.html");
+  const html = read("games/flappy/index.html");
   assert.match(html, /mode==="over"/);
   assert.match(html, /voidforge-flappy-best/);
   assert.match(html, /function end\(\)/);
@@ -42,7 +42,7 @@ test("Flappy has a restart state and saves the best score", () => {
 });
 
 test("Tetris uses a seven-piece bag and a real top-out state", () => {
-  const html = read("tetris/index.html");
+  const html = read("games/tetris/index.html");
   assert.match(html, /shapes=\[\[\[1,1,1,1\]\]/);
   assert.match(html, /function refillBag\(\)/);
   assert.match(html, /mode="over"/);
@@ -51,7 +51,7 @@ test("Tetris uses a seven-piece bag and a real top-out state", () => {
 });
 
 test("Among Us waits for a valid server role before starting the match", () => {
-  const lobby = read("among-us/frontend/src/game/scenes/Lobby.js");
+  const lobby = read("games/among-us/frontend/src/game/scenes/Lobby.js");
   assert.match(lobby, /async handleStartGame/);
   assert.match(lobby, /const lobbyReady = await this.readyPromise/);
   assert.match(lobby, /!lobbyReady \|\| !this.player/);
@@ -63,7 +63,7 @@ test("Among Us waits for a valid server role before starting the match", () => {
 });
 
 test("Among Us meeting timers are isolated by room and votes require living players", () => {
-  const manager = read("among-us/backend/src/managers/rooms.manager.js");
+  const manager = read("games/among-us/backend/src/managers/rooms.manager.js");
   assert.match(manager, /const meetingTimeouts = new Map\(\)/);
   assert.match(manager, /meetingTimeouts\.set\(roomId, timeout\)/);
   assert.match(manager, /meetingTimeouts\.delete\(roomId\)/);
@@ -72,7 +72,7 @@ test("Among Us meeting timers are isolated by room and votes require living play
 });
 
 test("Among Us kill events validate the imposter and server-side distance", () => {
-  const events = read("among-us/backend/src/events/gameEvents.js");
+  const events = read("games/among-us/backend/src/events/gameEvents.js");
   assert.match(events, /room\.imposter !== killerId/);
   assert.match(events, /if \(!killer\?\.isAlive \|\| !target\?\.isAlive\) return/);
   assert.match(events, /if \(distance > 60\) return/);
@@ -80,8 +80,8 @@ test("Among Us kill events validate the imposter and server-side distance", () =
 });
 
 test("Among Us meeting end requires the caller or host unless server-triggered", () => {
-  const events = read("among-us/backend/src/events/gameEvents.js");
-  const app = read("among-us/frontend/src/App.jsx");
+  const events = read("games/among-us/backend/src/events/gameEvents.js");
+  const app = read("games/among-us/frontend/src/App.jsx");
   assert.match(events, /systemTriggered = false/);
   assert.match(events, /!systemTriggered && \(!data\.callerId/);
   assert.match(events, /meetingEnd\(\{ roomId: data\.roomId \}, true\)/);
@@ -89,9 +89,9 @@ test("Among Us meeting end requires the caller or host unless server-triggered",
 });
 
 test("Among Us server actions are bound to the connected socket identity", () => {
-  const events = read("among-us/backend/src/events/gameEvents.js");
-  const rooms = read("among-us/backend/src/events/roomEvents.js");
-  const mapping = read("among-us/backend/src/socketPlayers.js");
+  const events = read("games/among-us/backend/src/events/gameEvents.js");
+  const rooms = read("games/among-us/backend/src/events/roomEvents.js");
+  const mapping = read("games/among-us/backend/src/socketPlayers.js");
   assert.match(mapping, /new Map\(\)/);
   assert.match(rooms, /socketToPlayerId\.set\(socket\.id/);
   assert.match(rooms, /socketToPlayerId\.get\(socket\.id\)/);
@@ -101,8 +101,8 @@ test("Among Us server actions are bound to the connected socket identity", () =>
 });
 
 test("Among Us stores the server-issued socket player ID before room actions", () => {
-  const menu = read("among-us/frontend/src/pages/Menu.jsx");
-  const rooms = read("among-us/backend/src/events/roomEvents.js");
+  const menu = read("games/among-us/frontend/src/pages/Menu.jsx");
+  const rooms = read("games/among-us/backend/src/events/roomEvents.js");
   assert.match(menu, /sessionStorage\.setItem\('playerId', String\(data\.playerId\)\)/);
   assert.match(rooms, /const playerId = String\(socket\.id\)/);
   assert.match(rooms, /String\(data\.playerId\) !== registeredId/);
@@ -110,7 +110,7 @@ test("Among Us stores the server-issued socket player ID before room actions", (
 });
 
 test("Among Us voting reads the current player ID when the vote is submitted", () => {
-  const tile = read("among-us/frontend/src/components/MeetingTile.jsx");
+  const tile = read("games/among-us/frontend/src/components/MeetingTile.jsx");
   assert.match(tile, /const callerId = sessionStorage\.getItem\('playerId'\)/);
   assert.match(tile, /VoteCallBack\(\{callerId, votedForId: player\.id\}\)/);
   assert.doesNotMatch(tile, /const localPlayerId = sessionStorage/);
