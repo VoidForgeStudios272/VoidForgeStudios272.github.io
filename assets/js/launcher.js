@@ -410,6 +410,81 @@
     section.appendChild(panel);
   }
 
+  // Claim a one-time, administrator-issued reward link before the launcher loads.
+  // URL values are only hints: Firestore verifies the actual reward and prevents reuse.
+  async function claimStartupRewardLink() {
+    const params = new URLSearchParams(window.location.search);
+    const requestedCoins = params.get("rewards");
+    const requestedTitle = params.get("title");
+    const code = params.get("rewardCode");
+    if (!requestedCoins && !requestedTitle && !code) return false;
+    if (!code) {
+      showToast("This reward link is missing its secure claim code.");
+      return false;
+    }
+    if (code.length < 24 || code.length > 128 || !/^[a-zA-Z0-9_-]+$/.test(code)) {
+      showToast("This reward link is invalid.");
+      return false;
+    }
+
+    await ensureFirebaseChat();
+    const fs = chatFirebase;
+    const uid = fs.user.uid;
+    const codeRef = fs.doc(fs.db, "rewardCodes", code);
+    const playerRef = fs.doc(fs.db, "playerRewards", uid);
+    let result;
+
+    await fs.runTransaction(fs.db, async transaction => {
+      const codeSnap = await transaction.get(codeRef);
+      if (!codeSnap.exists()) throw new Error("Reward code not found.");
+      const reward = codeSnap.data();
+      if (reward.redeemedBy) throw new Error("This reward link has already been claimed.");
+      const coins = Number(reward.coins) || 0;
+      const titleIds = Array.isArray(reward.titleIds) ? reward.titleIds.filter(id => typeof id === "string") : [];
+      if (!Number.isSafeInteger(coins) || coins < 0 || coins > 1000000 || titleIds.length > 10) {
+        throw new Error("The reward code contains invalid rewards.");
+      }
+      if (requestedCoins) {
+        const match = requestedCoins.match(/^(\\d+)c$/i);
+        if (!match || Number(match[1]) !== coins) throw new Error("The URL reward amount does not match this code.");
+      } else if (coins !== 0) {
+        throw new Error("The URL is missing its coin reward amount.");
+      }
+      if (requestedTitle && !titleIds.includes(requestedTitle)) {
+        throw new Error("The URL title does not match this reward code.");
+      }
+      if (!requestedTitle && titleIds.length) {
+        throw new Error("The URL is missing its title reward.");
+      }
+
+      const playerSnap = await transaction.get(playerRef);
+      const current = playerSnap.exists() ? playerSnap.data() : {};
+      const currentCoins = Math.max(0, Math.floor(Number(current.coins) || 0));
+      const currentTitles = Array.isArray(current.titles) ? current.titles.filter(id => typeof id === "string") : [];
+      const nextTitles = [...new Set([...currentTitles, ...titleIds])];
+      if (currentCoins + coins > 1000000000 || nextTitles.length > 300) {
+        throw new Error("Your reward inventory has reached its limit.");
+      }
+      transaction.update(codeRef, { redeemedBy: uid, redeemedAt: fs.serverTimestamp() });
+      transaction.set(playerRef, {
+        coins: currentCoins + coins,
+        titles: nextTitles,
+        lastRewardCode: code,
+        updatedAt: fs.serverTimestamp()
+      }, { merge: true });
+      result = { coins, titles: titleIds };
+    });
+
+    await syncPlayerRewards(false);
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete("rewards");
+    cleanUrl.searchParams.delete("title");
+    cleanUrl.searchParams.delete("rewardCode");
+    history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.hash);
+    showToast("Reward claimed: " + result.coins.toLocaleString() + " coins and " + result.titles.length + " title(s)!");
+    return true;
+  }
+
   async function syncPlayerRewards(showFeedback = false) {
     await ensureFirebaseChat();
     const fs = chatFirebase;
@@ -4121,7 +4196,16 @@
     renderView("library");
 
     // Establish the stable anonymous player identity and pull any admin-granted rewards.
-    ensureFirebaseChat().then(() => syncPlayerRewards(false)).catch(error => {
+    ensureFirebaseChat().then(async () => {
+      try {
+        const claimed = await claimStartupRewardLink();
+        if (!claimed) await syncPlayerRewards(false);
+      } catch (error) {
+        console.warn("[VoidForge Rewards] Startup reward claim failed:", error);
+        showToast(error.message || "Could not claim this reward link.");
+        await syncPlayerRewards(false).catch(() => {});
+      }
+    }).catch(error => {
       console.warn("[VoidForge Rewards] Initial sync unavailable:", error);
     });
 
