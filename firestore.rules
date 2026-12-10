@@ -185,10 +185,72 @@ service cloud.firestore {
             && request.resource.data.equippedBadge.size() <= 80));
       allow delete: if false;
     }
+    function validRewardCodeClaim(codeId, uid) {
+      let before = get(/databases/$(database)/documents/rewardCodes/$(codeId));
+      let after = getAfter(/databases/$(database)/documents/rewardCodes/$(codeId));
+      return signedIn()
+        && uid == request.auth.uid
+        && before.data.redeemedBy == null
+        && after.data.redeemedBy == uid
+        && after.data.redeemedAt == request.time
+        && after.data.coins is int
+        && after.data.coins >= 0
+        && after.data.coins <= 1000000
+        && after.data.titleIds is list
+        && after.data.titleIds.size() <= 10;
+    }
+
+    match /rewardCodes/{codeId} {
+      // High-entropy code IDs are shared only with the intended reward recipient.
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['coins', 'titleIds', 'createdAt', 'redeemedBy', 'redeemedAt'])
+        && request.resource.data.coins is int
+        && request.resource.data.coins >= 0
+        && request.resource.data.coins <= 1000000
+        && request.resource.data.titleIds is list
+        && request.resource.data.titleIds.size() <= 10
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.redeemedBy == null
+        && request.resource.data.redeemedAt == null;
+      allow update: if signedIn()
+        && resource.data.redeemedBy == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['redeemedBy', 'redeemedAt'])
+        && request.resource.data.redeemedBy == request.auth.uid
+        && request.resource.data.redeemedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /playerRewards/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow create: if isAdmin() || (
+        signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['coins', 'titles', 'lastRewardCode', 'updatedAt'])
+        && request.resource.data.coins is int
+        && request.resource.data.titles is list
+        && request.resource.data.lastRewardCode is string
+        && request.resource.data.updatedAt == request.time
+        && validRewardCodeClaim(request.resource.data.lastRewardCode, uid)
+        && request.resource.data.coins == getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.coins
+        && request.resource.data.titles.hasAll(getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.titleIds)
+      );
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['coins', 'titles', 'lastRewardCode', 'updatedAt'])
+        && request.resource.data.coins is int
+        && request.resource.data.coins == resource.data.coins + getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.coins
+        && request.resource.data.titles is list
+        && request.resource.data.titles.hasAll(resource.data.titles)
+        && request.resource.data.titles.hasAll(getAfter(/databases/$(database)/documents/rewardCodes/$(request.resource.data.lastRewardCode)).data.titleIds)
+        && request.resource.data.lastRewardCode is string
+        && request.resource.data.updatedAt == request.time
+        && validRewardCodeClaim(request.resource.data.lastRewardCode, uid)
+      );
+      allow delete: if isAdmin();
     }
     match /events/{eventId} {
       allow read: if signedIn();
