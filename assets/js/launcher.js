@@ -3606,9 +3606,42 @@
     return chatFirebase;
   }
 
+  // Basic client-side chat moderation. Normalize accents, leetspeak and
+  // punctuation so common attempts to disguise insults are still caught.
+  const CHAT_BLOCKED_WORDS = [
+    "arsch", "bastard", " bitch", "bullshit", "dumm", "dumb", "fick",
+    "fuck", "fuk", "hass", "idiot", "jerk", "loser", "motherfucker",
+    "nazi", " asshole", "arschloch", "scheiss", "scheiß", "shit",
+    "stupid", "verreck", "wichs", "wix", "hurensohn", "missgeburt"
+  ].map(word => word.trim());
+
+  function normalizeChatText(value) {
+    return String(value || "")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[0@]/g, "o")
+      .replace(/[1!|]/g, "i")
+      .replace(/[3]/g, "e")
+      .replace(/[4]/g, "a")
+      .replace(/[5$]/g, "s")
+      .replace(/[7]/g, "t")
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  function containsBlockedChatLanguage(value) {
+    const normalized = normalizeChatText(value);
+    return CHAT_BLOCKED_WORDS.some(word => normalized.includes(normalizeChatText(word)));
+  }
+
   async function sendChatMessage(roomId, input, sendButton) {
     const message = input.value.trim();
     if (!message || chatBusy) return;
+    if (containsBlockedChatLanguage(message)) {
+      showToast("Diese Nachricht enthält beleidigende Sprache und wurde nicht gesendet.");
+      input.focus();
+      return;
+    }
     chatBusy = true;
     sendButton.disabled = true;
     try {
