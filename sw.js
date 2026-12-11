@@ -1,6 +1,18 @@
 const CACHE_NAME = "voidforge-shell-v29";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
+const NETWORK_TIMEOUT_MS = 4500;
+
+// A stalled connection should not keep a cached page or game asset waiting.
+async function fetchWithTimeout(request) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
+  try {
+    return await fetch(request, { cache: "no-store", signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 const SHELL = [
   new URL("./", self.registration.scope).href,
@@ -90,7 +102,7 @@ function isShellRequest(request) {
 }
 
 async function updateShellCache(request) {
-  const response = await fetch(request, { cache: "no-store" });
+  const response = await fetchWithTimeout(request);
 
   if (response.ok && isShellRequest(request)) {
     try {
@@ -108,7 +120,7 @@ async function updateShellCache(request) {
 // Cache successfully visited HTML pages as well as the fixed shell. This lets
 // users reopen game pages they've already visited when the network is offline.
 async function updateNavigationCache(request) {
-  const response = await fetch(request, { cache: "no-store" });
+  const response = await fetchWithTimeout(request);
 
   if (response.ok) {
     try {
@@ -140,7 +152,7 @@ function isStaticAssetRequest(request) {
 }
 
 async function updateStaticAssetCache(request) {
-  const response = await fetch(request, { cache: "no-store" });
+  const response = await fetchWithTimeout(request);
 
   if (response.ok) {
     try {

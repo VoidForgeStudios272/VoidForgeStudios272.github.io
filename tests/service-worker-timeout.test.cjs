@@ -1,0 +1,27 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const source = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
+
+test("network requests have a bounded timeout so offline fallbacks can run", () => {
+  assert.ok(source.includes("const NETWORK_TIMEOUT_MS = 4500"));
+  assert.ok(source.includes("async function fetchWithTimeout(request)"));
+  assert.ok(source.includes("controller.abort()"));
+  assert.ok(source.includes("clearTimeout(timeout)"));
+  assert.ok(source.includes("signal: controller.signal"));
+});
+
+test("navigation, shell and static assets all use the bounded network request", () => {
+  assert.ok(source.includes("async function updateNavigationCache(request)"));
+  assert.ok(source.includes("async function updateShellCache(request)"));
+  assert.ok(source.includes("async function updateStaticAssetCache(request)"));
+  assert.equal((source.match(/fetchWithTimeout\(request\)/g) || []).length, 4);
+});
+
+test("the offline navigation fallback remains available after timeout or network failure", () => {
+  assert.ok(source.includes("updateNavigationCache(request).catch(async () => {"));
+  assert.ok(source.includes("const cached = await caches.match(request)"));
+  assert.ok(source.includes("const offline = await caches.match(OFFLINE_URL)"));
+});
