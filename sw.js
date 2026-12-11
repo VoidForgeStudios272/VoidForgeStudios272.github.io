@@ -1,7 +1,7 @@
 const CACHE_NAME = "voidforge-shell-v29";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
-const INSTALL_STATUS_URL = new URL("./.voidforge-install-status", self.registration.scope).href;
+const INSTALL_STATUS_URL = OFFLINE_URL + "?__voidforge_install_status";
 const NETWORK_TIMEOUT_MS = 4500;
 
 // A stalled connection should not keep a cached page or game asset waiting.
