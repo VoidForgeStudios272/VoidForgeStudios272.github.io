@@ -132,7 +132,7 @@ export async function start3DGame(mapId, options={}) {
     const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(resize):null;if(ro)ro.observe(view);
     function blocked(x,z){return colliders.some(c=>Math.abs(x-c.x)<c.w/2+.48&&Math.abs(z-c.z)<c.d/2+.48);}
     function loop(){
-      if(disposed)return;raf=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.045);
+      if(disposed)return;raf=requestAnimationFrame(loop);if(document.hidden){clock.getDelta();return;}const dt=Math.min(clock.getDelta(),.045);
       let mx=0,mz=0;
       if(keys.has("KeyW")||keys.has("ArrowUp")||touch.has("forward"))mz-=1;
       if(keys.has("KeyS")||keys.has("ArrowDown")||touch.has("back"))mz+=1;

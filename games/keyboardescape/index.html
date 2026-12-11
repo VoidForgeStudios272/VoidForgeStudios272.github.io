@@ -1787,6 +1787,7 @@ function pollGamepad(){
 
 function animate(){
   requestAnimationFrame(animate);
+  if(document.hidden){clock.getDelta();return;}
   const dt = Math.min(clock.getDelta(), .05);
   pollGamepad();
 

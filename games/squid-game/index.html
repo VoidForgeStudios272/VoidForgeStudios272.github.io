@@ -55,7 +55,7 @@ if(player.position.z<=-70){const t=elapsed;if(!best||t<best){best=t;localStorage
 if(left<=0)end(false,'Time is up. The finish line was too far away.');
 camera.position.x=THREE.MathUtils.lerp(camera.position.x,player.position.x*.48,.06);camera.position.z=THREE.MathUtils.lerp(camera.position.z,player.position.z+12,.07);camera.lookAt(player.position.x*.25,1.2,player.position.z-10);
 }
-function loop(){if(!active)return;const dt=Math.min(clock.getDelta(),.05);update(dt);renderer.render(scene,camera);raf=requestAnimationFrame(loop)}
+function loop(){if(!active)return;if(document.hidden){clock.getDelta();raf=requestAnimationFrame(loop);return;}const dt=Math.min(clock.getDelta(),.05);update(dt);renderer.render(scene,camera);raf=requestAnimationFrame(loop)}
 window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});window.addEventListener('keyup',e=>keys[e.key]=false);
 document.querySelectorAll('.move').forEach(b=>{const d=b.dataset.dir,vec={left:[-1,0],right:[1,0],forward:[0,-1],back:[0,1]};const set=v=>{move.x=0;move.z=0;if(v){move.x=vec[d][0];move.z=vec[d][1]}};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>set(false)))});
 $('start').onclick=reset;$('again').onclick=reset;$('exit').onclick=()=>location.href='../../index.html';addEventListener('resize',()=>{if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});build();
