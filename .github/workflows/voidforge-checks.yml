@@ -46,6 +46,15 @@ jobs:
       - name: Run repository test suite
         run: npm test
 
+      - name: Install Among Us frontend dependencies
+        run: npm ci --prefix games/among-us/frontend
+
+      - name: Build Among Us frontend
+        env:
+          VITE_BACKEND_URL: ${{ vars.AMONG_US_BACKEND_URL }}
+          VITE_SOCKET_URL: ${{ vars.AMONG_US_BACKEND_URL }}
+        run: npm run build --prefix games/among-us/frontend
+
       - name: Validate JavaScript
         shell: bash
         run: |
