@@ -88,11 +88,22 @@ self.addEventListener("activate", event => {
         // A partial update must not delete the previous worker's offline cache.
         if (installComplete) {
           const keys = await caches.keys();
-          await Promise.all(
-            keys
-              .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
-              .map(key => caches.delete(key))
+          const previousNames = keys.filter(
+            key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME
           );
+
+          // Carry forward pages and game assets cached by earlier workers.
+          // Otherwise a clean shell update would silently erase offline visits.
+          for (const previousName of previousNames) {
+            const previousCache = await caches.open(previousName);
+            for (const request of await previousCache.keys()) {
+              if (await cache.match(request)) continue;
+              const response = await previousCache.match(request);
+              if (response) await cache.put(request, response);
+            }
+          }
+
+          await Promise.all(previousNames.map(name => caches.delete(name)));
         }
       })
       .then(() => self.clients.claim())
