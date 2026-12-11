@@ -1,9 +1,10 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+let THREE=null;try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")}catch(error){const vf=await import("../../assets/api/voidforge3d.js");vf.startFallback({mount:document.body,mode:"liveworlds"});console.warn("[VoidForge 3D] Live Worlds is using the native engine fallback:",error)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, onSnapshot, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { liveWorldsFirebaseConfig } from "../assets/config/live-worlds-firebase-config.js";
 
+if(THREE){
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8e8);scene.fog=new THREE.Fog(0x9bc8e8,24,90);
 const camera=new THREE.PerspectiveCamera(65,1,.1,180);
@@ -60,3 +61,5 @@ renderer.render(scene,camera);}
 animate();
 $("resetCrystals").addEventListener("click",()=>{collected=0;crystals.forEach(c=>c.visible=true);ui.crystals.textContent="0/12";toast("Crystals restored.");});
 try{if(!liveWorldsFirebaseConfig.apiKey||liveWorldsFirebaseConfig.apiKey.startsWith("YOUR_"))throw Error("Multiplayer not configured · solo mode ready");const app=initializeApp(liveWorldsFirebaseConfig,"VoidForgeLiveWorldsGame");const auth=getAuth(app);db=getFirestore(app);const result=await signInAnonymously(auth);authUser=result.user;net("Game backend ready · multiplayer available",true);}catch(e){net("Solo mode · "+e.message);console.warn("[Live Worlds]",e);}
+
+}
