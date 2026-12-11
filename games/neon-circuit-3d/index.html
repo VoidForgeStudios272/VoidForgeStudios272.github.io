@@ -4,7 +4,8 @@
 </style></head><body><div id="game"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">VOIDFORGE · NEON CIRCUIT</div><div class="stat" id="score">0</div><div class="hint" id="hint">Dodge the traffic, collect energy and survive as the speed climbs.</div></div><div class="actions"><button class="btn" id="pause">Pause</button><button class="btn" id="exit">Exit</button></div></div><div class="touch"><div class="panel hint">WASD / Arrows · Touch controls</div><div class="pad"><button id="left" aria-label="Left">◀</button><button id="up" aria-label="Up">▲</button><button id="down" aria-label="Down">▼</button><button id="right" aria-label="Right">▶</button></div></div></div>
 <div class="overlay" id="start"><div class="modal"><div class="brand">VOIDFORGE STUDIOS · 3D</div><h1>Neon Circuit 3D</h1><p>Dodge the traffic, collect energy and survive as the speed climbs.</p><p class="hint">Keyboard and touch supported. Rotate your device for a wider view.</p><button class="primary" id="play">Start game</button></div></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let THREE=null;try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(error){const fallback=await import('../../assets/api/voidforge3d.js');fallback.startFallback({mount:document.querySelector('#game'),mode:'racing'})}
+if(THREE){
 const mount=document.querySelector('#game'),scoreEl=document.querySelector('#score'),hint=document.querySelector('#hint'),start=document.querySelector('#start');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x070b1c);scene.fog=new THREE.Fog(0x070b1c,18,75);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,180);camera.position.set(0,7,10);
@@ -17,8 +18,8 @@ const player=new THREE.Group();scene.add(player);const car=new THREE.Mesh(new TH
 let score=0,active=false,paused=false,ended=false,clock=new THREE.Clock(),keys={};const objects=[];let spawn=0;
 function addObstacle(x,z,color=0xff4c83){const m=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),mat(color,color));m.position.set(x,.4,z);m.castShadow=true;scene.add(m);objects.push(m);return m}
 const traffic=[];function spawnCar(){const x=[-3.8,-1.9,0,1.9,3.8][Math.floor(Math.random()*5)];const ob=addObstacle(x,-48,Math.random()>.5?0xff4b82:0xffb84d);ob.scale.set(1.15,.7,2);traffic.push(ob)}let timer=0;
-[object Object]
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active&&!paused&&!ended){[object Object]}renderer.render(scene,camera)}tick();
+
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active&&!paused&&!ended){if(keys.arrowleft||keys.a)player.position.x-=dt*7;if(keys.arrowright||keys.d)player.position.x+=dt*7;player.position.x=THREE.MathUtils.clamp(player.position.x,-4.8,4.8);timer+=dt;if(timer>Math.max(.38,1.1-score/500)){spawnCar();timer=0}for(let i=traffic.length-1;i>=0;i--){const o=traffic[i];o.position.z+=dt*(13+score/30);if(o.position.z>8){scene.remove(o);traffic.splice(i,1);score+=10;scoreEl.textContent=score}if(Math.abs(o.position.z-player.position.z)<1.25&&Math.abs(o.position.x-player.position.x)<1){ended=true;hint.textContent='Crash! Final score: '+score;start.classList.remove('hidden');start.querySelector('h1').textContent='Run over';start.querySelector('p').textContent='You scored '+score+' points. Try again!'}}camera.position.x=player.position.x*.18;}renderer.render(scene,camera)}tick();
 function begin(){if(ended){location.reload();return}score=0;scoreEl.textContent='0';active=true;paused=false;ended=false;start.classList.add('hidden');clock.getDelta()}
 document.querySelector('#play').onclick=begin;document.querySelector('#pause').onclick=()=>{if(!active||ended)return;paused=!paused;hint.textContent=paused?'Paused':'Dodge the traffic, collect energy and survive as the speed climbs.'};
 document.querySelector('#exit').onclick=()=>{location.href='../../index.html'};
@@ -26,4 +27,5 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowLeft','A
 function bind(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false))}
 bind('left','arrowleft');bind('right','arrowright');bind('up','arrowup');bind('down','arrowdown');
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+}
 </script></body></html>
