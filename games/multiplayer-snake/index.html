@@ -987,7 +987,7 @@ canvas.addEventListener("pointerleave", () => {
 });
 
 function updateMouseDirection() {
-  if (!socket.connected || !state.id) return;
+  if (!socket.connected || !state.id || document.hidden) return;
   const me = state.snakes.get(state.id);
   if (!me?.alive || !me.body?.length) return;
 
