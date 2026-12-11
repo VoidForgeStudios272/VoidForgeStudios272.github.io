@@ -20,7 +20,7 @@ test("navigation, shell and static assets all use the bounded network request", 
   assert.equal((source.match(/fetchWithTimeout\(request\)/g) || []).length, 4);
 });
 
-test("the offline navigation fallback remains available after timeout or network failure", () => {
+test("install-time shell downloads also use the bounded request", () => {\n  assert.match(source, /fetchWithTimeout\\(url\\)/);\n  assert.match(source, /await cache\\.put\\(url, response\\)/);\n});\n\ntest("the offline navigation fallback remains available after timeout or network failure", () => {
   assert.ok(source.includes("updateNavigationCache(request).catch(async () => {"));
   assert.ok(source.includes("const cached = await caches.match(request)"));
   assert.ok(source.includes("const offline = await caches.match(OFFLINE_URL)"));
