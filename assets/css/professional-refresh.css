@@ -1,0 +1,10 @@
+:root{--vf-accent:#a99aff;--vf-border:rgba(255,255,255,.09)}
+/* Professional launcher polish — additive only; existing layout and controls remain intact. */
+.app-shell{background:transparent}
+.sidebar,.topbar,.header,.launcher-header{backdrop-filter:blur(22px) saturate(145%)}
+.game-card,.game-tile,.library-card,.app-card{border:1px solid var(--vf-border)!important;border-radius:20px!important;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.game-card:hover,.game-tile:hover,.library-card:hover,.app-card:hover{transform:translateY(-4px);border-color:rgba(169,154,255,.42)!important;box-shadow:0 18px 42px rgba(0,0,0,.24)}
+button,.nav-item,a{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #a99aff;outline-offset:3px}
+input,select,textarea{border-radius:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
