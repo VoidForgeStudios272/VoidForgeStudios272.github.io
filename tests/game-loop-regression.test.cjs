@@ -43,3 +43,16 @@ for (const game of ["squid-game", "crystal-caverns", "skyline-sprint"]) {
     assert.match(html, /raf=requestAnimationFrame\(loop\);return;/);
   });
 }
+
+test("Among Us 3D freeplay pauses rendering and simulation while hidden", () => {
+  const html = read("games/among-us/js/game3d.js");
+  assert.match(html, /if\(document\.hidden\)\{clock\.getDelta\(\);return;\}/);
+});
+test("SkyForge Multiplayer pauses local simulation and state sends while hidden", () => {
+  const html = read("games/keyboardescape/index.html");
+  assert.match(html, /if\(document\.hidden\)\{clock\.getDelta\(\);return;\}/);
+});
+test("multiplayer Snake skips canvas rendering while hidden", () => {
+  const html = read("games/multiplayer-snake/index.html");
+  assert.match(html, /if \(!document\.hidden\) render\(\)/);
+});
