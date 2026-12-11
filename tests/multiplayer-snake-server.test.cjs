@@ -38,3 +38,11 @@ test("multiplayer Snake loads Socket.IO separately from its settings listener", 
   assert.match(html, /settings\.interpolationMs/);
   assert.doesNotMatch(html, /<script src="[^"]+">window\.addEventListener/);
 });
+
+test("multiplayer Snake creates its configured bots before the game loop starts", () => {
+  const startup = source.indexOf("const game = new SnakeGame();");
+  const createBots = source.indexOf("game.createBots();", startup);
+  const loop = source.indexOf("gameLoop();", startup);
+  assert.ok(startup >= 0);
+  assert.ok(createBots > startup && createBots < loop);
+});
