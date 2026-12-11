@@ -1326,7 +1326,7 @@ function render() {
 function animationLoop(time) {
   state.renderTime = time;
 
-  render();
+  if (!document.hidden) render();
 
   requestAnimationFrame(
     animationLoop
