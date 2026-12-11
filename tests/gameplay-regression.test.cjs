@@ -72,7 +72,7 @@ test("Among Us public room APIs never disclose the impostor ID or private votes"
   const api = read("games/among-us/backend/src/routes/api.js");
   assert.doesNotMatch(api, /router\.get\(["']\/isImposter/);
   assert.match(api, /function serializeRoom/);
-  assert.match(api, /Object\\.values\\(room\\.players \\|\\| \\{\\}\\)/);
+  assert.ok(api.includes("Object.values(room.players || {})"));
   assert.doesNotMatch(api, /room\.imposter/);
   assert.doesNotMatch(api, /room\.currentMeeting\.votes/);
 });
