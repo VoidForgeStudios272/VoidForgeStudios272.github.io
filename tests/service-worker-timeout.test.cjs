@@ -25,3 +25,11 @@ test("the offline navigation fallback remains available after timeout or network
   assert.ok(source.includes("const cached = await caches.match(request)"));
   assert.ok(source.includes("const offline = await caches.match(OFFLINE_URL)"));
 });
+
+test("install-time shell downloads are bounded and cached independently", () => {
+  assert.match(source, /Promise\\.all\\(SHELL\\.map\\(async url/);
+  assert.match(source, /fetchWithTimeout\\(url\\)/);
+  assert.match(source, /await cache\\.put\\(url, response\\)/);
+  assert.match(source, /Shell asset skipped during install/);
+  assert.match(source, /await self\\.skipWaiting\\(\\)/);
+});
