@@ -60,7 +60,11 @@ self.addEventListener("install", event => {
         // network failure must not prevent the entire service worker installing.
         await Promise.all(SHELL.map(async url => {
           try {
-            await cache.add(url);
+            const response = await fetchWithTimeout(url);
+            if (!response.ok) {
+              throw new Error("HTTP " + response.status);
+            }
+            await cache.put(url, response);
           } catch (error) {
             console.warn("[VoidForge] Shell asset skipped during install:", url, error);
           }
