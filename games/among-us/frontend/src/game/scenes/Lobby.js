@@ -1,4 +1,5 @@
 import {BaseGameScene} from './BaseGameScene.js';
+import { socketService } from '../../services/socket.js';
 import {EventBus} from '../EventBus.js';
 
 function requestPlayerRole(roomId, playerId) {
