@@ -1,0 +1,131 @@
+/* VoidForge Studios — unified clean design system
+   Additive visual layer. Keeps existing markup, navigation and game actions intact. */
+:root{
+  --vf-surface:#101522;
+  --vf-surface-raised:#151d2d;
+  --vf-border:rgba(177,190,218,.12);
+  --vf-border-strong:rgba(177,190,218,.2);
+  --vf-ink:#f2f5fc;
+  --vf-muted:#929fb5;
+  --vf-accent:#a99aff;
+  --vf-accent-soft:rgba(169,154,255,.12);
+  --vf-radius:15px;
+}
+html{scroll-behavior:smooth;scrollbar-color:#30394d #0b101a}
+body{background:#0b0f18;color:var(--vf-ink);letter-spacing:-.01em}
+.app-shell{
+  background:
+    radial-gradient(ellipse at 82% -15%,rgba(126,108,214,.10),transparent 38%),
+    #0b0f18;
+}
+.sidebar{
+  width:238px;flex-basis:238px;padding:22px 14px 15px;
+  background:rgba(11,15,24,.97);border-right:1px solid var(--vf-border);
+}
+.brand{padding:4px 9px 26px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:rgba(169,154,255,.09);border-color:rgba(169,154,255,.2)}
+.brand strong{font-size:16px;letter-spacing:-.04em}
+.nav-section{margin-bottom:17px}
+.nav-heading{font-size:9px;letter-spacing:.13em;color:#78869e}
+.nav-list{gap:3px}
+.nav-item{
+  min-height:39px;padding:8px 10px;border-radius:9px;
+  font-size:12px;color:#a0abc0;gap:9px;
+}
+.nav-item:hover{background:rgba(255,255,255,.045);border-color:transparent}
+.nav-item.is-active,.nav-item.active{
+  color:#f4f1ff;background:var(--vf-accent-soft);
+  border-color:rgba(169,154,255,.13);box-shadow:inset 2px 0 var(--vf-accent);
+}
+.nav-badge{font-size:8px;border-radius:5px}
+.connection-card{background:rgba(255,255,255,.025);border-color:var(--vf-border);border-radius:11px}
+.main-content{min-width:0;background:transparent}
+.topbar{
+  height:68px;padding:0 clamp(16px,2.7vw,34px);
+  background:rgba(11,15,24,.9);border-bottom-color:var(--vf-border);
+  backdrop-filter:blur(20px) saturate(130%);
+}
+.search-box{
+  min-height:40px;width:min(420px,52%);border-radius:11px;
+  background:#111827;border-color:var(--vf-border);
+}
+.search-box:focus-within{border-color:rgba(169,154,255,.48);box-shadow:0 0 0 3px rgba(169,154,255,.08)}
+.icon-button,.profile-button{background:#111827;border-color:var(--vf-border);border-radius:11px}
+.icon-button{width:38px;height:38px}
+.icon-button:hover,.profile-button:hover{background:#192033;border-color:rgba(169,154,255,.28)}
+.profile-avatar,.profile-button span:first-child{background:linear-gradient(145deg,#8c7be5,#5b5da7)!important}
+.launcher-view{
+  max-width:1500px;margin:0 auto;
+  padding:clamp(24px,3.3vw,42px) clamp(16px,3.5vw,46px) 64px;
+}
+.view-heading{margin-bottom:22px}
+.view-heading h1,.launcher-view h1{
+  font-size:clamp(27px,3vw,35px);letter-spacing:-.05em;line-height:1.12;
+}
+.view-subtitle{color:#9aa7bc;font-size:12px;line-height:1.7}
+.eyebrow{color:#b4a8ff;font-size:9px;letter-spacing:.17em}
+.hero-panel{
+  min-height:260px;border-radius:18px;border-color:rgba(169,154,255,.16);
+  background:linear-gradient(115deg,#171b2c 0%,#1b2036 55%,#20213a 100%);
+  box-shadow:0 16px 42px rgba(0,0,0,.14);
+}
+.hero-panel:before{background:radial-gradient(circle at 82% 45%,rgba(169,154,255,.15),transparent 31%),linear-gradient(90deg,rgba(9,14,24,.08),transparent 70%)}
+.hero-content{padding:clamp(26px,3.8vw,44px)}
+.hero-content h1{font-size:clamp(33px,4.2vw,49px);letter-spacing:-.06em}
+.hero-content h1 span{color:#b7adff}
+.hero-description{font-size:13px;color:#a7b0c2}
+.primary-button,.play-game{background:#a99aff;color:#171326;border-color:rgba(205,197,255,.4)}
+.primary-button:hover,.play-game:hover{background:#b9adff;transform:translateY(-1px)}
+.secondary-button,.filter-button,.toolbar-button{background:rgba(255,255,255,.045);border-color:var(--vf-border-strong)}
+.game-grid{gap:14px}
+.game-card,.game-tile,.library-card,.app-card{
+  border:1px solid var(--vf-border)!important;border-radius:14px!important;
+  background:#111827!important;box-shadow:0 5px 18px rgba(0,0,0,.12)!important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease!important;
+}
+.game-card:hover,.game-tile:hover,.library-card:hover,.app-card:hover{
+  transform:translateY(-3px)!important;border-color:rgba(169,154,255,.34)!important;
+  background:#151d2e!important;box-shadow:0 12px 28px rgba(0,0,0,.2)!important;
+}
+.game-card-art,.game-card-image{background:linear-gradient(135deg,#20253a,#151d2e 65%,#25213b)}
+.game-card-info,.game-card-content{padding:14px}
+.game-card-title{font-size:13px;letter-spacing:-.02em}
+.game-card-info p,.game-card-subtitle{font-size:10px;color:#929fb5}
+.game-menu-button{border-radius:8px}
+.game-status{border-radius:6px}
+.game-tag{border-radius:6px}
+.activity-list,.activity-empty,.library-empty,.empty-state{
+  border-color:var(--vf-border);border-radius:13px;background:#111827;
+}
+input,select,textarea{border-radius:10px}
+button,a{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #b4a8ff;outline-offset:3px;
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#0b101a}
+::-webkit-scrollbar-thumb{background:#30394d;border:2px solid #0b101a;border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:#48516a}
+@media(max-width:900px){
+  .sidebar{width:220px;flex-basis:220px}
+  .launcher-view{padding-left:22px;padding-right:22px}
+}
+@media(max-width:760px){
+  .sidebar{width:min(290px,86vw);flex-basis:auto}
+  .topbar{height:auto;min-height:62px;padding:10px 12px;gap:8px}
+  .search-box{width:auto;flex:1;min-width:110px}
+  .top-actions{gap:5px}
+  .icon-button{width:35px;height:35px}
+  .profile-copy{display:none}
+  .profile-button{grid-template-columns:30px 10px;padding:4px 7px}
+  .launcher-view{padding:22px 14px 48px}
+  .hero-panel{min-height:230px}
+  .hero-content{padding:25px 20px}
+  .hero-content h1{font-size:clamp(30px,8vw,42px)}
+  .hero-orbit{right:-10%;opacity:.35}
+  .game-grid{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
