@@ -1,4 +1,4 @@
-const CACHE_NAME = "voidforge-shell-v29";
+const CACHE_NAME = "voidforge-shell-v30";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
 const INSTALL_STATUS_URL = OFFLINE_URL + "?__voidforge_install_status";
@@ -38,6 +38,7 @@ const SHELL = [
   new URL("./assets/js/wallpaper-studio.js", self.registration.scope).href,
   new URL("./assets/js/game-settings.js", self.registration.scope).href,
   new URL("./assets/api/luatojs.js", self.registration.scope).href,
+  new URL("./assets/api/voidforge3d.js", self.registration.scope).href,
   new URL("./assets/api/playground.html", self.registration.scope).href,
   new URL("./games.json", self.registration.scope).href,
   new URL("./manifest.webmanifest", self.registration.scope).href,
