@@ -7,7 +7,7 @@
 <div class="overlay" id="intro"><div class="panel"><div style="font-size:38px">💎</div><h1>CRYSTAL CAVERNS</h1><p>Explore a glowing underground maze in first-person 3D. Collect all eight crystals and find the exit portal. Watch your steps in the dark.</p><button id="start">ENTER THE CAVERN</button></div></div>
 <div class="overlay hidden" id="finish"><div class="panel"><div style="font-size:38px">✨</div><h1>CAVERN CLEARED</h1><p>You recovered every crystal and escaped the depths.</p><button onclick="location.reload()">PLAY AGAIN</button><button onclick="location.href='../../index.html'" style="background:#29344f">BACK TO VOIDFORGE</button></div></div>
 <script>
-(()=>{'use strict';const c=document.getElementById('view'),g=c.getContext('2d'),$=id=>document.getElementById(id);let W,H,px=1.5,py=1.5,angle=0,active=false,keys={},collected=0,crystals=[],last=0,raf=0;
+(()=>{'use strict';const c=document.getElementById('view'),g=c.getContext('2d'),$=id=>document.getElementById(id);if(!g){import("../../assets/api/voidforge3d.js").then(vf=>vf.startFallback({mount:document.body,mode:"explore"}));return}let W,H,px=1.5,py=1.5,angle=0,active=false,keys={},collected=0,crystals=[],last=0,raf=0;
 const map=['############','#....#.....#','#.##.#.###.#','#....#...#.#','###.###.#..#','#...#...##.#','#.#...#....#','#.#####.##.#','#.....#....#','###.#.####.#','#...#......#','#.########.#','#..........#','############'];
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
 function wall(x,y){return map[Math.floor(y)]?.[Math.floor(x)]==='#'}
