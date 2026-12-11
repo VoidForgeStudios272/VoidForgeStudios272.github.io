@@ -572,7 +572,19 @@ button,[role="button"]{min-height:44px}
   </main>
 </div>
 
-<script src="https://cdn.socket.io/4.8.1/socket.io.min.js">window.addEventListener('voidforge:game-settings-change',e=>{const q=e.detail?.settings||{};if(q.cameraZoom!==undefined){state.zoom=Number(q.cameraZoom);resizeCanvas()}if(q.interpolationMs!==undefined)state.interpolationMs=Number(q.interpolationMs)});</script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script>
+window.addEventListener("voidforge:game-settings-change", event => {
+  const settings = event.detail?.settings || {};
+  if (settings.cameraZoom !== undefined) {
+    state.zoom = Number(settings.cameraZoom);
+    resizeCanvas();
+  }
+  if (settings.interpolationMs !== undefined) {
+    state.interpolationMs = Number(settings.interpolationMs);
+  }
+});
+</script>
 <script>
 "use strict";
 
