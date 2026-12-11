@@ -1,6 +1,7 @@
 const CACHE_NAME = "voidforge-shell-v29";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
+const INSTALL_STATUS_URL = new URL("./.voidforge-install-status", self.registration.scope).href;
 const NETWORK_TIMEOUT_MS = 4500;
 
 // A stalled connection should not keep a cached page or game asset waiting.
@@ -56,8 +57,9 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async cache => {
-        // Install each shell asset independently. A single temporary 404 or
-        // network failure must not prevent the entire service worker installing.
+        // Install shell assets independently, but retain older caches if any
+        // asset fails so offline pages from the previous worker are not lost.
+        let installComplete = true;
         await Promise.all(SHELL.map(async url => {
           try {
             const response = await fetchWithTimeout(url);
@@ -66,9 +68,11 @@ self.addEventListener("install", event => {
             }
             await cache.put(url, response);
           } catch (error) {
+            installComplete = false;
             console.warn("[VoidForge] Shell asset skipped during install:", url, error);
           }
         }));
+        await cache.put(INSTALL_STATUS_URL, new Response(installComplete ? "complete" : "partial"));
         await self.skipWaiting();
       })
   );
@@ -76,14 +80,21 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys =>
-        Promise.all(
-          keys
-            .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
-            .map(key => caches.delete(key))
-        )
-      )
+    caches.open(CACHE_NAME)
+      .then(async cache => {
+        const status = await cache.match(INSTALL_STATUS_URL);
+        const installComplete = status && (await status.text()) === "complete";
+
+        // A partial update must not delete the previous worker's offline cache.
+        if (installComplete) {
+          const keys = await caches.keys();
+          await Promise.all(
+            keys
+              .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+              .map(key => caches.delete(key))
+          );
+        }
+      })
       .then(() => self.clients.claim())
   );
 });
