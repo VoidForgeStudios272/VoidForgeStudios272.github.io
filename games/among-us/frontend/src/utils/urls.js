@@ -1,7 +1,7 @@
 // URL helpers for API + Socket.IO.
 //
 // Local dev (default): empty base → browser hits the Vite origin (port 8080),
-// and Vite proxies /rooms, /player, /isImposter, /socket.io to the backend.
+// and Vite proxies /rooms, /player, and /socket.io to the backend.
 // That avoids CORS entirely during development.
 //
 // Production / direct backend: set VITE_BACKEND_URL (and optionally VITE_SOCKET_URL)
