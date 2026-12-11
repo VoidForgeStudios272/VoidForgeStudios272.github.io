@@ -1225,5 +1225,54 @@
       "Casual"
     ],
     "description": "Swap neighboring gems, create matches of three or more and build a huge score."
+  },
+  {
+    "id": "neon-circuit-3d",
+    "name": "Neon Circuit 3D",
+    "subtitle": "3D Arcade Racing",
+    "entry": "games/neon-circuit-3d",
+    "version": "1.0.0",
+    "platform": "Browser · Real 3D · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "3D",
+      "Racing",
+      "Driving",
+      "Mobile"
+    ],
+    "description": "Race through a neon-lit 3D circuit, dodge traffic and push your high score."
+  },
+  {
+    "id": "crystal-frontier-3d",
+    "name": "Crystal Frontier 3D",
+    "subtitle": "3D Survival Adventure",
+    "entry": "games/crystal-frontier-3d",
+    "version": "1.0.0",
+    "platform": "Browser · Real 3D · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "3D",
+      "Survival",
+      "Adventure",
+      "Mobile"
+    ],
+    "description": "Explore a mysterious 3D frontier, collect energy crystals and evade sentry drones."
+  },
+  {
+    "id": "mech-arena-3d",
+    "name": "Mech Arena 3D",
+    "subtitle": "3D Wave Survival",
+    "entry": "games/mech-arena-3d",
+    "version": "1.0.0",
+    "platform": "Browser · Real 3D · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "3D",
+      "Action",
+      "Survival",
+      "Arena",
+      "Mobile"
+    ],
+    "description": "Survive waves of training bots in a neon 3D arena. Move, dodge and strike when they get close."
   }
 ]
