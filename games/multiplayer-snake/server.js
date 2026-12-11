@@ -931,6 +931,7 @@ function performanceNow() {
 }
 
 const game = new SnakeGame();
+game.createBots();
 
 let gameLoopTimer = null;
 
