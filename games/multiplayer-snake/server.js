@@ -6,11 +6,19 @@ const express = require("express");
 const { Server } = require("socket.io");
 
 const PORT = Number(process.env.PORT) || 3000;
+const allowedOrigins = (process.env.CORS_ORIGINS || "https://voidforgestudios272.github.io")
+  .split(",")
+  .map(origin => origin.trim())
+  .filter(Boolean);
 
 const app = express();
 const httpServer = http.createServer(app);
 
 const io = new Server(httpServer, {
+  cors: {
+    origin: allowedOrigins,
+    methods: ["GET", "POST"]
+  },
   transports: ["websocket", "polling"],
   pingInterval: 5000,
   pingTimeout: 10000,
@@ -931,6 +939,7 @@ function performanceNow() {
 }
 
 const game = new SnakeGame();
+game.createBots();
 
 let gameLoopTimer = null;
 
