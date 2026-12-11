@@ -1,6 +1,43 @@
 import {BaseGameScene} from './BaseGameScene.js';
-import { apiUrl } from '../../utils/urls.js';
 import {EventBus} from '../EventBus.js';
+
+function requestPlayerRole(roomId, playerId) {
+    const socket = socketService.getSocket();
+    if (!socket?.connected) {
+        return Promise.reject(new Error('Your connection to the game server was lost. Please reconnect.'));
+    }
+
+    return new Promise((resolve, reject) => {
+        let timeoutId = null;
+        const cleanup = () => {
+            if (timeoutId !== null) clearTimeout(timeoutId);
+            socket.off('game:role', onRole);
+            socket.off('game:role:error', onError);
+        };
+        const onRole = (result = {}) => {
+            if (result.roomId !== roomId || result.playerId !== playerId) return;
+            cleanup();
+            if (typeof result.isImposter !== 'boolean') {
+                reject(new Error('The server returned an invalid player role.'));
+                return;
+            }
+            resolve(result.isImposter);
+        };
+        const onError = (result = {}) => {
+            if (result.roomId && result.roomId !== roomId) return;
+            cleanup();
+            reject(new Error(result.message || 'The server could not verify your role.'));
+        };
+
+        socket.on('game:role', onRole);
+        socket.on('game:role:error', onError);
+        timeoutId = setTimeout(() => {
+            cleanup();
+            reject(new Error('Role verification timed out. Please try again.'));
+        }, 5000);
+        socket.emit('game:role:request', { roomId, playerId });
+    });
+}
 
 /**
  * Waiting lobby scene - loads the authoritative role before entering a match.
@@ -39,23 +76,12 @@ export class WaitingLobby extends BaseGameScene {
             if (!lobbyReady || !this.player) {
                 throw new Error('The lobby is still loading. Please wait a moment and try again.');
             }
-            const params = new URLSearchParams({ roomId, playerId });
-            const response = await fetch(apiUrl('/isImposter/?' + params.toString()), {
-                headers: { Accept: 'application/json' }
-            });
-            if (!response.ok) {
-                throw new Error('Role check failed (' + response.status + ').');
-            }
+            const isImposter = await requestPlayerRole(roomId, playerId);
 
-            const result = await response.json();
-            if (typeof result?.isImposter !== 'boolean') {
-                throw new Error('The server returned an invalid player role.');
-            }
-
-            // The scene may have been shut down while the network request was pending.
+            // The scene may have been shut down while role verification was pending.
             if (!this.sys?.isActive() || !this.scene?.isActive('WaitingLobby')) return;
 
-            this.scene.start('Game', { ...data, roomId, playerId, isImposter: result.isImposter });
+            this.scene.start('Game', { ...data, roomId, playerId, isImposter });
         } catch (error) {
             console.error('Could not start match:', error);
             this.startingMatch = false;
