@@ -1135,5 +1135,50 @@
     ],
     "description": "Explore a glowing first-person cavern maze, collect eight crystals and find the exit portal.",
     "image": "games/crystal-caverns/cover.svg"
+  },
+  {
+    "id": "neon-drift",
+    "name": "Neon Drift",
+    "subtitle": "Endless Highway · Reflex Racing",
+    "entry": "games/neon-drift",
+    "version": "1.0.0",
+    "platform": "Browser · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "Racing",
+      "Arcade",
+      "Skill"
+    ],
+    "description": "Race through a glowing neon highway, weave between traffic and beat your best distance."
+  },
+  {
+    "id": "starfall-defender",
+    "name": "Starfall Defender",
+    "subtitle": "Deep Space · Arcade Shooter",
+    "entry": "games/starfall-defender",
+    "version": "1.0.0",
+    "platform": "Browser · Keyboard & Touch",
+    "status": "New",
+    "tags": [
+      "Action",
+      "Space",
+      "Arcade"
+    ],
+    "description": "Defend your ship from waves of incoming drones, collect power-ups and chase a high score."
+  },
+  {
+    "id": "tower-rush",
+    "name": "Tower Rush",
+    "subtitle": "Perfect Timing · Stack Challenge",
+    "entry": "games/tower-rush",
+    "version": "1.0.0",
+    "platform": "Browser · Touch & Keyboard",
+    "status": "New",
+    "tags": [
+      "Skill",
+      "Casual",
+      "Challenge"
+    ],
+    "description": "Drop moving platforms with perfect timing to build the tallest tower you can."
   }
 ]
