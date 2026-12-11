@@ -3870,8 +3870,7 @@ body.in-game-ui #inGameShadersButton{display:block}
             type="button">⛏</button><button id="placeButton" class="mobile-button" type="button">＋</button>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
-        onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';"></script>
-    <script>window.addEventListener("error",function(event){if(event.target&&event.target.tagName==="SCRIPT"&&/three\.min\.js/.test(event.target.src)){import("../../assets/api/voidforge3d.js").then(engine=>engine.startFallback({mount:document.body,mode:"minecraft"}));}},{capture:true});</script>
+        onerror="if(!this.dataset.vfRetry){this.dataset.vfRetry='1';this.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';}else{this.onerror=null;import('../../assets/api/voidforge3d.js').then(engine=>engine.startFallback({mount:document.body,mode:'minecraft'}));}"></script>
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
         onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
