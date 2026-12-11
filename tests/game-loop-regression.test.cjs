@@ -55,4 +55,5 @@ test("SkyForge Multiplayer pauses local simulation and state sends while hidden"
 test("multiplayer Snake skips canvas rendering while hidden", () => {
   const html = read("games/multiplayer-snake/index.html");
   assert.match(html, /if \(!document\.hidden\) render\(\)/);
+  assert.match(html, /!state\.id \|\| document\.hidden/);
 });
