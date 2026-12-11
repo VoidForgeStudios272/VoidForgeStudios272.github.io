@@ -27,3 +27,16 @@ for (const file of ["games/minecraft/index.html", "games/minecraft/iframe.html"]
     assert.ok(source.includes("mp.worldSyncReceived = false"));
   });
 }
+
+for (const file of ["games/minecraft/index.html", "games/minecraft/iframe.html"]) {
+  test(file + " saves a newly generated world after generation lock is released", () => {
+    const source = read(file);
+    const generate = source.indexOf("async function generateWorld");
+    const lockRelease = source.indexOf("finally { generationInProgress = false }", generate);
+    const save = source.indexOf("if (shouldSave) await saveWorldNow();", lockRelease);
+    assert.ok(generate >= 0);
+    assert.ok(source.includes("let shouldSave = false;", generate));
+    assert.ok(lockRelease > generate);
+    assert.ok(save > lockRelease);
+  });
+}
