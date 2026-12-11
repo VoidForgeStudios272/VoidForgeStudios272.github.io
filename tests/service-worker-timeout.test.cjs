@@ -35,7 +35,7 @@ test("install-time shell downloads are bounded and cached independently", () => 
 });
 
 test("partial shell installs preserve the previous offline cache", () => {
-  assert.ok(source.includes('const INSTALL_STATUS_URL = new URL("./.voidforge-install-status"'));
+  assert.ok(source.includes("const INSTALL_STATUS_URL = OFFLINE_URL"));
   assert.ok(source.includes('installComplete ? "complete" : "partial"'));
   assert.ok(source.includes('const installComplete = status && (await status.text()) === "complete"'));
   assert.ok(source.includes('if (installComplete) {'));
