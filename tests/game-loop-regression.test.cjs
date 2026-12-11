@@ -35,3 +35,11 @@ test("VoidForge animation bridge returns cancellable IDs and pauses hidden tabs"
   assert.match(bridge, /document\.hidden \|\| \(current\.pauseOnBlur/);
   assert.match(bridge, /nativeCancelRAF\(gameFrames\.get\(id\)\)/);
 });
+
+for (const game of ["squid-game", "crystal-caverns", "skyline-sprint"]) {
+  test(game + " pauses gameplay updates while the tab is hidden", () => {
+    const html = read("games/" + game + "/index.html");
+    assert.match(html, /if\(document\.hidden\)\{/);
+    assert.match(html, /raf=requestAnimationFrame\(loop\);return;/);
+  });
+}
