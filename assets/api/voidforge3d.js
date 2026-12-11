@@ -14,6 +14,7 @@ function look(eye,center){let z=norm(sub(eye,center)),x=norm(cross([0,1,0],z)),y
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
 function model(x,y,z,sx,sy,sz,ry=0){const c=Math.cos(ry),s=Math.sin(ry);return new Float32Array([c*sx,0,-s*sx,0,0,sy,0,0,s*sz,0,c*sz,0,x,y,z,1])}
 export function startFallback({mount,mode='racing'}={}){
+ mode=({platform:'survival',horror:'survival',squid:'survival',tower:'arena',explore:'survival',amongus:'survival',among-us:'survival',keyboardescape:'survival',liveworlds:'survival',minecraft:'survival'})[mode]||mode;
  const canvas=document.createElement('canvas');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';mount.style.position='fixed';mount.appendChild(canvas);
  const gl=canvas.getContext('webgl',{antialias:true,alpha:false})||canvas.getContext('experimental-webgl');
  if(!gl){mount.innerHTML='<div style="padding:30px;color:white">WebGL is not available in this browser.</div>';return}
