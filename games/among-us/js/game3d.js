@@ -7,7 +7,19 @@ const MAPS = {
 };
 
 export async function start3DGame(mapId, options={}) {
-  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  let THREE;
+  try {
+    THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  } catch (error) {
+    const host = document.createElement("div");
+    host.className = "vf3d-native-fallback";
+    host.style.cssText = "position:fixed;inset:0;z-index:99999;background:#080b16";
+    document.body.append(host);
+    const engine = await import("../../../assets/api/voidforge3d.js");
+    engine.startFallback({ mount: host, mode: "among-us" });
+    console.warn("[Among Us 3D] Using VoidForge native engine fallback:", error);
+    return { close: () => host.remove() };
+  }
   const { createBattleZoneShaders } = await import("../../fortnite/js/battlezone-shaders.js");
   const map = MAPS[mapId] || MAPS.skeld;
   const host = document.createElement("div");
