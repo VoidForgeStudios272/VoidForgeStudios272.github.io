@@ -34,6 +34,9 @@ function createFetchHandler(cachePut) {
     Response,
     Promise,
     Set,
+    AbortController,
+    setTimeout,
+    clearTimeout,
     console: { warn: () => {} }
   };
 
