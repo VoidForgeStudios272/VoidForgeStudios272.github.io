@@ -1180,5 +1180,50 @@
       "Challenge"
     ],
     "description": "Drop moving platforms with perfect timing to build the tallest tower you can."
+  },
+  {
+    "id": "meteor-dodge",
+    "name": "Meteor Dodge",
+    "subtitle": "Survive the asteroid storm",
+    "entry": "games/meteor-dodge",
+    "version": "1.0.0",
+    "platform": "Browser · Touch & Keyboard",
+    "status": "New",
+    "tags": [
+      "Arcade",
+      "Survival",
+      "Skill"
+    ],
+    "description": "Pilot your ship through a meteor storm. Dodge, survive and beat your longest run."
+  },
+  {
+    "id": "color-clash",
+    "name": "Color Clash",
+    "subtitle": "Fast Color Reflex Challenge",
+    "entry": "games/color-clash",
+    "version": "1.0.0",
+    "platform": "Browser · Touch & Keyboard",
+    "status": "New",
+    "tags": [
+      "Puzzle",
+      "Reflex",
+      "Casual"
+    ],
+    "description": "Match the target color before the timer runs out. The pace gets faster every round."
+  },
+  {
+    "id": "gem-matcher",
+    "name": "Gem Matcher",
+    "subtitle": "Triple Match Puzzle",
+    "entry": "games/gem-matcher",
+    "version": "1.0.0",
+    "platform": "Browser · Touch & Keyboard",
+    "status": "New",
+    "tags": [
+      "Puzzle",
+      "Match-3",
+      "Casual"
+    ],
+    "description": "Swap neighboring gems, create matches of three or more and build a huge score."
   }
 ]
