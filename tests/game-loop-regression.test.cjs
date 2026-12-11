@@ -57,3 +57,8 @@ test("multiplayer Snake skips canvas rendering while hidden", () => {
   assert.match(html, /if \(!document\.hidden\) render\(\)/);
   assert.match(html, /!state\.id \|\| document\.hidden/);
 });
+
+test("Breakout skips drawing while the tab is hidden", () => {
+  const html = read("games/breakout/index.html");
+  assert.match(html, /if\(document\.hidden\)\{last=t;return\}/);
+});
