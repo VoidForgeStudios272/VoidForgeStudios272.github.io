@@ -25,3 +25,27 @@ test("the offline navigation fallback remains available after timeout or network
   assert.ok(source.includes("const cached = await caches.match(request)"));
   assert.ok(source.includes("const offline = await caches.match(OFFLINE_URL)"));
 });
+
+test("install-time shell downloads are bounded and cached independently", () => {
+  assert.ok(source.includes("Promise.all(SHELL.map(async url"));
+  assert.ok(source.includes("fetchWithTimeout(url)"));
+  assert.ok(source.includes("await cache.put(url, response)"));
+  assert.ok(source.includes("Shell asset skipped during install"));
+  assert.ok(source.includes("await self.skipWaiting()"));
+});
+
+test("partial shell installs preserve the previous offline cache", () => {
+  assert.ok(source.includes("const INSTALL_STATUS_URL = OFFLINE_URL"));
+  assert.ok(source.includes('installComplete ? "complete" : "partial"'));
+  assert.ok(source.includes('const installComplete = status && (await status.text()) === "complete"'));
+  assert.ok(source.includes('if (installComplete) {'));
+  assert.ok(source.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME'));
+});
+
+test("complete cache upgrades migrate previously visited offline pages before cleanup", () => {
+  const migration = source.indexOf("for (const previousName of previousNames)");
+  const copy = source.indexOf("const previousCache = await caches.open(previousName)", migration);
+  const put = source.indexOf("await cache.put(request, response)", copy);
+  const cleanup = source.indexOf("await Promise.all(previousNames.map(name => caches.delete(name)))", put);
+  assert.ok(migration >= 0 && copy > migration && put > copy && cleanup > put);
+});

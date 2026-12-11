@@ -1,6 +1,7 @@
 const CACHE_NAME = "voidforge-shell-v29";
 const CACHE_PREFIX = "voidforge-shell-";
 const OFFLINE_URL = new URL("./index.html", self.registration.scope).href;
+const INSTALL_STATUS_URL = OFFLINE_URL + "?__voidforge_install_status";
 const NETWORK_TIMEOUT_MS = 4500;
 
 // A stalled connection should not keep a cached page or game asset waiting.
@@ -56,15 +57,22 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async cache => {
-        // Install each shell asset independently. A single temporary 404 or
-        // network failure must not prevent the entire service worker installing.
+        // Install shell assets independently, but retain older caches if any
+        // asset fails so offline pages from the previous worker are not lost.
+        let installComplete = true;
         await Promise.all(SHELL.map(async url => {
           try {
-            await cache.add(url);
+            const response = await fetchWithTimeout(url);
+            if (!response.ok) {
+              throw new Error("HTTP " + response.status);
+            }
+            await cache.put(url, response);
           } catch (error) {
+            installComplete = false;
             console.warn("[VoidForge] Shell asset skipped during install:", url, error);
           }
         }));
+        await cache.put(INSTALL_STATUS_URL, new Response(installComplete ? "complete" : "partial"));
         await self.skipWaiting();
       })
   );
@@ -72,14 +80,32 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys =>
-        Promise.all(
-          keys
-            .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
-            .map(key => caches.delete(key))
-        )
-      )
+    caches.open(CACHE_NAME)
+      .then(async cache => {
+        const status = await cache.match(INSTALL_STATUS_URL);
+        const installComplete = status && (await status.text()) === "complete";
+
+        // A partial update must not delete the previous worker's offline cache.
+        if (installComplete) {
+          const keys = await caches.keys();
+          const previousNames = keys.filter(
+            key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME
+          );
+
+          // Carry forward pages and game assets cached by earlier workers.
+          // Otherwise a clean shell update would silently erase offline visits.
+          for (const previousName of previousNames) {
+            const previousCache = await caches.open(previousName);
+            for (const request of await previousCache.keys()) {
+              if (await cache.match(request)) continue;
+              const response = await previousCache.match(request);
+              if (response) await cache.put(request, response);
+            }
+          }
+
+          await Promise.all(previousNames.map(name => caches.delete(name)));
+        }
+      })
       .then(() => self.clients.claim())
   );
 });
