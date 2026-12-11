@@ -26,3 +26,11 @@ test("multiplayer Snake server does not expose its project directory as static f
   assert.doesNotMatch(source, /express\.static\(__dirname\)/);
   assert.match(source, /VoidForge Snake Arena server is online/);
 });
+
+test("multiplayer Snake creates its configured bots before the game loop starts", () => {
+  const startup = source.indexOf("const game = new SnakeGame();");
+  const createBots = source.indexOf("game.createBots();", startup);
+  const loop = source.indexOf("gameLoop();", startup);
+  assert.ok(startup >= 0);
+  assert.ok(createBots > startup && createBots < loop);
+});
