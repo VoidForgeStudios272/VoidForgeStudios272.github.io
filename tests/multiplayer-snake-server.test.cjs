@@ -46,3 +46,10 @@ test("multiplayer Snake creates its configured bots before the game loop starts"
   assert.ok(startup >= 0);
   assert.ok(createBots > startup && createBots < loop);
 });
+
+test("multiplayer Snake allows the Pages origin for Socket.IO polling fallback", () => {
+  assert.match(source, /process\.env\.CORS_ORIGINS \|\| "https:\/\/voidforgestudios272\.github\.io"/);
+  assert.match(source, /cors: \{/);
+  assert.match(source, /origin: allowedOrigins/);
+  assert.match(source, /methods: \["GET", "POST"\]/);
+});
