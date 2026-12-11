@@ -1,0 +1,20 @@
+/* Mobile-first compatibility layer for the complete VoidForge launcher. */
+:root{color-scheme:dark; -webkit-text-size-adjust:100%;}
+html{width:100%;min-width:0;overflow-x:hidden;overscroll-behavior-x:none}
+body{max-width:100%;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+img,svg,video,canvas,iframe{max-width:100%}
+button,[role=button],a,input,select,textarea{touch-action:manipulation}
+button,[role=button]{-webkit-tap-highlight-color:transparent}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px}
+@media(max-width:760px){
+ .app-shell{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+ .main-content,.main,.content,.view-content,.library-view,.games-view{min-width:0;max-width:100%;width:100%}
+ .game-grid,.games-grid,.library-grid,.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .game-card,.game-tile,.library-card,.app-card{min-width:0;max-width:100%;border-radius:15px!important}
+ .game-card img,.game-card-art img,.game-card-image img{width:100%;height:auto;object-fit:cover}
+ .modal,.dialog,.popover,.dropdown-menu{max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto}
+ .topbar,.header,.toolbar{max-width:100%;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:390px){.game-grid,.games-grid,.library-grid,.cards-grid{grid-template-columns:minmax(0,1fr)!important}.nav-label{overflow-wrap:anywhere}}
+@media(orientation:landscape) and (max-height:520px){.modal,.dialog{max-height:calc(100dvh - 12px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
