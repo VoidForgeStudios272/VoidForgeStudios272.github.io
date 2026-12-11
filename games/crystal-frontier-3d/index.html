@@ -4,7 +4,8 @@
 </style></head><body><div id="game"></div><div class="hud"><div class="top"><div class="panel"><div class="brand">VOIDFORGE · SURVIVAL FRONTIER</div><div class="stat" id="score">0</div><div class="hint" id="hint">Collect 10 glowing crystals while avoiding the roaming sentry drones.</div></div><div class="actions"><button class="btn" id="pause">Pause</button><button class="btn" id="exit">Exit</button></div></div><div class="touch"><div class="panel hint">WASD / Arrows · Touch controls</div><div class="pad"><button id="left" aria-label="Left">◀</button><button id="up" aria-label="Up">▲</button><button id="down" aria-label="Down">▼</button><button id="right" aria-label="Right">▶</button></div></div></div>
 <div class="overlay" id="start"><div class="modal"><div class="brand">VOIDFORGE STUDIOS · 3D</div><h1>Crystal Frontier 3D</h1><p>Collect 10 glowing crystals while avoiding the roaming sentry drones.</p><p class="hint">Keyboard and touch supported. Rotate your device for a wider view.</p><button class="primary" id="play">Start game</button></div></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let THREE=null;try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(error){const fallback=await import('../../assets/api/voidforge3d.js');fallback.startFallback({mount:document.querySelector('#game'),mode:'survival'})}
+if(THREE){
 const mount=document.querySelector('#game'),scoreEl=document.querySelector('#score'),hint=document.querySelector('#hint'),start=document.querySelector('#start');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x091426);scene.fog=new THREE.Fog(0x091426,14,60);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,180);camera.position.set(0,9,10);
@@ -17,8 +18,8 @@ const player=new THREE.Group();scene.add(player);const body=new THREE.Mesh(new T
 let score=0,active=false,paused=false,ended=false,clock=new THREE.Clock(),keys={};const objects=[];let spawn=0;
 function addObstacle(x,z,color=0xff4c83){const m=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.8),mat(color,color));m.position.set(x,.4,z);m.castShadow=true;scene.add(m);objects.push(m);return m}
 const drones=[];for(let i=0;i<4;i++){const d=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),mat(0xff4c79,0xff174f));d.position.set((Math.random()-.5)*18,.8,-8-Math.random()*25);scene.add(d);drones.push(d)}let collected=0;
-[object Object]
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active&&!paused&&!ended){[object Object]}renderer.render(scene,camera)}tick();
+
+function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.04);if(active&&!paused&&!ended){const dx=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dz=(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);player.position.x=THREE.MathUtils.clamp(player.position.x+dx*dt*6,-15,15);player.position.z=THREE.MathUtils.clamp(player.position.z+dz*dt*6,-35,12);for(let i=crystals.length-1;i>=0;i--){const c=crystals[i];c.rotation.y+=dt*2;c.position.y=.65+Math.sin(performance.now()*.003+i)*.15;if(c.position.distanceTo(player.position)<1.25){scene.remove(c);crystals.splice(i,1);collected++;score=collected;scoreEl.textContent=collected+'/10';if(collected>=10){ended=true;hint.textContent='Sector secured!';start.classList.remove('hidden');start.querySelector('h1').textContent='You survived!';start.querySelector('p').textContent='All 10 crystals recovered.'}}}for(const d of drones){d.position.x+=Math.sign(player.position.x-d.position.x)*dt*.9;d.position.z+=Math.sign(player.position.z-d.position.z)*dt*.9;d.rotation.y+=dt;if(d.position.distanceTo(player.position)<1.1){ended=true;hint.textContent='Caught by a sentry';start.classList.remove('hidden');start.querySelector('h1').textContent='Mission failed';start.querySelector('p').textContent='Crystals recovered: '+collected+'/10'}}camera.position.lerp(new THREE.Vector3(player.position.x*.25,9,player.position.z+10),dt*3);camera.lookAt(player.position.x,0,player.position.z-5);}renderer.render(scene,camera)}tick();
 function begin(){if(ended){location.reload();return}score=0;scoreEl.textContent='0';active=true;paused=false;ended=false;start.classList.add('hidden');clock.getDelta()}
 document.querySelector('#play').onclick=begin;document.querySelector('#pause').onclick=()=>{if(!active||ended)return;paused=!paused;hint.textContent=paused?'Paused':'Collect 10 glowing crystals while avoiding the roaming sentry drones.'};
 document.querySelector('#exit').onclick=()=>{location.href='../../index.html'};
@@ -26,4 +27,5 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowLeft','A
 function bind(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false))}
 bind('left','arrowleft');bind('right','arrowright');bind('up','arrowup');bind('down','arrowdown');
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+}
 </script></body></html>
