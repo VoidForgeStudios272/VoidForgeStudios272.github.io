@@ -105,10 +105,34 @@ export const registerGameEvents = (io, socket) => {
         if (allVoted) meetingEnd({ roomId: data.roomId }, true);
     };
 
+    const playerRoleRequest = (data = {}) => {
+        const playerId = socketToPlayerId.get(socket.id);
+        const requestedId = String(data.playerId || "");
+        const roomId = String(data.roomId || "");
+        const room = RoomsManager.fetchRoom(roomId);
+
+        // A player can request only their own role through their registered socket.
+        if (!playerId || requestedId !== playerId || !room?.started ||
+            !room.players[playerId] || !room.imposter) {
+            socket.emit("game:role:error", {
+                roomId,
+                message: "Unable to verify your role for this match."
+            });
+            return;
+        }
+
+        socket.emit("game:role", {
+            roomId,
+            playerId,
+            isImposter: room.imposter === playerId
+        });
+    };
+
     // socket.on("player:join", playerJoin); looks useless for now as room:join already does the job
     socket.on("player:move", playerMove);
     socket.on("player:animation", playerAnim);
     socket.on("player:kill", playerKill);
+    socket.on("game:role:request", playerRoleRequest);
     socket.on("meeting:start", meetingStart);
     socket.on("meeting:end", meetingEnd);
     socket.on("meeting:vote", meetingVote);

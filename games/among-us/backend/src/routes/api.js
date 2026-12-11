@@ -4,47 +4,73 @@ import { PlayersManager } from "../managers/players.manager.js";
 
 const router = express.Router();
 
-router.get("/status", (req, res) => {
+function serializePlayer(player) {
+    if (!player) return null;
+    return {
+        id: player.id,
+        name: player.name,
+        roomId: player.roomId,
+        state: player.state ? { ...player.state } : null,
+        color: player.color,
+        isAlive: player.isAlive
+    };
+}
+
+function serializeRoom(room, includePlayerIds = true) {
+    if (!room) return null;
+
+    const players = includePlayerIds
+        ? Object.fromEntries(
+            Object.entries(room.players || {}).map(([id, player]) => [id, serializePlayer(player)])
+        )
+        : Object.values(room.players || {}).map(player => ({
+            name: player.name,
+            color: player.color,
+            isAlive: player.isAlive
+        }));
+
+    return {
+        id: room.id,
+        started: Boolean(room.started),
+        host: room.host ? {
+            ...(includePlayerIds ? { id: room.host.id } : {}),
+            name: room.host.name,
+            color: room.host.color
+        } : null,
+        players,
+        currentMeeting: room.currentMeeting ? {
+            isActive: Boolean(room.currentMeeting.isActive),
+            callerId: room.currentMeeting.callerId,
+            endTime: room.currentMeeting.endTime
+        } : null
+    };
+}
+
+router.get("/status", (_req, res) => {
     res.send("OK");
 });
 
-router.get("/rooms", (req, res) => {
-    res.json(RoomsManager.fetchRooms());
+router.get("/rooms", (_req, res) => {
+    res.json(RoomsManager.fetchRooms().map(room => serializeRoom(room, false)));
 });
 
 router.get("/player/room/:playerId", (req, res) => {
-    const playerId = req.params.playerId;
-    const player = PlayersManager.getPlayer(playerId);
+    const player = PlayersManager.getPlayer(req.params.playerId);
     if (!player) {
-        console.log("Player not found:", playerId);
         res.status(404).json({ error: "Player not found" });
         return;
     }
-    const room = RoomsManager.fetchRoom(player.roomId);
-    if (!room) {
-        res.status(404).json({ error: "Room not found" });
-        return;
-    }
-    res.json({ room, player });
-});
 
-router.get("/isImposter/", (req, res) => {
-    const playerId = req.query.playerId;
-    const roomId = req.query.roomId;
-    const room = RoomsManager.fetchRoom(roomId);
-    if (!room) {
-        console.log("Room not found for isImposter check:", roomId);
+    const room = RoomsManager.fetchRoom(player.roomId);
+    if (!room || !room.players[player.id]) {
         res.status(404).json({ error: "Room not found" });
         return;
     }
-    if (!room.imposter) {
-        console.error("No imposter assigned in room:", roomId);
-        res.status(400).json({ error: "No imposter assigned in room" });
-        return;
-    }
-    const isImposter = room.imposter === playerId;
-    console.log("Checking if player is imposter:", playerId, room.imposter, isImposter);
-    res.json({ isImposter });
+
+    res.json({
+        room: serializeRoom(room, true),
+        player: serializePlayer(player)
+    });
 });
 
 router.get("/rooms/:roomId", (req, res) => {
@@ -53,7 +79,7 @@ router.get("/rooms/:roomId", (req, res) => {
         res.status(404).json({ error: "Room not found" });
         return;
     }
-    res.json(room);
+    res.json(serializeRoom(room, false));
 });
 
 export default router;

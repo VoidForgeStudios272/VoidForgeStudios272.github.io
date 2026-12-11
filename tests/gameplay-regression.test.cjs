@@ -50,16 +50,32 @@ test("Tetris uses a seven-piece bag and a real top-out state", () => {
   assert.match(html, /function togglePause\(\)/);
 });
 
-test("Among Us waits for a valid server role before starting the match", () => {
+test("Among Us verifies the local role through the authenticated socket", () => {
   const lobby = read("games/among-us/frontend/src/game/scenes/Lobby.js");
+  const events = read("games/among-us/backend/src/events/gameEvents.js");
   assert.match(lobby, /async handleStartGame/);
   assert.match(lobby, /const lobbyReady = await this.readyPromise/);
   assert.match(lobby, /!lobbyReady \|\| !this.player/);
-  assert.match(lobby, /await fetch\(apiUrl/);
-  assert.match(lobby, /typeof result\?\.isImposter !== 'boolean'/);
-  assert.match(lobby, /isImposter: result\.isImposter/);
+  assert.match(lobby, /requestPlayerRole\(roomId, playerId\)/);
+  assert.match(lobby, /socket\.emit\('game:role:request'/);
+  assert.match(lobby, /typeof result\.isImposter !== 'boolean'/);
+  assert.match(lobby, /isImposter \}\)/);
+  assert.match(events, /requestedId !== playerId/);
+  assert.match(events, /!room\?\.started/);
+  assert.match(events, /socket\.emit\("game:role"/);
+  assert.match(events, /socket\.on\("game:role:request", playerRoleRequest\)/);
   assert.doesNotMatch(lobby, /removeAllListeners\('start-game'\)/);
   assert.doesNotMatch(lobby, /data\.isImposter = fetch/);
+});
+
+test("Among Us public room APIs never disclose the impostor ID or private votes", () => {
+  const api = read("games/among-us/backend/src/routes/api.js");
+  assert.doesNotMatch(api, /router\.get\(["']\/isImposter/);
+  assert.match(api, /function serializeRoom/);
+  assert.ok(api.includes("Object.values(room.players || {})"));
+  assert.doesNotMatch(api, /room\.imposter/);
+  assert.doesNotMatch(api, /isImposter/);
+  assert.doesNotMatch(api, /room\.currentMeeting\.votes/);
 });
 
 test("Among Us meeting timers are isolated by room and votes require living players", () => {
