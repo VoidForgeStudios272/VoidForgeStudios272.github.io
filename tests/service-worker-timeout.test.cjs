@@ -33,3 +33,11 @@ test("install-time shell downloads are bounded and cached independently", () => 
   assert.ok(source.includes("Shell asset skipped during install"));
   assert.ok(source.includes("await self.skipWaiting()"));
 });
+
+test("partial shell installs preserve the previous offline cache", () => {
+  assert.ok(source.includes('const INSTALL_STATUS_URL = new URL("./.voidforge-install-status"'));
+  assert.ok(source.includes('installComplete ? "complete" : "partial"'));
+  assert.ok(source.includes('const installComplete = status && (await status.text()) === "complete"'));
+  assert.ok(source.includes('if (installComplete) {'));
+  assert.ok(source.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME'));
+});
