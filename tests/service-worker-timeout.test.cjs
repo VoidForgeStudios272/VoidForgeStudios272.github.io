@@ -41,3 +41,11 @@ test("partial shell installs preserve the previous offline cache", () => {
   assert.ok(source.includes('if (installComplete) {'));
   assert.ok(source.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME'));
 });
+
+test("complete cache upgrades migrate previously visited offline pages before cleanup", () => {
+  const migration = source.indexOf("for (const previousName of previousNames)");
+  const copy = source.indexOf("const previousCache = await caches.open(previousName)", migration);
+  const put = source.indexOf("await cache.put(request, response)", copy);
+  const cleanup = source.indexOf("await Promise.all(previousNames.map(name => caches.delete(name)))", put);
+  assert.ok(migration >= 0 && copy > migration && put > copy && cleanup > put);
+});
