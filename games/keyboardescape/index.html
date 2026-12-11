@@ -844,9 +844,10 @@ html,body{width:100%;height:100%;overflow:hidden;}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+let THREE=null;try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")}catch(error){const vf=await import("../../assets/api/voidforge3d.js");vf.startFallback({mount:document.querySelector("#game"),mode:"keyboardescape"});console.warn("[VoidForge 3D] Using native engine fallback:",error)}
 import { createBattleZoneShaders } from "../fortnite/js/battlezone-shaders.js";
 
+if(THREE){
 /* =========================================================
    SETTINGS
 ========================================================= */
@@ -1817,6 +1818,7 @@ try {
   console.error("Three.js initialization failed:", error);
   status.textContent = "3D engine failed to initialize. Check WebGL/browser support.";
   createBtn.disabled = false;
+}
 }
 </script>
 
