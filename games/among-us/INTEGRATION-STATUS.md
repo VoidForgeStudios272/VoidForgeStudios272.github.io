@@ -1,9 +1,10 @@
 # Integration status
 
-- The upstream project is copied directly into this directory. No Git submodule is used.
-- GitHub Pages builds and hosts the frontend only.
-- No backend URL is configured and no backend service is required for the static frontend deployment.
-- Online rooms, matchmaking, and multiplayer features that depend on the Node.js/Socket.IO server are unavailable until the backend is intentionally enabled and deployed.
-- The backend source remains in `backend/` for possible later use; it is not part of the GitHub Pages runtime.
+- GitHub Pages builds and hosts the Among Us frontend only.
+- The backend source and Render Blueprint are in this repository; the Node.js/Socket.IO service must be deployed separately.
+- The Pages build now reads the repository Actions variable `AMONG_US_BACKEND_URL` and passes it to both the REST API and Socket.IO client build settings.
+- To enable online multiplayer, deploy the Render Blueprint and set `AMONG_US_BACKEND_URL` to the backend's HTTPS origin in the repository Actions variables.
+- If the variable is empty, the frontend uses same-origin requests; online rooms and matchmaking will not work on static GitHub Pages without a reverse proxy.
+- No live production backend URL is assumed or hard-coded.
 
-See LICENSE and README.md for upstream attribution and setup instructions.
+See `README.md`, `render.yaml`, and the upstream MIT `LICENSE` for setup and attribution.
