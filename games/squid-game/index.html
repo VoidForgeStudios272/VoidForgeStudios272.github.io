@@ -7,8 +7,10 @@
 <div class="hud"><div class="top"><div class="pill"><div class="brand">VOIDFORGE • GAMES</div><div class="stage" id="stage">ROUND 01 / RED LIGHT</div></div><div class="pill" style="text-align:right"><div class="timer" id="timer">60</div><div class="stage">SECONDS LEFT</div></div></div><div class="center"><div class="signal" id="signal">RED LIGHT</div><div class="sub" id="hint">Stop moving when the doll turns around</div></div><div class="bottom"><div class="pill help">WASD / Arrow keys to move · Shift to sprint<br>Reach the finish line before time runs out.</div><div class="controls"><button class="move" data-dir="left">←</button><button class="move" data-dir="forward">↑</button><button class="move" data-dir="right">→</button><button class="move" data-dir="back">↓</button></div></div></div>
 <div class="overlay" id="intro"><div class="panel"><div class="symbol">○ △ □</div><h1>RED LIGHT<br>GREEN LIGHT</h1><p>A 3D survival challenge. Run while the doll faces away. Freeze instantly when it turns. Cross the arena to qualify.</p><p style="font-size:12px">Single-player • Keyboard & touch • Best time saved locally</p><button id="start">ENTER THE GAME</button></div></div>
 <div class="overlay hidden" id="result"><div class="panel"><div class="symbol" id="resultIcon">✓</div><h1 id="resultTitle">QUALIFIED</h1><p id="resultText">You reached the finish line.</p><button id="again">PLAY AGAIN</button><button id="exit" style="background:#303044">BACK TO VOIDFORGE</button></div></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>
+
+<script type="module">
+let THREE=null;try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")}catch(error){const vf=await import("../../assets/api/voidforge3d.js");vf.startFallback({mount:document.getElementById("game"),mode:"squid"});console.warn("[Squid Game 3D] Using VoidForge native engine fallback:",error)}
+if(THREE){
 (()=>{'use strict';
 const host=document.getElementById('game'),$=id=>document.getElementById(id);
 let scene,camera,renderer,player,doll,clock,active=false,green=true,elapsed=0,left=60,phase=0,turnAt=3.5,move={x:0,z:0},keys={},lastX=0,best=Number(localStorage.getItem('vf-squid-best')||0),raf;
@@ -60,4 +62,5 @@ window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','Arr
 document.querySelectorAll('.move').forEach(b=>{const d=b.dataset.dir,vec={left:[-1,0],right:[1,0],forward:[0,-1],back:[0,1]};const set=v=>{move.x=0;move.z=0;if(v){move.x=vec[d][0];move.z=vec[d][1]}};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>set(false)))});
 $('start').onclick=reset;$('again').onclick=reset;$('exit').onclick=()=>location.href='../../index.html';addEventListener('resize',()=>{if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});build();
 })();
+}
 </script></body></html>
