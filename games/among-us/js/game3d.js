@@ -138,7 +138,7 @@ export async function start3DGame(mapId, options={}) {
       btn.addEventListener("pointerdown",down);btn.addEventListener("pointerup",up);btn.addEventListener("pointercancel",up);btn.addEventListener("pointerleave",up);
     });
     host.querySelector(".vf3d-use").addEventListener("click",attemptUse);
-    const close=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(raf);window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);if(ro)ro.disconnect();renderer.dispose();host.remove();};
+    const close=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(raf);keys.clear();touch.clear();window.removeEventListener("keydown",keydown);window.removeEventListener("keyup",keyup);if(ro)ro.disconnect();postFX.dispose();renderer.dispose();host.remove();};
     host.querySelector(".vf3d-exit").addEventListener("click",close);
     const resize=()=>{if(disposed)return;const w=view.clientWidth,h=view.clientHeight;postFX.setSize(w,h);camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();};
     const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(resize):null;if(ro)ro.observe(view);
