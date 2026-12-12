@@ -19,4 +19,6 @@ test("Among Us 3D exit releases post-processing and input resources", () => {
   assert.match(closeHandler, /ro\.disconnect\(\)/);
   assert.match(closeHandler, /postFX\.dispose\(\)/);
   assert.match(closeHandler, /renderer\.dispose\(\)/);
+  assert.match(closeHandler, /removeEventListener\("visibilitychange",onVisibilityChange\)/);
+  assert.match(source, /if\(document\.hidden\)\{cancelAnimationFrame\(raf\);raf=0;keys\.clear\(\);touch\.clear\(\);\}/);
 });
