@@ -14,7 +14,7 @@ window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight"].includes(e.k
 window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false});
 [["left",-1],["right",1]].forEach(([id,d])=>{const b=document.getElementById(id);b.addEventListener("pointerdown",e=>{e.preventDefault();keys[d<0?"left":"right"]=true});["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>b.addEventListener(type,()=>keys[d<0?"left":"right"]=false))});
 c.addEventListener("pointermove",e=>{if(!running||e.buttons===0)return;const r=c.getBoundingClientRect();player.x=Math.max(15,Math.min(785,(e.clientX-r.left)/r.width*800))});
-start.addEventListener("click",reset);document.addEventListener("visibilitychange",()=>{last=0});window.addEventListener("pagehide",()=>{running=false;cancelAnimationFrame(raf)},{once:true});
+start.addEventListener("click",reset);const clearInputs=()=>{keys={};};document.addEventListener("visibilitychange",()=>{clearInputs();last=0;if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else if(running&&!raf){raf=requestAnimationFrame(loop);}});window.addEventListener("blur",clearInputs);window.addEventListener("pagehide",()=>{running=false;clearInputs();if(raf)cancelAnimationFrame(raf);raf=0;},{once:true});
 window.addEventListener("voidforge:game-settings-change",e=>{const q=e.detail?.settings||{};});
 x.fillStyle="#fff";x.font="20px system-ui";x.textAlign="center";x.fillText("Press Start to play",400,250);
 })();
