@@ -9,9 +9,10 @@ test("Among Us 3D exit releases post-processing and input resources", () => {
     "utf8"
   );
   const closeStart = source.indexOf("const close=()=>");
-  const closeEnd = source.indexOf(";", closeStart);
+  const closeEnd = source.indexOf("};", closeStart);
   assert.ok(closeStart >= 0, "close handler exists");
-  const closeHandler = source.slice(closeStart, closeEnd + 1);
+  assert.ok(closeEnd > closeStart, "close handler is complete");
+  const closeHandler = source.slice(closeStart, closeEnd + 2);
   assert.match(closeHandler, /cancelAnimationFrame\(raf\)/);
   assert.match(closeHandler, /keys\.clear\(\)/);
   assert.match(closeHandler, /touch\.clear\(\)/);
