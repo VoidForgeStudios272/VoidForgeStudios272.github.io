@@ -9,7 +9,7 @@ const cases = [
   ["invaders", /document\.addEventListener\("visibilitychange",\(\)=>\{clearInputs\(\);last=0;if\(document\.hidden\)\{/, /else if\(mode==="playing"&&!raf\)\{raf=requestAnimationFrame\(loop\);\}/],
   ["pong", /document\.addEventListener\("visibilitychange",\(\)=>\{clearInputs\(\);if\(document\.hidden\)\{/, /else if\(!raf\)\{last=0;raf=requestAnimationFrame\(frame\);\}/],
   ["flappy", /document\.addEventListener\("visibilitychange",\(\)=>\{if\(document\.hidden\)\{/, /else if\(!raf\)\{last=0;raf=requestAnimationFrame\(tick\);\}/],
-  ["tetris", /document\.addEventListener\("visibilitychange",\(\)=>\{if\(document\.hidden\)\{/, /else if\(!raf\)\{last=0;raf=requestAnimationFrame\(tick\);\}/]
+  ["tetris", /document\.addEventListener\("visibilitychange",\(\)=>\{if\(document\.hidden\)\{/, /else if\(!raf\)\{last=0;raf=requestAnimationFrame\(tick\);\}/],
   ["breakout", /document\.addEventListener\("visibilitychange",\(\)=>\{if\(document\.hidden\)\{/, /else if\(!raf\)\{last=0;raf=requestAnimationFrame\(step\);\}/]
 ];
 
