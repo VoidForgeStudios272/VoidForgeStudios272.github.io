@@ -99,6 +99,6 @@ if(MODE==='tower')document.querySelector('#hint').textContent='Move with the pad
 if(MODE==='platform')document.querySelector('#hint').textContent='Move with the pad • ACTION jumps • Collect all sparks to unlock the exit.';
 if(MODE==='horror')document.querySelector('#hint').textContent='Move with the pad • ACTION fires a pulse • Collect sparks and escape the shadows.';
 if(MODE==='arena')document.querySelector('#hint').textContent='Move with the pad • ACTION fires • Survive the enemy waves.';
-render();window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;Object.keys(keys).forEach(k=>keys[k]=false);statusEl.textContent='PAUSED · Game paused while hidden'}});window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(rafId);postFX.dispose?.();renderer.dispose();},{once:true});
+render();window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;Object.keys(keys).forEach(k=>keys[k]=false);statusEl.textContent='PAUSED · Game paused while hidden';if(rafId)cancelAnimationFrame(rafId);rafId=0;}else if(running&&!rafId){last=0;rafId=requestAnimationFrame(loop);}});window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(rafId);postFX.dispose?.();renderer.dispose();},{once:true});
 }
 </script></body></html>
