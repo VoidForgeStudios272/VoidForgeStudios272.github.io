@@ -2928,7 +2928,8 @@
     showScore:true,showBestScore:true,showControlHints:true,compactHud:false,hideCursor:false,
     rememberLastGame:true,saveGameProgress:true,localTelemetry:false,clearDataOnExit:false,reduceDataUsage:false,cacheAssets:true,
     apiDiagnostics:false,verboseLogs:false,showHitboxes:false,showFrameGraph:false,disableGameCache:false,
-    liquidGlass:false
+    liquidGlass:false,
+    launcherAccent:"violet",cardDensity:"comfortable",backgroundGlow:true
   };
   const STUDIO_SETTING_HELP = {
     masterVolume:"Sets the overall volume for game audio.",musicVolume:"Controls background music separately from effects.",sfxVolume:"Controls clicks, impacts and other game sound effects.",muted:"Turns off all game audio.",audioBalance:"Moves sound toward the left or right speaker when supported.",audioDucking:"Temporarily lowers music when an important sound plays.",spatialAudio:"Lets compatible games position sounds around you.",muteWhenUnfocused:"Mutes game audio while you are using another tab or app.",masterLimiter:"Helps prevent sudden loud volume spikes.",
@@ -2938,6 +2939,7 @@
     fov:"Controls how wide the camera view appears in compatible 3D games.",sensitivity:"Changes how quickly the camera responds to mouse or touch movement.",invertY:"Reverses up-and-down camera movement.",touchControls:"Shows touch buttons on supported mobile games.",leftHandedControls:"Moves supported touch controls to the opposite side.",touchButtonSize:"Makes on-screen controls larger or smaller.",controllerDeadzone:"Sets how far a stick must move before input is detected.",aimAssist:"Requests aiming help in games that implement it.",tapToInteract:"Lets you tap objects or buttons to interact on touchscreens.",
     showGameTimer:"Shows how long the current game session has lasted.",showGameResolution:"Shows the game's reported screen size.",showScore:"Shows the current score when the game provides one.",showBestScore:"Shows your best saved score when available.",showControlHints:"Displays available keyboard or touch controls.",compactHud:"Uses a tighter layout for supported game overlays.",hideCursor:"Hides the pointer while a game is active where possible.",showSafeArea:"Draws a guide around screen edges for mobile layouts.",pauseOnBlur:"Requests a pause when the game window loses focus.",autoReload:"Allows a game to request a reload from the launcher.",
     rememberLastGame:"Remembers which game you opened most recently on this device.",saveGameProgress:"Allows game progress to be stored in this browser.",localTelemetry:"Enables optional local diagnostics; it does not upload data to a server.",clearDataOnExit:"Clears temporary game data when you leave a game.",reduceDataUsage:"Asks compatible games to prefer smaller downloads.",cacheAssets:"Allows game files to be cached for faster loading.",disableGameCache:"Forces fresh game files to be requested on the next load.",
+    launcherAccent:"Changes the launcher accent color without changing game content.",cardDensity:"Controls how tightly game cards are arranged in the library.",backgroundGlow:"Toggles the subtle ambient glow behind launcher panels.",
     developerMode:"Enables extra development features.",showDebugInfo:"Shows additional game and launcher details.",showConsoleErrors:"Forwards JavaScript errors from the active game.",showNetworkStatus:"Displays whether the browser is online.",apiDiagnostics:"Shows whether the active game connected to the VoidForge settings API.",verboseLogs:"Enables more detailed debugging messages.",showHitboxes:"Shows collision areas in games that expose them.",showFrameGraph:"Shows frame timing information when a game reports it.",liquidGlass:"Applies an experimental translucent glass appearance to the launcher. You can turn it off at any time."
   };
   let studioSettings = readStudioSettings();
@@ -3012,7 +3014,8 @@
         difficulty:["easy","normal","hard","adaptive"],colorMode:["system","dark","light"],
         shadows:["off","low","medium","high"],targetFps:["30","60","120","unlimited"],
         uiDensity:["compact","comfortable","spacious"],screenOrientation:["auto","landscape","portrait"],
-        colorBlindMode:["off","protanopia","deuteranopia","tritanopia"]
+        colorBlindMode:["off","protanopia","deuteranopia","tritanopia"],
+        launcherAccent:["violet","blue","cyan","pink","green"],cardDensity:["compact","comfortable","spacious"]
       };
       if(allowed[key]&&!allowed[key].includes(value)) return;
     }
@@ -3057,6 +3060,11 @@
     document.body?.classList.toggle("vf-liquid-glass",enabled);
     root.style.setProperty("--vf-hud-opacity",String(Number(studioSettings.hudOpacity??100)/100));
     root.style.setProperty("--vf-touch-scale",String(Number(studioSettings.touchButtonSize??100)/100));
+    const accents={violet:["#a99aff","#8069ed","rgba(169,154,255,.13)"],blue:["#79aaff","#4d8dff","rgba(121,170,255,.13)"],cyan:["#63d9e8","#27b7ce","rgba(99,217,232,.13)"],pink:["#f28ac6","#df5da8","rgba(242,138,198,.13)"],green:["#72d6a1","#35b879","rgba(114,214,161,.13)"]};
+    const accent=accents[studioSettings.launcherAccent]||accents.violet;
+    root.style.setProperty("--vf-accent",accent[0]);root.style.setProperty("--vf-accent-strong",accent[1]);root.style.setProperty("--vf-accent-soft",accent[2]);
+    root.dataset.vfCardDensity=["compact","comfortable","spacious"].includes(studioSettings.cardDensity)?studioSettings.cardDensity:"comfortable";
+    root.classList.toggle("vf-background-glow",studioSettings.backgroundGlow!==false);
   }
   function setupStudioSettingsBridge() {
     applyStudioAppearanceSettings();
@@ -3099,6 +3107,7 @@
       {title:"HUD & Game Screen",desc:"Choose which game information and visual helpers stay on screen.",fields:[["showGameTimer","Show the session timer","toggle"],["showGameResolution","Show game resolution","toggle"],["showScore","Show the current score when available","toggle"],["showBestScore","Show your best score when available","toggle"],["showControlHints","Show keyboard and touch hints","toggle"],["compactHud","Use a smaller, more compact game HUD","toggle"],["hideCursor","Hide the pointer while playing","toggle"],["showSafeArea","Show the screen safe-area guide","toggle"],["pauseOnBlur","Ask games to pause when they lose focus","toggle"],["autoReload","Allow games to request a reload","toggle"]]},
       {title:"Privacy, Saves & Storage",desc:"Control local progress, optional diagnostics and downloaded game files.",fields:[["rememberLastGame","Remember the last game you opened","toggle"],["saveGameProgress","Allow games to save progress in this browser","toggle"],["localTelemetry","Allow anonymous local diagnostics","toggle"],["clearDataOnExit","Clear temporary game data when leaving","toggle"],["reduceDataUsage","Prefer lighter downloads when supported","toggle"],["cacheAssets","Cache game files for faster repeat visits","toggle"],["disableGameCache","Always load the latest game files instead of using cache","toggle"]]},
       {title:"Developer Tools",desc:"Extra diagnostics for testing games. These options do not change online game servers.",fields:[["developerMode","Enable Developer Mode","toggle"],["showDebugInfo","Show developer information","toggle"],["showConsoleErrors","Send game errors to the Studio console","toggle"],["showNetworkStatus","Show online / offline status","toggle"],["apiDiagnostics","Show settings API connection diagnostics","toggle"],["verboseLogs","Show more detailed game logs","toggle"],["showHitboxes","Show collision boxes when a game supports them","toggle"],["showFrameGraph","Show a frame-time graph when available","toggle"]]},
+      {title:"Launcher Appearance",desc:"Personalize the VoidForge launcher interface. These options do not change game settings.",fields:[["launcherAccent","Accent color","select",["violet","blue","cyan","pink","green"]],["cardDensity","Game card spacing","select",["compact","comfortable","spacious"]],["backgroundGlow","Ambient background glow","toggle"]]},
       {title:"Experimental Appearance · Beta",desc:"Try the new translucent Liquid Glass look. This preview is experimental and may affect readability or performance on some devices.",fields:[["liquidGlass","Enable Liquid Glass style (Beta)","toggle"]]}
     ];
     groups.forEach(group=>{
