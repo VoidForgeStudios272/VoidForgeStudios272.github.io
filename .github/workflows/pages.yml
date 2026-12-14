@@ -64,7 +64,7 @@ jobs:
       # A rerun can leave the previous attempt's artifact attached to this run.
       # Remove it first so deploy-pages always finds exactly one github-pages artifact.
       - name: Remove previous Pages artifacts from this run
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
@@ -91,7 +91,7 @@ jobs:
       # Artifact uploads can become visible to the Actions API a moment after
       # upload-pages-artifact finishes. Wait for the exact artifact before deploying.
       - name: Verify Pages artifact is available
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const expectedName = "github-pages";
