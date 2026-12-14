@@ -129,3 +129,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Launcher appearance preferences controlled by Studio Settings. */
+:root { accent-color:var(--vf-accent); }
+.nav-item.is-active,.nav-item.active {
+  background:var(--vf-accent-soft);
+  border-color:color-mix(in srgb,var(--vf-accent) 18%,transparent);
+  box-shadow:inset 2px 0 var(--vf-accent);
+}
+.search-box:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  border-color:color-mix(in srgb,var(--vf-accent) 55%,transparent);
+}
+.primary-button,.play-game {
+  background:var(--vf-accent);
+  border-color:color-mix(in srgb,var(--vf-accent) 45%,white);
+}
+.primary-button:hover,.play-game:hover { background:var(--vf-accent-strong); }
+:root[data-vf-card-density="compact"] .game-grid { gap:8px; }
+:root[data-vf-card-density="compact"] .game-card-info,
+:root[data-vf-card-density="compact"] .game-card-content { padding:9px; }
+:root[data-vf-card-density="spacious"] .game-grid { gap:22px; }
+:root[data-vf-card-density="spacious"] .game-card-info,
+:root[data-vf-card-density="spacious"] .game-card-content { padding:19px; }
+body.vf-background-glow .app-shell {
+  background:
+    radial-gradient(ellipse at 82% -15%,color-mix(in srgb,var(--vf-accent) 12%,transparent),transparent 38%),
+    radial-gradient(ellipse at 12% 48%,rgba(72,110,180,.055),transparent 34%),
+    transparent;
+}
+body:not(.vf-background-glow) .app-shell { background:transparent; }
