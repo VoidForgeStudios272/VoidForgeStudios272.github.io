@@ -99,6 +99,10 @@ test("launcher appearance settings expose validated, persistent design controls"
   assert.match(launcher, /launcherAccent:"violet"/);
   assert.match(launcher, /cardDensity:"comfortable"/);
   assert.match(launcher, /backgroundGlow:true/);
+  assert.match(launcher, /cardCorners:"rounded"/);
+  assert.match(launcher, /reduceLauncherMotion:false/);
+  assert.match(launcher, /cardCorners:\["sharp","rounded","soft"\]/);
+  assert.match(launcher, /vf-reduce-motion/);
   assert.match(launcher, /title:"Launcher Appearance"/);
   assert.match(launcher, /launcherAccent:\["violet","blue","cyan","pink","green"\]/);
   assert.match(launcher, /cardDensity:\["compact","comfortable","spacious"\]/);
@@ -106,4 +110,5 @@ test("launcher appearance settings expose validated, persistent design controls"
   assert.match(launcher, /vf-background-glow/);
   assert.match(styles, /data-vf-card-density="compact"/);
   assert.match(styles, /data-vf-card-density="spacious"/);
+  assert.match(styles, /data-vf-card-corners="soft"/);
 });
