@@ -3138,6 +3138,71 @@
       });
       panel.appendChild(list);content.appendChild(panel);
     });
+    const backupPanel=createElement("section","studio-settings-group studio-settings-backup");
+    const backupHead=createElement("div","studio-settings-heading");
+    backupHead.appendChild(createElement("h2","","Settings Backup"));
+    backupHead.appendChild(createElement("p","","Export your Studio preferences to a JSON file, or restore them on this device later. Your game saves and account data are not included."));
+    backupPanel.appendChild(backupHead);
+    const backupActions=createElement("div","profile-card-actions");
+    const exportBackup=createElement("button","secondary-button","Download settings backup");
+    exportBackup.type="button";
+    exportBackup.addEventListener("click",()=>{
+      const backup={format:"voidforge-studio-settings",version:1,createdAt:new Date().toISOString(),settings:{...studioSettings}};
+      const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob);
+      const link=createElement("a");
+      link.href=url;link.download="voidforge-settings-backup.json";
+      document.body.appendChild(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+      showToast("Settings backup downloaded.");
+    });
+    const importBackup=createElement("button","secondary-button","Import settings backup");
+    importBackup.type="button";
+    const backupFile=createElement("input");
+    backupFile.type="file";backupFile.accept=".json,application/json";backupFile.hidden=true;
+    importBackup.addEventListener("click",()=>backupFile.click());
+    backupFile.addEventListener("change",()=>{
+      const file=backupFile.files?.[0];if(!file)return;
+      if(file.size>256*1024){showToast("That backup file is too large.");backupFile.value="";return;}
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try {
+          const parsed=JSON.parse(String(reader.result||""));
+          if(!parsed||parsed.format!=="voidforge-studio-settings"||parsed.version!==1||!parsed.settings||typeof parsed.settings!=="object"||Array.isArray(parsed.settings)) throw new Error("Unsupported backup");
+          const next={...STUDIO_SETTINGS_DEFAULTS};
+          const enumValues={
+            graphics:["low","medium","high","ultra"],language:["system","en","de","fr","es"],difficulty:["easy","normal","hard","adaptive"],
+            colorMode:["system","dark","light"],shadows:["off","low","medium","high"],targetFps:["30","60","120","unlimited"],
+            uiDensity:["compact","comfortable","spacious"],screenOrientation:["auto","landscape","portrait"],
+            colorBlindMode:["off","protanopia","deuteranopia","tritanopia"],launcherAccent:["violet","blue","cyan","pink","green"],
+            cardDensity:["compact","comfortable","spacious"],cardCorners:["sharp","rounded","soft"]
+          };
+          const numericBounds={textScale:[75,150],fov:[60,120],sensitivity:[0.1,5],renderScale:[50,100],masterVolume:[0,100],musicVolume:[0,100],sfxVolume:[0,100],audioBalance:[-100,100],displayBrightness:[50,150],displayContrast:[75,150],displaySaturation:[0,150],hudOpacity:[20,100],textSpacing:[80,150],subtitleSize:[75,175],touchButtonSize:[75,150],controllerDeadzone:[0,40]};
+          Object.entries(parsed.settings).forEach(([key,value])=>{
+            if(!Object.prototype.hasOwnProperty.call(STUDIO_SETTINGS_DEFAULTS,key)) return;
+            const base=STUDIO_SETTINGS_DEFAULTS[key];
+            if(typeof value!==typeof base) return;
+            if(typeof base==="number"){
+              if(!Number.isFinite(value)) return;
+              const bounds=numericBounds[key]||[0,100];
+              next[key]=Math.max(bounds[0],Math.min(bounds[1],value));
+            } else if(typeof base==="string"){
+              if(!enumValues[key]||enumValues[key].includes(value)) next[key]=value;
+            } else next[key]=value;
+          });
+          studioSettings=next;persistStudioSettings();broadcastStudioSettings();updateGameStatsOverlay();applyStudioAppearanceSettings();
+          window.dispatchEvent(new CustomEvent("voidforge:settings-change",{detail:{...studioSettings,imported:true}}));
+          renderSettingsView(root);showToast("Settings backup restored.");
+        } catch {showToast("This file is not a valid VoidForge settings backup.");}
+        backupFile.value="";
+      };
+      reader.onerror=()=>{showToast("Could not read that backup file.");backupFile.value="";};
+      reader.readAsText(file);
+    });
+    appendChildren(backupActions,exportBackup,importBackup);
+    backupPanel.append(backupActions,backupFile);
+    content.appendChild(backupPanel);
+
     const profilePanel=createElement("section","studio-settings-group studio-game-profile");
     const profileHead=createElement("div","studio-settings-heading");
     profileHead.appendChild(createElement("h2","","Game-specific settings"));
