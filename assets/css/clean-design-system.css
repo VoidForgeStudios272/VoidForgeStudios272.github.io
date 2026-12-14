@@ -186,3 +186,11 @@ body:not(.vf-background-glow) .app-shell { background:transparent; }
   .studio-settings-backup .profile-card-actions{display:grid;grid-template-columns:1fr}
   .studio-settings-backup .profile-card-actions button{width:100%}
 }
+
+
+/* Studio Settings live search. */
+.vf-settings-search{position:sticky;top:8px;z-index:4;margin:0 0 16px;padding:10px;border:1px solid var(--vf-border);border-radius:12px;background:rgba(15,21,34,.94);backdrop-filter:blur(16px)}
+.vf-settings-search label{display:grid;gap:7px;color:var(--vf-muted);font-size:11px;font-weight:650}
+.vf-settings-search input{width:100%;min-height:42px;padding:10px 12px;color:var(--vf-ink);background:#111827;border:1px solid var(--vf-border-strong);border-radius:9px}
+.vf-settings-search input:focus-visible{outline:2px solid var(--vf-accent);outline-offset:2px}
+.vf-settings-no-results{margin:12px 2px;color:var(--vf-muted);font-size:12px}
