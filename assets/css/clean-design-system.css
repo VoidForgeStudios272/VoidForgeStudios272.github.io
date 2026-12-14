@@ -176,3 +176,13 @@ body:not(.vf-background-glow) .app-shell { background:transparent; }
 :root.vf-reduce-motion *, :root.vf-reduce-motion *::before, :root.vf-reduce-motion *::after {
   animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important;
 }
+
+/* Portable settings backup controls. */
+.studio-settings-backup .profile-card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.studio-settings-backup .profile-card-actions button{min-height:40px}
+.studio-settings-backup .profile-card-actions button:focus-visible{outline:2px solid var(--vf-accent);outline-offset:3px}
+.studio-settings-backup input[type="file"]{display:none}
+@media(max-width:520px){
+  .studio-settings-backup .profile-card-actions{display:grid;grid-template-columns:1fr}
+  .studio-settings-backup .profile-card-actions button{width:100%}
+}
