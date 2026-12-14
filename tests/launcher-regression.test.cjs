@@ -91,3 +91,19 @@ test("new 3D games include their expected controls and objectives", () => {
   assert.match(cavern, /collected===8/);
   assert.match(cavern, /\[\[4,1\],\[6,2\],\[3,4\],\[7,5\],\[8,8\],\[10,9\],\[1,10\],\[9,12\]\]/);
 });
+
+
+test("launcher appearance settings expose validated, persistent design controls", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /launcherAccent:"violet"/);
+  assert.match(launcher, /cardDensity:"comfortable"/);
+  assert.match(launcher, /backgroundGlow:true/);
+  assert.match(launcher, /title:"Launcher Appearance"/);
+  assert.match(launcher, /launcherAccent:\["violet","blue","cyan","pink","green"\]/);
+  assert.match(launcher, /cardDensity:\["compact","comfortable","spacious"\]/);
+  assert.match(launcher, /root\.dataset\.vfCardDensity/);
+  assert.match(launcher, /vf-background-glow/);
+  assert.match(styles, /data-vf-card-density="compact"/);
+  assert.match(styles, /data-vf-card-density="spacious"/);
+});
