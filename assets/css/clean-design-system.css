@@ -159,3 +159,20 @@ body.vf-background-glow .app-shell {
     transparent;
 }
 body:not(.vf-background-glow) .app-shell { background:transparent; }
+
+/* Extra launcher personalization settings. */
+:root[data-vf-card-corners="sharp"] .game-card,
+:root[data-vf-card-corners="sharp"] .game-tile,
+:root[data-vf-card-corners="sharp"] .library-card,
+:root[data-vf-card-corners="sharp"] .app-card { border-radius:6px!important; }
+:root[data-vf-card-corners="rounded"] .game-card,
+:root[data-vf-card-corners="rounded"] .game-tile,
+:root[data-vf-card-corners="rounded"] .library-card,
+:root[data-vf-card-corners="rounded"] .app-card { border-radius:14px!important; }
+:root[data-vf-card-corners="soft"] .game-card,
+:root[data-vf-card-corners="soft"] .game-tile,
+:root[data-vf-card-corners="soft"] .library-card,
+:root[data-vf-card-corners="soft"] .app-card { border-radius:22px!important; }
+:root.vf-reduce-motion *, :root.vf-reduce-motion *::before, :root.vf-reduce-motion *::after {
+  animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important;
+}
