@@ -651,6 +651,112 @@
      TOAST
   ========================================================= */
 
+  const VF_NOTIFICATIONS_KEY = "voidforgeNotificationsV1";
+  let vfNotifications = [];
+  let vfNotificationPanel = null;
+  let vfNotificationBadge = null;
+
+  function loadVfNotifications() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(VF_NOTIFICATIONS_KEY) || "[]");
+      vfNotifications = Array.isArray(saved) ? saved.filter(item => item && typeof item.id === "string" && typeof item.message === "string").slice(0, 50) : [];
+    } catch { vfNotifications = []; }
+  }
+
+  function saveVfNotifications() {
+    try { localStorage.setItem(VF_NOTIFICATIONS_KEY, JSON.stringify(vfNotifications.slice(0, 50))); }
+    catch (error) { console.warn("[VoidForge] Notifications could not be saved:", error); }
+  }
+
+  function updateVfNotificationBadge() {
+    if (!vfNotificationBadge) return;
+    const unread = vfNotifications.filter(item => !item.read).length;
+    vfNotificationBadge.textContent = unread > 99 ? "99+" : String(unread);
+    vfNotificationBadge.hidden = unread === 0;
+    const button = document.getElementById("vfNotificationButton");
+    if (button) button.setAttribute("aria-label", unread ? "Notifications, " + unread + " unread" : "Notifications");
+  }
+
+  function renderVfNotificationList() {
+    if (!vfNotificationPanel) return;
+    vfNotificationPanel.replaceChildren();
+    const header = createElement("div", "vf-notification-heading");
+    header.appendChild(createElement("strong", "", "Notifications"));
+    const actions = createElement("div", "vf-notification-actions");
+    const mark = createElement("button", "vf-notification-action", "Mark all read");
+    mark.type = "button";
+    mark.addEventListener("click", () => {
+      vfNotifications.forEach(item => { item.read = true; });
+      saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
+    });
+    const clear = createElement("button", "vf-notification-action", "Clear all");
+    clear.type = "button";
+    clear.addEventListener("click", () => {
+      vfNotifications = []; saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
+    });
+    actions.append(mark, clear); header.appendChild(actions); vfNotificationPanel.appendChild(header);
+    if (!vfNotifications.length) {
+      vfNotificationPanel.appendChild(createElement("p", "vf-notification-empty", "You're all caught up. New launcher alerts will appear here."));
+      return;
+    }
+    const list = createElement("div", "vf-notification-list");
+    vfNotifications.forEach(item => {
+      const row = createElement("article", "vf-notification-item" + (item.read ? " is-read" : ""));
+      const dot = createElement("span", "vf-notification-dot");
+      dot.setAttribute("aria-hidden", "true");
+      const body = createElement("div", "vf-notification-copy");
+      body.appendChild(createElement("p", "", item.message));
+      const date = new Date(item.createdAt);
+      body.appendChild(createElement("time", "", Number.isNaN(date.getTime()) ? "" : date.toLocaleString()));
+      row.append(dot, body);
+      row.addEventListener("click", () => {
+        item.read = true; saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
+      });
+      list.appendChild(row);
+    });
+    vfNotificationPanel.appendChild(list);
+  }
+
+  function addVfNotification(message) {
+    const clean = String(message ?? "").trim().slice(0, 500);
+    if (!clean) return;
+    vfNotifications.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), message: clean, createdAt: Date.now(), read: false });
+    vfNotifications = vfNotifications.slice(0, 50);
+    saveVfNotifications(); updateVfNotificationBadge();
+    if (vfNotificationPanel && !vfNotificationPanel.hidden) renderVfNotificationList();
+  }
+
+  function setupVfNotificationCenter() {
+    loadVfNotifications();
+    if (document.getElementById("vfNotificationButton")) return;
+    const button = createElement("button", "vf-notification-button");
+    button.id = "vfNotificationButton"; button.type = "button";
+    button.setAttribute("aria-label", "Notifications"); button.setAttribute("aria-expanded", "false");
+    button.appendChild(createElement("span", "", "Notifications"));
+    vfNotificationBadge = createElement("span", "vf-notification-badge");
+    button.appendChild(vfNotificationBadge);
+    vfNotificationPanel = createElement("section", "vf-notification-panel");
+    vfNotificationPanel.id = "vfNotificationPanel"; vfNotificationPanel.hidden = true;
+    vfNotificationPanel.setAttribute("aria-label", "Notification center");
+    button.addEventListener("click", () => {
+      const opening = vfNotificationPanel.hidden;
+      vfNotificationPanel.hidden = !opening;
+      button.setAttribute("aria-expanded", String(opening));
+      if (opening) renderVfNotificationList();
+    });
+    document.addEventListener("pointerdown", event => {
+      if (vfNotificationPanel.hidden || vfNotificationPanel.contains(event.target) || button.contains(event.target)) return;
+      vfNotificationPanel.hidden = true; button.setAttribute("aria-expanded", "false");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && vfNotificationPanel && !vfNotificationPanel.hidden) {
+        vfNotificationPanel.hidden = true; button.setAttribute("aria-expanded", "false"); button.focus();
+      }
+    });
+    document.body.append(button, vfNotificationPanel);
+    updateVfNotificationBadge();
+  }
+
   function showToast(message, duration = 3000) {
     let toast = $("#vfToast");
 
@@ -661,6 +767,7 @@
     }
 
     toast.textContent = String(message ?? "");
+    addVfNotification(message);
     toast.classList.add("show");
 
     clearTimeout(toast._timeout);
@@ -4327,6 +4434,7 @@
     setupCommandPalette();
     setupCrossTabSync();
     setupConnectionStatus();
+    setupVfNotificationCenter();
     applyFakeBrand();
 
     /*
