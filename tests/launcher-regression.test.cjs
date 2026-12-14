@@ -127,3 +127,16 @@ test("Studio settings can be exported and safely restored from a validated backu
   assert.match(launcher, /enumValues/);
   assert.match(styles, /studio-settings-backup/);
 });
+
+
+test("Studio Settings provides live search across setting groups", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /Search settings/);
+  assert.match(launcher, /Try graphics, audio, controls/);
+  assert.match(launcher, /settingPanels\.forEach/);
+  assert.match(launcher, /panel\.textContent\.toLocaleLowerCase\(\)\.includes\(query\)/);
+  assert.match(launcher, /vf-settings-no-results/);
+  assert.match(styles, /\.vf-settings-search/);
+  assert.match(styles, /\.vf-settings-no-results/);
+});
