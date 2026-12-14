@@ -3100,6 +3100,12 @@
     section.appendChild(createViewHeading("Studio Settings","One shared settings profile for every game in your VoidForge library."));
     const content=createElement("div","settings-content");
     content.appendChild(createElement("p","settings-intro","Adjust your console experience once. Supported games receive these preferences automatically when they launch and whenever you change them."));
+    const searchWrap=createElement("div","vf-settings-search");
+    const searchLabel=createElement("label","","Search settings");
+    const searchInput=createElement("input","studio-select");
+    searchInput.type="search";searchInput.placeholder="Try graphics, audio, controls…";searchInput.setAttribute("aria-label","Search Studio settings");
+    searchLabel.appendChild(searchInput);searchWrap.appendChild(searchLabel);content.appendChild(searchWrap);
+    const settingPanels=[];
     const groups=[
       {title:"Sound",desc:"Set overall volume and how game audio behaves.",fields:[["masterVolume","Master volume","range",0,100,"%"],["musicVolume","Background music volume","range",0,100,"%"],["sfxVolume","Sound effects volume","range",0,100,"%"],["muted","Mute all game audio","toggle"],["audioBalance","Left / right audio balance","range",-100,100,"",1],["audioDucking","Lower music during important sounds","toggle"],["spatialAudio","Enable spatial audio when supported","toggle"],["muteWhenUnfocused","Mute games when this tab is in the background","toggle"],["masterLimiter","Prevent sudden loud audio peaks","toggle"]]},
       {title:"Display & Graphics",desc:"Choose image quality and tune how the game looks on your screen.",fields:[["graphics","Graphics quality","select",["low","medium","high","ultra"]],["displayBrightness","Game brightness","range",50,150,"%"],["displayContrast","Game contrast","range",75,150,"%"],["displaySaturation","Game color intensity","range",0,150,"%"],["uiDensity","Interface spacing","select",["compact","comfortable","spacious"]],["hudOpacity","HUD transparency","range",20,100,"%"],["fullscreenOnLaunch","Open games in fullscreen when possible","toggle"],["screenOrientation","Preferred screen orientation","select",["auto","landscape","portrait"]],["showFps","Show FPS counter","toggle"],["showPerformance","Show performance information","toggle"],["textScale","Game text size","range",75,150,"%"],["colorMode","Game color theme","select",["system","dark","light"]],["renderScale","3D render resolution","range",50,100,"%",5],["shadows","Shadow detail","select",["off","low","medium","high"]],["antiAliasing","Smooth jagged edges","toggle"],["targetFps","Frame-rate limit","select",["30","60","120","unlimited"]]]},
@@ -3114,6 +3120,7 @@
     ];
     groups.forEach(group=>{
       const panel=createElement("section","studio-settings-group"),head=createElement("div","studio-settings-heading");
+      settingPanels.push(panel);
       head.appendChild(createElement("h2","",group.title)); head.appendChild(createElement("p","",group.desc)); panel.appendChild(head);
       const list=createElement("div","studio-settings-list");
       group.fields.forEach(field=>{
@@ -3137,6 +3144,18 @@
         list.appendChild(row);
       });
       panel.appendChild(list);content.appendChild(panel);
+    });
+    searchInput.addEventListener("input",()=>{
+      const query=searchInput.value.trim().toLocaleLowerCase();
+      let matches=0;
+      settingPanels.forEach(panel=>{
+        const visible=!query||panel.textContent.toLocaleLowerCase().includes(query);
+        panel.hidden=!visible;
+        if(visible) matches++;
+      });
+      let empty=content.querySelector(".vf-settings-no-results");
+      if(!empty){empty=createElement("p","vf-settings-no-results","No settings match your search.");empty.hidden=true;searchWrap.appendChild(empty);}
+      empty.hidden=matches!==0;
     });
     const backupPanel=createElement("section","studio-settings-group studio-settings-backup");
     const backupHead=createElement("div","studio-settings-heading");
