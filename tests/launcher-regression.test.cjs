@@ -112,3 +112,18 @@ test("launcher appearance settings expose validated, persistent design controls"
   assert.match(styles, /data-vf-card-density="spacious"/);
   assert.match(styles, /data-vf-card-corners="soft"/);
 });
+
+
+test("Studio settings can be exported and safely restored from a validated backup", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /voidforge-studio-settings/);
+  assert.match(launcher, /Download settings backup/);
+  assert.match(launcher, /Import settings backup/);
+  assert.match(launcher, /parsed\.version!==1/);
+  assert.match(launcher, /parsed\.format!=="voidforge-studio-settings"/);
+  assert.match(launcher, /file\.size>256\*1024/);
+  assert.match(launcher, /numericBounds/);
+  assert.match(launcher, /enumValues/);
+  assert.match(styles, /studio-settings-backup/);
+});
