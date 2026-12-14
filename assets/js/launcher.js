@@ -2929,7 +2929,7 @@
     rememberLastGame:true,saveGameProgress:true,localTelemetry:false,clearDataOnExit:false,reduceDataUsage:false,cacheAssets:true,
     apiDiagnostics:false,verboseLogs:false,showHitboxes:false,showFrameGraph:false,disableGameCache:false,
     liquidGlass:false,
-    launcherAccent:"violet",cardDensity:"comfortable",backgroundGlow:true
+    launcherAccent:"violet",cardDensity:"comfortable",backgroundGlow:true,cardCorners:"rounded",reduceLauncherMotion:false
   };
   const STUDIO_SETTING_HELP = {
     masterVolume:"Sets the overall volume for game audio.",musicVolume:"Controls background music separately from effects.",sfxVolume:"Controls clicks, impacts and other game sound effects.",muted:"Turns off all game audio.",audioBalance:"Moves sound toward the left or right speaker when supported.",audioDucking:"Temporarily lowers music when an important sound plays.",spatialAudio:"Lets compatible games position sounds around you.",muteWhenUnfocused:"Mutes game audio while you are using another tab or app.",masterLimiter:"Helps prevent sudden loud volume spikes.",
@@ -3015,7 +3015,7 @@
         shadows:["off","low","medium","high"],targetFps:["30","60","120","unlimited"],
         uiDensity:["compact","comfortable","spacious"],screenOrientation:["auto","landscape","portrait"],
         colorBlindMode:["off","protanopia","deuteranopia","tritanopia"],
-        launcherAccent:["violet","blue","cyan","pink","green"],cardDensity:["compact","comfortable","spacious"]
+        launcherAccent:["violet","blue","cyan","pink","green"],cardDensity:["compact","comfortable","spacious"],cardCorners:["sharp","rounded","soft"]
       };
       if(allowed[key]&&!allowed[key].includes(value)) return;
     }
@@ -3065,6 +3065,8 @@
     root.style.setProperty("--vf-accent",accent[0]);root.style.setProperty("--vf-accent-strong",accent[1]);root.style.setProperty("--vf-accent-soft",accent[2]);
     root.dataset.vfCardDensity=["compact","comfortable","spacious"].includes(studioSettings.cardDensity)?studioSettings.cardDensity:"comfortable";
     root.classList.toggle("vf-background-glow",studioSettings.backgroundGlow!==false);
+    root.dataset.vfCardCorners=["sharp","rounded","soft"].includes(studioSettings.cardCorners)?studioSettings.cardCorners:"rounded";
+    root.classList.toggle("vf-reduce-motion",!!studioSettings.reduceLauncherMotion);
   }
   function setupStudioSettingsBridge() {
     applyStudioAppearanceSettings();
@@ -3107,7 +3109,7 @@
       {title:"HUD & Game Screen",desc:"Choose which game information and visual helpers stay on screen.",fields:[["showGameTimer","Show the session timer","toggle"],["showGameResolution","Show game resolution","toggle"],["showScore","Show the current score when available","toggle"],["showBestScore","Show your best score when available","toggle"],["showControlHints","Show keyboard and touch hints","toggle"],["compactHud","Use a smaller, more compact game HUD","toggle"],["hideCursor","Hide the pointer while playing","toggle"],["showSafeArea","Show the screen safe-area guide","toggle"],["pauseOnBlur","Ask games to pause when they lose focus","toggle"],["autoReload","Allow games to request a reload","toggle"]]},
       {title:"Privacy, Saves & Storage",desc:"Control local progress, optional diagnostics and downloaded game files.",fields:[["rememberLastGame","Remember the last game you opened","toggle"],["saveGameProgress","Allow games to save progress in this browser","toggle"],["localTelemetry","Allow anonymous local diagnostics","toggle"],["clearDataOnExit","Clear temporary game data when leaving","toggle"],["reduceDataUsage","Prefer lighter downloads when supported","toggle"],["cacheAssets","Cache game files for faster repeat visits","toggle"],["disableGameCache","Always load the latest game files instead of using cache","toggle"]]},
       {title:"Developer Tools",desc:"Extra diagnostics for testing games. These options do not change online game servers.",fields:[["developerMode","Enable Developer Mode","toggle"],["showDebugInfo","Show developer information","toggle"],["showConsoleErrors","Send game errors to the Studio console","toggle"],["showNetworkStatus","Show online / offline status","toggle"],["apiDiagnostics","Show settings API connection diagnostics","toggle"],["verboseLogs","Show more detailed game logs","toggle"],["showHitboxes","Show collision boxes when a game supports them","toggle"],["showFrameGraph","Show a frame-time graph when available","toggle"]]},
-      {title:"Launcher Appearance",desc:"Personalize the VoidForge launcher interface. These options do not change game settings.",fields:[["launcherAccent","Accent color","select",["violet","blue","cyan","pink","green"]],["cardDensity","Game card spacing","select",["compact","comfortable","spacious"]],["backgroundGlow","Ambient background glow","toggle"]]},
+      {title:"Launcher Appearance",desc:"Personalize the VoidForge launcher interface. These options do not change game settings.",fields:[["launcherAccent","Accent color","select",["violet","blue","cyan","pink","green"]],["cardDensity","Game card spacing","select",["compact","comfortable","spacious"]],["cardCorners","Game card corners","select",["sharp","rounded","soft"]],["backgroundGlow","Ambient background glow","toggle"],["reduceLauncherMotion","Reduce launcher animations","toggle"]]},
       {title:"Experimental Appearance · Beta",desc:"Try the new translucent Liquid Glass look. This preview is experimental and may affect readability or performance on some devices.",fields:[["liquidGlass","Enable Liquid Glass style (Beta)","toggle"]]}
     ];
     groups.forEach(group=>{
