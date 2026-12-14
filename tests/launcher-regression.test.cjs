@@ -140,3 +140,20 @@ test("Studio Settings provides live search across setting groups", () => {
   assert.match(styles, /\.vf-settings-search/);
   assert.match(styles, /\.vf-settings-no-results/);
 });
+
+
+test("global notification center persists alerts and supports read and clear actions", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /voidforgeNotificationsV1/);
+  assert.match(launcher, /function setupVfNotificationCenter/);
+  assert.match(launcher, /function addVfNotification/);
+  assert.match(launcher, /function renderVfNotificationList/);
+  assert.match(launcher, /Mark all read/);
+  assert.match(launcher, /Clear all/);
+  assert.match(launcher, /addVfNotification\(message\)/);
+  assert.match(launcher, /setupVfNotificationCenter\(\)/);
+  assert.match(styles, /\.vf-notification-button/);
+  assert.match(styles, /\.vf-notification-panel/);
+  assert.match(styles, /\.vf-notification-item/);
+});
