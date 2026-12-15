@@ -200,3 +200,9 @@ test("game performance overlay tracks FPS history and renders optional graph", (
   assert.match(launcher, /gameStatsOverlay\.dataset\.graph/);
   assert.match(styles, /\.vf-game-stats\[data-graph="on"\]/);
 });
+
+test("FPS history resets when a new game session starts", () => {
+  const launcher = read("assets/js/launcher.js");
+  assert.match(launcher, /latestGameFps=null; gameFpsHistory=\[\]; latestGameSize=""; gameSessionStartedAt=Date\.now\(\)/);
+  assert.match(launcher, /latestGameFps = null; gameFpsHistory = \[\]; latestGameSize = ""/);
+});
