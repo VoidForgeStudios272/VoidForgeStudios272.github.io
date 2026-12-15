@@ -1697,7 +1697,7 @@
     const recentIds = readRecentGameIds().filter(id => id !== String(game.id));
     recentIds.unshift(String(game.id));
     try { localStorage.setItem(VF_RECENT_GAMES_KEY, JSON.stringify(recentIds.slice(0,30))); } catch {}
-    latestGameFps = null; latestGameSize = ""; gameSessionStartedAt = Date.now(); ensureGameStatsOverlay();
+    latestGameFps = null; gameFpsHistory = []; latestGameSize = ""; gameSessionStartedAt = Date.now(); ensureGameStatsOverlay();
     renderGames();
     renderRecentGamesShelf();
 
@@ -1875,7 +1875,7 @@
         "load",
         () => {
           if (currentGame && gameFrame.contentWindow) {
-            latestGameFps=null; latestGameSize=""; gameSessionStartedAt=Date.now(); updateGameStatsOverlay();
+            latestGameFps=null; gameFpsHistory=[]; latestGameSize=""; gameSessionStartedAt=Date.now(); updateGameStatsOverlay();
             applyGameShaders();
             applyGameVisualTheme();
             try {
