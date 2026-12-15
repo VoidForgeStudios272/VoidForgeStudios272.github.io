@@ -3192,6 +3192,7 @@
   }
   let gameStatsOverlay = null;
   let latestGameFps = null;
+  let gameFpsHistory = [];
   let latestGameSize = "";
   let gameSessionStartedAt = 0;
   let gameStatsInterval = null;
@@ -3218,8 +3219,22 @@
     const timer=studioSettings.showGameTimer?" · "+String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0"):"";
     const debug=studioSettings.developerMode||studioSettings.showDebugInfo?" · DEV "+String(currentGame?.id||"game"):"";
     const network=studioSettings.showNetworkStatus?" · "+(navigator.onLine?"ONLINE":"OFFLINE"):"";
-    gameStatsOverlay.textContent=fps+size+timer+debug+network;
+    const graphEnabled=Boolean(studioSettings.showFrameGraph&&gameFpsHistory.length);
+    let graph="";
+    if(graphEnabled){
+      const bars="▁▂▃▄▅▆▇█";
+      const peak=Math.max(1,...gameFpsHistory);
+      graph=" · "+gameFpsHistory.slice(-18).map(value=>bars[Math.min(7,Math.floor(value/peak*7))]).join("");
+    }
+    let range="";
+    if(studioSettings.showPerformance&&gameFpsHistory.length){
+      const min=Math.min(...gameFpsHistory),max=Math.max(...gameFpsHistory);
+      const average=Math.round(gameFpsHistory.reduce((sum,value)=>sum+value,0)/gameFpsHistory.length);
+      range=" · MIN "+min+" AVG "+average+" MAX "+max;
+    }
+    gameStatsOverlay.textContent=fps+size+timer+debug+network+range+graph;
     gameStatsOverlay.dataset.state=latestGameFps===null?"waiting":"live";
+    gameStatsOverlay.dataset.graph=graphEnabled?"on":"off";
   }
   function applyStudioAppearanceSettings() {
     const root=document.documentElement;
@@ -3248,6 +3263,7 @@
         Object.entries(msg.settings).forEach(([key,value])=>{if(Object.prototype.hasOwnProperty.call(STUDIO_SETTINGS_DEFAULTS,key)) updateStudioSetting(key,value);});
       if(msg.type==="voidforge:performance"&&msg.gameId===String(currentGame?.id||"")) {
         latestGameFps=Number.isFinite(msg.fps)?Math.max(0,Math.round(msg.fps)):null;
+        if(latestGameFps!==null){gameFpsHistory.push(latestGameFps);if(gameFpsHistory.length>30)gameFpsHistory.shift();}
         latestGameSize=msg.width&&msg.height?(msg.width+"×"+msg.height):"";
         updateGameStatsOverlay();
       }
@@ -3276,7 +3292,7 @@
     const settingPanels=[];
     const groups=[
       {title:"Sound",desc:"Set overall volume and how game audio behaves.",fields:[["masterVolume","Master volume","range",0,100,"%"],["musicVolume","Background music volume","range",0,100,"%"],["sfxVolume","Sound effects volume","range",0,100,"%"],["muted","Mute all game audio","toggle"],["audioBalance","Left / right audio balance","range",-100,100,"",1],["audioDucking","Lower music during important sounds","toggle"],["spatialAudio","Enable spatial audio when supported","toggle"],["muteWhenUnfocused","Mute games when this tab is in the background","toggle"],["masterLimiter","Prevent sudden loud audio peaks","toggle"]]},
-      {title:"Display & Graphics",desc:"Choose image quality and tune how the game looks on your screen.",fields:[["graphics","Graphics quality","select",["low","medium","high","ultra"]],["displayBrightness","Game brightness","range",50,150,"%"],["displayContrast","Game contrast","range",75,150,"%"],["displaySaturation","Game color intensity","range",0,150,"%"],["uiDensity","Interface spacing","select",["compact","comfortable","spacious"]],["hudOpacity","HUD transparency","range",20,100,"%"],["fullscreenOnLaunch","Open games in fullscreen when possible","toggle"],["screenOrientation","Preferred screen orientation","select",["auto","landscape","portrait"]],["showFps","Show FPS counter","toggle"],["showPerformance","Show performance information","toggle"],["textScale","Game text size","range",75,150,"%"],["colorMode","Game color theme","select",["system","dark","light"]],["renderScale","3D render resolution","range",50,100,"%",5],["shadows","Shadow detail","select",["off","low","medium","high"]],["antiAliasing","Smooth jagged edges","toggle"],["targetFps","Frame-rate limit","select",["30","60","120","unlimited"]]]},
+      {title:"Display & Graphics",desc:"Choose image quality and tune how the game looks on your screen.",fields:[["graphics","Graphics quality","select",["low","medium","high","ultra"]],["displayBrightness","Game brightness","range",50,150,"%"],["displayContrast","Game contrast","range",75,150,"%"],["displaySaturation","Game color intensity","range",0,150,"%"],["uiDensity","Interface spacing","select",["compact","comfortable","spacious"]],["hudOpacity","HUD transparency","range",20,100,"%"],["fullscreenOnLaunch","Open games in fullscreen when possible","toggle"],["screenOrientation","Preferred screen orientation","select",["auto","landscape","portrait"]],["showFps","Show FPS counter","toggle"],["showPerformance","Show performance information","toggle"],["showFrameGraph","Show FPS history graph","toggle"],["textScale","Game text size","range",75,150,"%"],["colorMode","Game color theme","select",["system","dark","light"]],["renderScale","3D render resolution","range",50,100,"%",5],["shadows","Shadow detail","select",["off","low","medium","high"]],["antiAliasing","Smooth jagged edges","toggle"],["targetFps","Frame-rate limit","select",["30","60","120","unlimited"]]]},
       {title:"Gameplay",desc:"Choose helpful defaults. A game uses an option when it supports that feature.",fields:[["difficulty","Default difficulty","select",["easy","normal","hard","adaptive"]],["autosave","Save progress automatically when supported","toggle"],["showHints","Show hints and helpful tips","toggle"],["showLoadingTips","Show tips while a game is loading","toggle"],["autoRestart","Restart a game automatically after a round","toggle"],["confirmExit","Ask before leaving a game","toggle"],["confirmRestart","Ask before starting a round over","toggle"],["quickStart","Skip the title screen when possible","toggle"],["dynamicDifficulty","Let supported games adjust difficulty over time","toggle"],["controllerVibration","Allow controller vibration","toggle"],["subtitles","Show subtitles when available","toggle"],["pauseWhenHidden","Pause games when the tab is hidden","toggle"]]},
       {title:"Accessibility",desc:"Make text, motion, color and input easier to use.",fields:[["reduceMotion","Reduce animations and movement","toggle"],["screenShake","Allow screen-shake effects","toggle"],["particles","Show decorative particle effects","toggle"],["language","Preferred game language","select",["system","en","de","fr","es"]],["notifications","Allow game notifications","toggle"],["highContrast","Increase contrast for better readability","toggle"],["largeCursor","Use a larger pointer","toggle"],["colorBlindMode","Color-vision assistance","select",["off","protanopia","deuteranopia","tritanopia"]],["dyslexiaFriendlyFont","Use a dyslexia-friendly font when supported","toggle"],["textSpacing","Text spacing","range",80,150,"%"],["subtitleSize","Subtitle size","range",75,175,"%"],["reduceFlashes","Reduce flashing and rapid brightness changes","toggle"],["monoAudio","Use mono audio when supported","toggle"],["holdToConfirm","Require a short hold for important actions","toggle"]]},
       {title:"Camera & Controls",desc:"Adjust camera movement and touch or controller input.",fields:[["fov","Field of view","range",60,120,"°",1],["sensitivity","Look sensitivity","range",0.1,5,"×",0.1],["invertY","Invert vertical camera movement","toggle"],["touchControls","Show touch controls on phones and tablets","toggle"],["leftHandedControls","Move touch controls for left-handed play","toggle"],["touchButtonSize","Touch button size","range",75,150,"%"],["controllerDeadzone","Controller stick dead zone","range",0,40,"%",1],["aimAssist","Enable aim assistance when supported","toggle"],["tapToInteract","Use a tap to interact on touchscreens","toggle"]]},
