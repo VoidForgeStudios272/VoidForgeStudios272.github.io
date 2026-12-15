@@ -2451,7 +2451,7 @@
   const BETA_STORAGE_KEY = "voidforgeBetaLabV1";
 
   function readBetaSettings() {
-    const defaults = { channel: "beta", glow: true, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, liveWorlds: false, accent: "blue" };
+    const defaults = { channel: "beta", glow: true, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, liveWorlds: false, quickLaunch: false, accent: "blue" };
     try {
       return { ...defaults, ...(JSON.parse(localStorage.getItem(BETA_STORAGE_KEY) || "{}")) };
     } catch {
@@ -2495,8 +2495,77 @@
     } catch (error) { console.warn("[VoidForge] Could not apply game visual theme:", error); }
   }
 
+  function openBetaQuickLaunch() {
+    if (!readBetaSettings().quickLaunch || document.getElementById("vf-beta-quick-launch")) return;
+    const overlay = createElement("div", "vf-beta-quick-launch");
+    overlay.id = "vf-beta-quick-launch";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Quick Launch");
+    const panel = createElement("section", "vf-beta-quick-launch-panel");
+    const heading = createElement("div", "vf-beta-quick-launch-heading");
+    const copy = createElement("div", "");
+    copy.append(createElement("span", "beta-kicker", "VOIDFORGE LABS"), createElement("h2", "", "Quick Launch"));
+    const close = createElement("button", "vf-beta-quick-launch-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close Quick Launch");
+    heading.append(copy, close);
+    const search = createElement("input", "vf-beta-quick-launch-search");
+    search.type = "search";
+    search.placeholder = "Search your games...";
+    search.setAttribute("aria-label", "Search games to launch");
+    const results = createElement("div", "vf-beta-quick-launch-results");
+    const renderResults = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      const matches = (Array.isArray(games) ? games : []).filter(game =>
+        [game.name, game.title, game.description, game.category, game.platform, ...(Array.isArray(game.tags) ? game.tags : [])]
+          .filter(Boolean).join(" ").toLocaleLowerCase().includes(query)
+      ).slice(0, 10);
+      results.replaceChildren();
+      if (!matches.length) {
+        results.appendChild(createElement("p", "vf-beta-quick-launch-empty", "No matching games found."));
+        return;
+      }
+      matches.forEach(game => {
+        const button = createElement("button", "vf-beta-quick-launch-result");
+        button.type = "button";
+        const title = createElement("strong", "", game.name || game.title || "Untitled game");
+        const meta = createElement("small", "", game.platform || game.category || "VoidForge game");
+        button.append(title, meta);
+        button.addEventListener("click", () => {
+          overlay.remove();
+          launchGame(game.id);
+        });
+        results.appendChild(button);
+      });
+    };
+    const closeDialog = () => overlay.remove();
+    close.addEventListener("click", closeDialog);
+    overlay.addEventListener("click", event => { if (event.target === overlay) closeDialog(); });
+    search.addEventListener("input", renderResults);
+    panel.append(heading, search, results);
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+    renderResults();
+    search.focus();
+  }
+
+  function installBetaQuickLaunchShortcut() {
+    if (document.documentElement.dataset.vfQuickLaunchShortcut === "ready") return;
+    document.documentElement.dataset.vfQuickLaunchShortcut = "ready";
+    document.addEventListener("keydown", event => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k" || event.altKey) return;
+      const target = event.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (!readBetaSettings().quickLaunch) return;
+      event.preventDefault();
+      openBetaQuickLaunch();
+    });
+  }
+
   function renderBetaView(root) {
     const settings = readBetaSettings();
+    installBetaQuickLaunchShortcut();
     const section = createLauncherView("beta-lab-view");
     section.appendChild(createViewHeading("Beta Lab", "Try experimental VoidForge features before they reach the stable launcher."));
 
@@ -2513,6 +2582,7 @@
     const grid = createElement("div", "beta-lab-grid");
     const experiments = [
       { key: "liveWorlds", title: "Live Worlds multiplayer sandbox", desc: "Unlock the experimental 3D Live Worlds game in the Arcade library. The game uses a separate Firebase project for signaling and WebRTC for peer-to-peer gameplay.", tag: "3D GAME PREVIEW" },
+      { key: "quickLaunch", title: "Quick Launch command palette", desc: "Press Ctrl + K or ⌘ + K anywhere in the launcher to search your library and launch a game instantly.", tag: "PRODUCTIVITY PREVIEW" },
       { key: "glow", title: "Aurora interface", desc: "Adds a subtle animated glow to supported launcher surfaces.", tag: "VISUAL PREVIEW" },
       { key: "compact", title: "Compact library", desc: "Reduces game-card spacing to fit more titles on screen.", tag: "LAYOUT PREVIEW" },
       { key: "debug", title: "Developer HUD", desc: "Shows a small live diagnostics panel while the Beta Lab is open.", tag: "DEV TOOL" },
@@ -2612,7 +2682,7 @@
     });
     reset.addEventListener("click", () => {
       try { localStorage.removeItem(BETA_STORAGE_KEY); } catch {}
-      saveBetaSettings({ channel: "beta", glow: false, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, liveWorlds: false, accent: "blue" });
+      saveBetaSettings({ channel: "beta", glow: false, compact: false, debug: false, reduceMotion: false, listMode: false, scanlines: false, professionalRedesign: false, liveWorlds: false, quickLaunch: false, accent: "blue" });
       showToast("Beta experiments reset.");
       renderBetaView(root);
     });
