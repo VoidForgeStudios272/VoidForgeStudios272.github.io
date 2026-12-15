@@ -8,6 +8,7 @@
 <section class="card"><p class="eyebrow">RESETS EVERY MONDAY</p><h2>Weekly challenge</h2><p class="muted">A longer challenge for dedicated players.</p><div id="weekly"></div><button class="claim" id="claimWeekly" disabled>Claim weekly reward · 250 XP</button></section></div>
 <p class="note">Progress is stored locally in this browser on this device. Missions track games launched from the launcher plus Neon Rift sessions and drone clears. This is a local progression system, not a server-verified leaderboard.</p></main><div class="toast" id="toast" role="status"></div>
 <script src="assets/js/mission-calendar.js"></script>
+<script src="assets/js/achievements.js"></script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),STATS='vfMissionStatsV1',STATE='vfMissionProgressV1',calendar=window.VoidForgeMissionCalendar;
@@ -46,7 +47,7 @@ function claim(kind){
  if(state[flag]||!missions.every(m=>progress(m)>=m.goal))return;
  state[flag]=true;state.xp=number(state.xp)+amount;
  if(!save()){state[flag]=false;state.xp-=amount;return}
- render();toast((isDaily?'Daily':'Weekly')+' reward claimed: +'+amount+' XP');
+ render();window.dispatchEvent(new CustomEvent('voidforge:mission-claimed',{detail:{kind,xp:amount}}));toast((isDaily?'Daily':'Weekly')+' reward claimed: +'+amount+' XP');
 }
 $('claimDaily').addEventListener('click',()=>claim('daily'));
 $('claimWeekly').addEventListener('click',()=>claim('weekly'));
