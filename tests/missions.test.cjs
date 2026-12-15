@@ -58,3 +58,14 @@ test("Missions page uses the shared calendar API and never calls undefined day o
   assert.match(html, /addEventListener\('click',\(\)=>claim\('weekly'\)\)/);
   assert.match(html, /state\.xp=number\(state\.xp\)\+amount/);
 });
+
+test("launcher records every game launch for cross-game daily and weekly missions", () => {
+  const launcher = read("assets/js/launcher.js");
+  const index = read("index.html");
+  const missions = read("missions.html");
+  assert.match(index, /src="assets\/js\/mission-calendar\.js"><\/script>/);
+  assert.match(launcher, /stats\.gameLaunches = Math\.max\(0, Number\(stats\.gameLaunches\) \|\| 0\) \+ 1/);
+  assert.match(launcher, /stats\.weekGameLaunches = Math\.max\(0, Number\(stats\.weekGameLaunches\) \|\| 0\) \+ 1/);
+  assert.match(missions, /field:'gameLaunches',goal:2/);
+  assert.match(missions, /field:'weekGameLaunches',goal:10/);
+});
