@@ -6,7 +6,7 @@
 <section class="hero"><div><p class="eyebrow">PLAYER PROGRESSION</p><h2 id="player">Welcome, Player</h2><p>Complete missions, earn XP and level up your profile.</p></div><div class="level"><strong id="level">LVL 1</strong><div class="muted"><span id="xp">0</span> / <span id="next">100</span> XP</div><div class="track"><i id="xpbar" style="width:0%"></i></div></div></section>
 <div class="grid"><section class="card"><p class="eyebrow">RESETS EVERY DAY</p><h2>Daily objectives</h2><p class="muted">Finish today's objectives to earn bonus XP.</p><div id="daily"></div><button class="claim" id="claimDaily" disabled>Claim daily reward · 75 XP</button></section>
 <section class="card"><p class="eyebrow">RESETS EVERY MONDAY</p><h2>Weekly challenge</h2><p class="muted">A longer challenge for dedicated players.</p><div id="weekly"></div><button class="claim" id="claimWeekly" disabled>Claim weekly reward · 250 XP</button></section></div>
-<p class="note">Progress is stored locally in this browser on this device. Missions currently track Neon Rift sessions and drone clears. This is a local progression system, not a server-verified leaderboard.</p></main><div class="toast" id="toast" role="status"></div>
+<p class="note">Progress is stored locally in this browser on this device. Missions track games launched from the launcher plus Neon Rift sessions and drone clears. This is a local progression system, not a server-verified leaderboard.</p></main><div class="toast" id="toast" role="status"></div>
 <script src="assets/js/mission-calendar.js"></script>
 <script>
 (()=>{'use strict';
@@ -15,16 +15,16 @@ if(!calendar||typeof calendar.getDateKeys!=='function'){ $('toast').textContent=
 function read(k,f){try{const x=JSON.parse(localStorage.getItem(k)||'null');return x&&typeof x==='object'&&!Array.isArray(x)?x:f}catch{return f}}
 function number(v){const n=Number(v);return Number.isFinite(n)?Math.max(0,n):0}
 let stats=read(STATS,{}),state=read(STATE,{dailyDate:'',weekDate:'',xp:0,dailyClaimed:false,weeklyClaimed:false});
-const daily=[{label:'Launch Neon Rift',desc:'Complete one arcade run',field:'plays',goal:1,reward:25},{label:'Drone hunter',desc:'Clear 10 rogue drones',field:'kills',goal:10,reward:25},{label:'Stay in the arena',desc:'Survive for 60 seconds total',field:'seconds',goal:60,reward:25}];
-const weekly=[{label:'Regular pilot',desc:'Launch 5 arcade runs this week',field:'weekPlays',goal:5,reward:100},{label:'Rift sweeper',desc:'Clear 50 drones this week',field:'weekKills',goal:50,reward:150}];
+const daily=[{label:'Game explorer',desc:'Launch any two games from the VoidForge launcher',field:'gameLaunches',goal:2,reward:25},{label:'Launch Neon Rift',desc:'Complete one arcade run',field:'plays',goal:1,reward:25},{label:'Drone hunter',desc:'Clear 10 rogue drones',field:'kills',goal:10,reward:25},{label:'Stay in the arena',desc:'Survive for 60 seconds total',field:'seconds',goal:60,reward:25}];
+const weekly=[{label:'Library explorer',desc:'Launch 10 games from the VoidForge launcher this week',field:'weekGameLaunches',goal:10,reward:100},{label:'Regular pilot',desc:'Launch 5 Neon Rift runs this week',field:'weekPlays',goal:5,reward:75},{label:'Rift sweeper',desc:'Clear 50 drones this week',field:'weekKills',goal:50,reward:150}];
 function progress(m){return Math.min(m.goal,number(stats[m.field]))}
 function card(m){const p=progress(m),pct=Math.round(p/m.goal*100);return '<div class="mission"><div class="row"><strong>'+m.label+'</strong><span class="reward">'+m.reward+' XP</span></div><div class="muted">'+m.desc+' · '+p+'/'+m.goal+'</div><div class="progress" role="progressbar" aria-label="'+m.label+'" aria-valuemin="0" aria-valuemax="'+m.goal+'" aria-valuenow="'+p+'"><i style="width:'+pct+'%"></i></div></div>'}
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2400)}
 function save(){try{localStorage.setItem(STATE,JSON.stringify(state));return true}catch{toast('Progress could not be saved. Check browser storage.');return false}}
 function refreshDates(){
  const {dailyDate,weekDate}=calendar.getDateKeys();let changed=false;
- if(stats.dailyDate!==dailyDate){stats.dailyDate=dailyDate;stats.plays=0;stats.kills=0;stats.seconds=0;changed=true}
- if(stats.weekDate!==weekDate){stats.weekDate=weekDate;stats.weekPlays=0;stats.weekKills=0;changed=true}
+ if(stats.dailyDate!==dailyDate){stats.dailyDate=dailyDate;stats.plays=0;stats.kills=0;stats.seconds=0;stats.gameLaunches=0;changed=true}
+ if(stats.weekDate!==weekDate){stats.weekDate=weekDate;stats.weekPlays=0;stats.weekKills=0;stats.weekGameLaunches=0;changed=true}
  if(state.dailyDate!==dailyDate){state.dailyDate=dailyDate;state.dailyClaimed=false;changed=true}
  if(state.weekDate!==weekDate){state.weekDate=weekDate;state.weeklyClaimed=false;changed=true}
  if(changed)save();try{localStorage.setItem(STATS,JSON.stringify(stats))}catch{}
