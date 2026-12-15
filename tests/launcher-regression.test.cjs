@@ -187,3 +187,16 @@ test("notification center filters all and unread alerts with live counts", () =>
   assert.match(styles, /\.vf-notification-filters/);
   assert.match(styles, /\.vf-notification-filter\.is-active/);
 });
+
+test("game performance overlay tracks FPS history and renders optional graph", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /let gameFpsHistory = \[\]/);
+  assert.match(launcher, /gameFpsHistory\.push\(latestGameFps\)/);
+  assert.match(launcher, /gameFpsHistory\.length>30/);
+  assert.match(launcher, /Show FPS history graph/);
+  assert.match(launcher, /const graphEnabled=Boolean\(studioSettings\.showFrameGraph/);
+  assert.match(launcher, /MIN \+min\+" AVG "\+average\+" MAX "\+max/);
+  assert.match(launcher, /gameStatsOverlay\.dataset\.graph/);
+  assert.match(styles, /\.vf-game-stats\[data-graph="on"\]/);
+});
