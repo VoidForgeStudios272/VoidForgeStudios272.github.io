@@ -196,7 +196,7 @@ test("game performance overlay tracks FPS history and renders optional graph", (
   assert.match(launcher, /gameFpsHistory\.length>30/);
   assert.match(launcher, /Show FPS history graph/);
   assert.match(launcher, /const graphEnabled=Boolean\(studioSettings\.showFrameGraph/);
-  assert.match(launcher, /MIN \+min\+" AVG "\+average\+" MAX "\+max/);
+  assert.match(launcher, /range=" · MIN "\+min\+" AVG "\+average\+" MAX "\+max/);
   assert.match(launcher, /gameStatsOverlay\.dataset\.graph/);
   assert.match(styles, /\.vf-game-stats\[data-graph="on"\]/);
 });
