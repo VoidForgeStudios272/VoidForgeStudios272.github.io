@@ -37,8 +37,8 @@ test("mission and game pages load the shared calendar helper", () => {
 
 test("daily and weekly claim state rolls over while the Missions page remains open", () => {
   const html = read("missions.html");
-  assert.match(html, /state\.dailyDate!==dailyDate\)\{state\.dailyDate=dailyDate;state\.dailyClaimed=false;stateChanged=true\}/);
-  assert.match(html, /state\.weekDate!==weekDate\)\{state\.weekDate=weekDate;state\.weeklyClaimed=false;stateChanged=true\}/);
+  assert.match(html, /state\.dailyDate!==dailyDate\)\{state\.dailyDate=dailyDate;state\.dailyClaimed=false;changed=true\}/);
+  assert.match(html, /state\.weekDate!==weekDate\)\{state\.weekDate=weekDate;state\.weeklyClaimed=false;changed=true\}/);
 });
 
 test("Neon Rift only spawns one boss per fifth wave and reports this run's clears", () => {
@@ -48,4 +48,13 @@ test("Neon Rift only spawns one boss per fifth wave and reports this run's clear
   assert.doesNotMatch(html, /bossSpawned/);
   assert.match(html, /runKills\+\+/);
   assert.match(html, /Drones cleared this run: '\+runKills/);
+});
+
+test("Missions page uses the shared calendar API and never calls undefined day or monday helpers", () => {
+  const html = read("missions.html");
+  assert.match(html, /calendar\.getDateKeys\(\)/);
+  assert.doesNotMatch(html, /\b(?:day|monday)\(\)/);
+  assert.match(html, /addEventListener\('click',\(\)=>claim\('daily'\)\)/);
+  assert.match(html, /addEventListener\('click',\(\)=>claim\('weekly'\)\)/);
+  assert.match(html, /state\.xp=number\(state\.xp\)\+amount/);
 });
