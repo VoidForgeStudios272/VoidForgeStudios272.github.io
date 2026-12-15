@@ -677,24 +677,63 @@
     if (button) button.setAttribute("aria-label", unread ? "Notifications, " + unread + " unread" : "Notifications");
   }
 
+  function readVfNotificationPreferences() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("voidforgeNotificationPreferencesV1") || "{}");
+      return { quietMode: saved && saved.quietMode === true };
+    } catch { return { quietMode: false }; }
+  }
+
+  let vfNotificationPreferences = readVfNotificationPreferences();
+
+  function saveVfNotificationPreferences() {
+    try { localStorage.setItem("voidforgeNotificationPreferencesV1", JSON.stringify(vfNotificationPreferences)); }
+    catch (error) { console.warn("[VoidForge] Notification preferences could not be saved:", error); }
+  }
+
   function renderVfNotificationList() {
     if (!vfNotificationPanel) return;
     vfNotificationPanel.replaceChildren();
     const header = createElement("div", "vf-notification-heading");
-    header.appendChild(createElement("strong", "", "Notifications"));
+    const headingCopy = createElement("div", "vf-notification-heading-copy");
+    headingCopy.appendChild(createElement("strong", "", "Notifications"));
+    const unreadCount = vfNotifications.filter(item => !item.read).length;
+    headingCopy.appendChild(createElement("span", "vf-notification-count", unreadCount + " unread"));
     const actions = createElement("div", "vf-notification-actions");
+    const quiet = createElement("button", "vf-notification-action" + (vfNotificationPreferences.quietMode ? " is-active" : ""), vfNotificationPreferences.quietMode ? "Quiet mode on" : "Quiet mode off");
+    quiet.type = "button";
+    quiet.setAttribute("aria-pressed", String(vfNotificationPreferences.quietMode));
+    quiet.addEventListener("click", () => {
+      vfNotificationPreferences.quietMode = !vfNotificationPreferences.quietMode;
+      saveVfNotificationPreferences();
+      renderVfNotificationList();
+    });
     const mark = createElement("button", "vf-notification-action", "Mark all read");
     mark.type = "button";
+    mark.disabled = unreadCount === 0;
     mark.addEventListener("click", () => {
       vfNotifications.forEach(item => { item.read = true; });
       saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
     });
+    const clearRead = createElement("button", "vf-notification-action", "Clear read");
+    clearRead.type = "button";
+    clearRead.disabled = !vfNotifications.some(item => item.read);
+    clearRead.addEventListener("click", () => {
+      vfNotifications = vfNotifications.filter(item => !item.read);
+      saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
+    });
     const clear = createElement("button", "vf-notification-action", "Clear all");
     clear.type = "button";
+    clear.disabled = vfNotifications.length === 0;
     clear.addEventListener("click", () => {
       vfNotifications = []; saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
     });
-    actions.append(mark, clear); header.appendChild(actions); vfNotificationPanel.appendChild(header);
+    actions.append(quiet, mark, clearRead, clear);
+    header.append(headingCopy, actions);
+    vfNotificationPanel.appendChild(header);
+    if (vfNotificationPreferences.quietMode) {
+      vfNotificationPanel.appendChild(createElement("p", "vf-notification-hint", "Quiet mode is on. Alerts are saved here without showing pop-up toasts."));
+    }
     if (!vfNotifications.length) {
       vfNotificationPanel.appendChild(createElement("p", "vf-notification-empty", "You're all caught up. New launcher alerts will appear here."));
       return;
@@ -702,6 +741,9 @@
     const list = createElement("div", "vf-notification-list");
     vfNotifications.forEach(item => {
       const row = createElement("article", "vf-notification-item" + (item.read ? " is-read" : ""));
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.setAttribute("aria-label", (item.read ? "Read: " : "Unread: ") + item.message);
       const dot = createElement("span", "vf-notification-dot");
       dot.setAttribute("aria-hidden", "true");
       const body = createElement("div", "vf-notification-copy");
@@ -709,8 +751,12 @@
       const date = new Date(item.createdAt);
       body.appendChild(createElement("time", "", Number.isNaN(date.getTime()) ? "" : date.toLocaleString()));
       row.append(dot, body);
-      row.addEventListener("click", () => {
+      const markRead = () => {
         item.read = true; saveVfNotifications(); renderVfNotificationList(); updateVfNotificationBadge();
+      };
+      row.addEventListener("click", markRead);
+      row.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); markRead(); }
       });
       list.appendChild(row);
     });
@@ -766,8 +812,10 @@
       document.body.appendChild(toast);
     }
 
-    toast.textContent = String(message ?? "");
     addVfNotification(message);
+    if (vfNotificationPreferences.quietMode) return;
+
+    toast.textContent = String(message ?? "");
     toast.classList.add("show");
 
     clearTimeout(toast._timeout);
