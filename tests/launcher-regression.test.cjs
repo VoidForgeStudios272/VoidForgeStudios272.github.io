@@ -157,3 +157,19 @@ test("global notification center persists alerts and supports read and clear act
   assert.match(styles, /\.vf-notification-panel/);
   assert.match(styles, /\.vf-notification-item/);
 });
+
+
+test("notification preferences support quiet mode and clearing only read alerts", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /voidforgeNotificationPreferencesV1/);
+  assert.match(launcher, /function readVfNotificationPreferences/);
+  assert.match(launcher, /Quiet mode on/);
+  assert.match(launcher, /Quiet mode off/);
+  assert.match(launcher, /if \(vfNotificationPreferences\.quietMode\) return/);
+  assert.match(launcher, /Clear read/);
+  assert.match(launcher, /vfNotifications = vfNotifications\.filter\(item => !item\.read\)/);
+  assert.match(launcher, /row\.addEventListener\("keydown"/);
+  assert.match(styles, /\.vf-notification-hint/);
+  assert.match(styles, /\.vf-notification-action\.is-active/);
+});
