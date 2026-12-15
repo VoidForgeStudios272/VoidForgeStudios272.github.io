@@ -206,3 +206,18 @@ test("FPS history resets when a new game session starts", () => {
   assert.match(launcher, /latestGameFps=null; gameFpsHistory=\[\]; latestGameSize=""; gameSessionStartedAt=Date\.now\(\)/);
   assert.match(launcher, /latestGameFps = null; gameFpsHistory = \[\]; latestGameSize = ""/);
 });
+
+
+test("Beta Lab Quick Launch is opt-in and provides a keyboard command palette", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /quickLaunch: false/);
+  assert.match(launcher, /Quick Launch command palette/);
+  assert.match(launcher, /function openBetaQuickLaunch\(\)/);
+  assert.match(launcher, /function installBetaQuickLaunchShortcut\(\)/);
+  assert.match(launcher, /event\.key\.toLowerCase\(\) !== "k"/);
+  assert.match(launcher, /launchGame\(game\.id\)/);
+  assert.match(launcher, /No matching games found/);
+  assert.match(styles, /\.vf-beta-quick-launch-panel/);
+  assert.match(styles, /\.vf-beta-quick-launch-result/);
+});
