@@ -173,3 +173,17 @@ test("notification preferences support quiet mode and clearing only read alerts"
   assert.match(styles, /\.vf-notification-hint/);
   assert.match(styles, /\.vf-notification-action\.is-active/);
 });
+
+ 
+test("notification center filters all and unread alerts with live counts", () => {
+  const launcher = read("assets/js/launcher.js");
+  const styles = read("assets/css/clean-design-system.css");
+  assert.match(launcher, /let vfNotificationFilter = "all"/);
+  assert.match(launcher, /Unread \(" \+ unreadCount \+ "\)/);
+  assert.match(launcher, /All \(" \+ vfNotifications\.length \+ "\)/);
+  assert.match(launcher, /vfNotificationFilter === "unread" \? vfNotifications\.filter\(item => !item\.read\)/);
+  assert.match(launcher, /No unread notifications/);
+  assert.match(launcher, /aria-pressed/);
+  assert.match(styles, /\.vf-notification-filters/);
+  assert.match(styles, /\.vf-notification-filter\.is-active/);
+});
