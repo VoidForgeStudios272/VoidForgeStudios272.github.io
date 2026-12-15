@@ -69,3 +69,21 @@ test("launcher records every game launch for cross-game daily and weekly mission
   assert.match(missions, /field:'gameLaunches',goal:2/);
   assert.match(missions, /field:'weekGameLaunches',goal:10/);
 });
+
+test("achievement engine unlocks profile-aware milestones from game launches and mission claims", () => {
+  const engine = read("assets/js/achievements.js");
+  const page = read("achievements.html");
+  const index = read("index.html");
+  const missions = read("missions.html");
+  assert.match(index, /src="assets\/js\/achievements\.js"><\/script>/);
+  assert.match(index, /href="achievements\.html"/);
+  assert.match(engine, /root\.VoidForgeAchievements=/);
+  assert.match(engine, /s\.launches\+\+/);
+  assert.match(engine, /uniqueGames\.length>=5/);
+  assert.match(engine, /xp>=1000/);
+  assert.match(engine, /dailyClaims>=1/);
+  assert.match(engine, /weeklyClaims>=1/);
+  assert.match(page, /data-filter="unlocked"/);
+  assert.match(page, /data-filter="locked"/);
+  assert.match(missions, /voidforge:mission-claimed/);
+});
