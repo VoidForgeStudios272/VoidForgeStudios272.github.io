@@ -226,3 +226,10 @@ body:not(.vf-background-glow) .app-shell { background:transparent; }
 .vf-notification-item[role="button"]{text-align:left}
 .vf-notification-item[role="button"]:focus-visible{outline:2px solid var(--vf-accent);outline-offset:2px}
 @media(max-width:520px){.vf-notification-heading{align-items:flex-start;flex-direction:column}.vf-notification-actions{flex-wrap:wrap}.vf-notification-action{padding:7px 8px}}
+
+ 
+/* Notification list filters. */
+.vf-notification-filters{display:flex;gap:7px;padding:10px 0 2px}
+.vf-notification-filter{padding:7px 11px;border:1px solid var(--vf-border);border-radius:999px;color:var(--vf-muted);background:transparent;font-size:10px;font-weight:650;cursor:pointer}
+.vf-notification-filter.is-active{color:var(--vf-ink);border-color:color-mix(in srgb,var(--vf-accent) 55%,var(--vf-border));background:color-mix(in srgb,var(--vf-accent) 13%,transparent)}
+.vf-notification-filter:focus-visible{outline:2px solid var(--vf-accent);outline-offset:2px}
