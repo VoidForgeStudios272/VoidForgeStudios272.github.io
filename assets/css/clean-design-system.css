@@ -215,3 +215,14 @@ body:not(.vf-background-glow) .app-shell { background:transparent; }
 .vf-notification-copy time{display:block;margin-top:5px;color:var(--vf-muted);font-size:10px}
 .vf-notification-empty{margin:18px 4px;color:var(--vf-muted);font-size:12px;line-height:1.5}
 @media(max-width:520px){.vf-notification-button{right:12px;bottom:12px}.vf-notification-panel{right:12px;bottom:66px}}
+
+
+/* Notification preferences and keyboard-accessible alert actions. */
+.vf-notification-heading-copy{display:grid;gap:3px;min-width:0}
+.vf-notification-count,.vf-notification-hint{color:var(--vf-muted);font-size:10px}
+.vf-notification-hint{margin:10px 2px 0;padding:9px 10px;border:1px solid var(--vf-border);border-radius:9px;background:rgba(169,154,255,.06);line-height:1.45}
+.vf-notification-action.is-active{color:#d8d0ff;border-color:rgba(169,154,255,.38);background:rgba(169,154,255,.12)}
+.vf-notification-action:disabled{opacity:.38;cursor:not-allowed}
+.vf-notification-item[role="button"]{text-align:left}
+.vf-notification-item[role="button"]:focus-visible{outline:2px solid var(--vf-accent);outline-offset:2px}
+@media(max-width:520px){.vf-notification-heading{align-items:flex-start;flex-direction:column}.vf-notification-actions{flex-wrap:wrap}.vf-notification-action{padding:7px 8px}}
