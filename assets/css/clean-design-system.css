@@ -238,3 +238,20 @@ body:not(.vf-background-glow) .app-shell { background:transparent; }
 .vf-game-stats{max-width:min(94vw,720px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vf-game-stats[data-state="waiting"]{opacity:.72}
 .vf-game-stats[data-graph="on"]{letter-spacing:.025em}
+
+
+/* Beta Lab: Quick Launch command palette */
+.vf-beta-quick-launch{position:fixed;inset:0;z-index:100000;display:grid;place-items:start center;padding:clamp(16px,7vh,72px) 16px 20px;background:rgba(3,5,14,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.vf-beta-quick-launch-panel{width:min(620px,100%);max-height:min(720px,86vh);overflow:auto;padding:22px;border:1px solid rgba(148,163,184,.24);border-radius:22px;background:linear-gradient(145deg,rgba(17,24,44,.98),rgba(7,10,22,.98));box-shadow:0 28px 90px rgba(0,0,0,.5)}
+.vf-beta-quick-launch-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.vf-beta-quick-launch-heading h2{margin:7px 0 0;font-size:1.45rem}
+.vf-beta-quick-launch-close{width:38px;height:38px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:rgba(255,255,255,.06);color:inherit;font-size:1.5rem;cursor:pointer}
+.vf-beta-quick-launch-search{box-sizing:border-box;width:100%;padding:14px 15px;border:1px solid rgba(125,170,255,.34);border-radius:13px;background:rgba(255,255,255,.055);color:inherit;font:inherit;outline:none}
+.vf-beta-quick-launch-search:focus{border-color:#70a7ff;box-shadow:0 0 0 3px rgba(90,145,255,.15)}
+.vf-beta-quick-launch-results{display:grid;gap:8px;margin-top:14px}
+.vf-beta-quick-launch-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid rgba(148,163,184,.14);border-radius:12px;background:rgba(255,255,255,.035);color:inherit;text-align:left;cursor:pointer}
+.vf-beta-quick-launch-result:hover,.vf-beta-quick-launch-result:focus-visible{border-color:rgba(112,167,255,.55);background:rgba(90,145,255,.1);outline:none}
+.vf-beta-quick-launch-result small{color:rgba(203,213,225,.62)}
+.vf-beta-quick-launch-empty{padding:18px;text-align:center;color:rgba(203,213,225,.7)}
+@media(max-width:520px){.vf-beta-quick-launch-panel{padding:17px;border-radius:17px}.vf-beta-quick-launch-result{align-items:flex-start;flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){.vf-beta-quick-launch{backdrop-filter:none;-webkit-backdrop-filter:none}}
