@@ -1776,6 +1776,33 @@
       }
     }
 
+    // Feed the local Missions system whenever a game is opened from the launcher.
+    try {
+      const key = "vfMissionStatsV1";
+      const stats = JSON.parse(localStorage.getItem(key) || "{}");
+      const calendar = window.VoidForgeMissionCalendar;
+      if (calendar && typeof calendar.getDateKeys === "function") {
+        const dates = calendar.getDateKeys();
+        if (stats.dailyDate !== dates.dailyDate) {
+          stats.dailyDate = dates.dailyDate;
+          stats.plays = 0; stats.kills = 0; stats.seconds = 0;
+          stats.gameLaunches = 0;
+        }
+        if (stats.weekDate !== dates.weekDate) {
+          stats.weekDate = dates.weekDate;
+          stats.weekPlays = 0; stats.weekKills = 0;
+          stats.weekGameLaunches = 0;
+        }
+        stats.gameLaunches = Math.max(0, Number(stats.gameLaunches) || 0) + 1;
+        stats.weekGameLaunches = Math.max(0, Number(stats.weekGameLaunches) || 0) + 1;
+        stats.lastGameId = String(game.id || game.name || "game").slice(0, 100);
+        stats.lastGameAt = Date.now();
+        localStorage.setItem(key, JSON.stringify(stats));
+      }
+    } catch (error) {
+      console.warn("[VoidForge] Mission launch progress could not be recorded:", error);
+    }
+
     window.dispatchEvent(
       new CustomEvent(
         "voidforge:game-launch",
