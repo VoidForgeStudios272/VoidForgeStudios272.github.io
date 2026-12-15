@@ -654,6 +654,7 @@
   const VF_NOTIFICATIONS_KEY = "voidforgeNotificationsV1";
   let vfNotifications = [];
   let vfNotificationPanel = null;
+  let vfNotificationFilter = "all";
   let vfNotificationBadge = null;
 
   function loadVfNotifications() {
@@ -731,15 +732,27 @@
     actions.append(quiet, mark, clearRead, clear);
     header.append(headingCopy, actions);
     vfNotificationPanel.appendChild(header);
+    const filters = createElement("div", "vf-notification-filters");
+    const allFilter = createElement("button", "vf-notification-filter" + (vfNotificationFilter === "all" ? " is-active" : ""), "All (" + vfNotifications.length + ")");
+    const unreadFilter = createElement("button", "vf-notification-filter" + (vfNotificationFilter === "unread" ? " is-active" : ""), "Unread (" + unreadCount + ")");
+    [allFilter, unreadFilter].forEach((filterButton, index) => {
+      filterButton.type = "button";
+      filterButton.setAttribute("aria-pressed", String(vfNotificationFilter === (index === 0 ? "all" : "unread")));
+      filterButton.addEventListener("click", () => { vfNotificationFilter = index === 0 ? "all" : "unread"; renderVfNotificationList(); });
+      filters.appendChild(filterButton);
+    });
+    vfNotificationPanel.appendChild(filters);
     if (vfNotificationPreferences.quietMode) {
       vfNotificationPanel.appendChild(createElement("p", "vf-notification-hint", "Quiet mode is on. Alerts are saved here without showing pop-up toasts."));
     }
-    if (!vfNotifications.length) {
-      vfNotificationPanel.appendChild(createElement("p", "vf-notification-empty", "You're all caught up. New launcher alerts will appear here."));
+    const visibleNotifications = vfNotificationFilter === "unread" ? vfNotifications.filter(item => !item.read) : vfNotifications;
+    if (!visibleNotifications.length) {
+      const emptyMessage = vfNotificationFilter === "unread" ? "No unread notifications. You're all caught up." : "You're all caught up. New launcher alerts will appear here.";
+      vfNotificationPanel.appendChild(createElement("p", "vf-notification-empty", emptyMessage));
       return;
     }
     const list = createElement("div", "vf-notification-list");
-    vfNotifications.forEach(item => {
+    visibleNotifications.forEach(item => {
       const row = createElement("article", "vf-notification-item" + (item.read ? " is-read" : ""));
       row.tabIndex = 0;
       row.setAttribute("role", "button");
