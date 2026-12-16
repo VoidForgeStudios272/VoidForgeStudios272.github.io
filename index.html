@@ -1409,7 +1409,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    renderer.render(scene,camera);requestAnimationFrame(animate)
   };animate();
  };
- const superRare=Math.random()<0.0001;if(superRare){root.classList.add("vf-super-rare");const badge=document.getElementById("vfGalaxyRare");if(badge){badge.hidden=false;badge.setAttribute("aria-label","Super Rare loading screen, 1 in 10,000");}}
+ // Rare-mode selection is performed once before the solar-system initializer.
  let w=0,h=0,dpr=1,frame=0,lastFrameAt=0,startedAt=Date.now(),loaded=document.readyState==="complete",finished=false,shown=false,exitScheduled=false;
  const cam={yaw:-.55,tilt:1.44,distance:1180,zoom:.22,targetYaw:.75,targetTilt:1.38,targetDistance:0,targetZoom:1.65,drag:false,x:0,y:0};
  const stars=[],nebula=[],bg=[];
