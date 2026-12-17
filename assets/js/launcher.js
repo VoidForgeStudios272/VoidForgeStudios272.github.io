@@ -3280,6 +3280,7 @@
       }
     });
     // Retired settings such as crosshairStyle are intentionally ignored.
+    delete settings.crosshairStyle;
     return settings;
   }
   function readStudioSettings() {
