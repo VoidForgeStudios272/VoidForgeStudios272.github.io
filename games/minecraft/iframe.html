@@ -4128,8 +4128,56 @@ body.in-game-ui #inGameShadersButton{display:block}
         function generateChunk(cx, cz) { const k = chunkKeyFor(cx, cz); if (generatedChunks.has(k)) return false; const sx = cx * CHUNK_SIZE, sz = cz * CHUNK_SIZE; for (let x = sx; x < sx + CHUNK_SIZE; x++)for (let z = sz; z < sz + CHUNK_SIZE; z++)generateColumn(x, z); generatedChunks.add(k); return true }
         const faces = [{ dir: [1, 0, 0], corners: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] }, { dir: [-1, 0, 0], corners: [[0, 0, 1], [0, 1, 1], [0, 1, 0], [0, 0, 0]] }, { dir: [0, 1, 0], corners: [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]] }, { dir: [0, -1, 0], corners: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]] }, { dir: [0, 0, 1], corners: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] }, { dir: [0, 0, -1], corners: [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]] }];
         function getFaceColor(type, dir) { const b = blocks[type]; if (!b) return 0xffffff; if (dir[1] === 1 && b.top !== undefined) return b.top; if (dir[1] === -1 && b.bottom !== undefined) return b.bottom; return b.color }
-        const materialCache = new Map(); function getBlockMaterial(type, color) {
-            const k = type + ":" + color; if (materialCache.has(k)) return materialCache.get(k);
+        const materialCache = new Map();
+        const blockTextureCache = new Map();
+        function getBlockTexture(type, variant = "side") {
+            const key = type + ":" + variant;
+            if (blockTextureCache.has(key)) return blockTextureCache.get(key);
+            const palettes = {
+                grass: { top:["#4f9d35","#66b947","#78c957","#367f2c"], side:["#79502f","#8d5c36","#6e452b","#6fbd45"], bottom:["#79502f","#8b5a35","#684126"] },
+                dirt: { side:["#79502f","#8b5a35","#6c452b","#9a6840"] },
+                stone: { side:["#777d83","#90979d","#626970","#a4a9ad"] },
+                wood: { side:["#8b5a2b","#a8753c","#70451f","#c08a4d"], top:["#c08a4d","#9b6937","#70451f","#d5a267"] },
+                sand: { side:["#d9c27d","#ead99b","#c9b36f","#f0dfaa"] },
+                snow: { side:["#e9f2f7","#ffffff","#cbdce8","#dce9ef"] },
+                leaf: { side:["#347d35","#4f9d43","#286b32","#70b94c"] },
+                water: { side:["#287db8","#4b9ed0","#1e659e","#76c8e8"] }
+            };
+            const canvas = document.createElement("canvas");
+            canvas.width = canvas.height = 16;
+            const ctx = canvas.getContext("2d");
+            const colors = (palettes[type] || palettes.stone)[variant] || (palettes[type] || palettes.stone).side;
+            ctx.fillStyle = colors[0]; ctx.fillRect(0,0,16,16);
+            let seed = 0; for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+            const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+            for (let i=0;i<76;i++) {
+                ctx.fillStyle = colors[1 + Math.floor(random() * (colors.length - 1))];
+                const x=Math.floor(random()*16), y=Math.floor(random()*16);
+                ctx.fillRect(x,y,1+(random()>.88?1:0),1+(random()>.9?1:0));
+            }
+            if (type === "grass" && variant === "side") {
+                ctx.fillStyle="#6fbd45"; ctx.fillRect(0,0,16,3);
+                for(let x=0;x<16;x++) if(random()>.55){ctx.fillStyle=colors[1];ctx.fillRect(x,3,1,1+Math.floor(random()*2));}
+            }
+            if (type === "wood" && variant === "side") {
+                ctx.fillStyle="#d09a58"; for(let x=3;x<16;x+=5)ctx.fillRect(x,0,1,16);
+                ctx.fillStyle="#684126"; for(let x=5;x<16;x+=5)ctx.fillRect(x,0,1,16);
+            }
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.magFilter = THREE.NearestFilter;
+            texture.minFilter = THREE.NearestMipmapNearestFilter;
+            texture.generateMipmaps = true;
+            blockTextureCache.set(key, texture);
+            return texture;
+        }
+        function getBlockVariant(type, dir) {
+            if (type === "grass") return dir[1] > 0 ? "top" : dir[1] < 0 ? "bottom" : "side";
+            if (type === "wood") return dir[1] !== 0 ? "top" : "side";
+            return "side";
+        }
+        function getBlockMaterial(type, color, variant = "side") {
+            const k = type + ":" + color + ":" + variant; if (materialCache.has(k)) return materialCache.get(k);
             let m;
             if (type === "water") {
                 m = new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity: .84, roughness: .16, metalness: .04, transmission: .12, thickness: .8, ior: 1.333, clearcoat: .8, clearcoatRoughness: .12, depthWrite: false, side: THREE.DoubleSide });
@@ -4151,11 +4199,11 @@ body.in-game-ui #inGameShadersButton{display:block}
                     gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.48, 0.78, 0.94), waterFresnel * 0.42 * uWaterEffects);
                     gl_FragColor.rgb += vec3(0.025, 0.055, 0.07) * (0.5 + 0.5 * sin(vViewPosition.x * 2.0 + vViewPosition.z + uTime * 0.7)) * uWaterEffects;`);
                 };
-            } else m = new THREE.MeshLambertMaterial({ color });
+             } else m = new THREE.MeshLambertMaterial({ color: 0xffffff, map: getBlockTexture(type, variant) });
             materialCache.set(k, m); return m;
         }
         function disposeChunkMeshes(k) { const arr = chunkMeshGroups.get(k); if (!arr) return; for (const mesh of arr) { blockMeshSet.delete(mesh); mesh.geometry.dispose(); scene.remove(mesh) } chunkMeshGroups.delete(k) }
-        function buildChunkMesh(cx, cz) { const k = chunkKeyFor(cx, cz); disposeChunkMeshes(k); const sx = cx * CHUNK_SIZE, sz = cz * CHUNK_SIZE, groups = new Map(); for (let x = sx; x < sx + CHUNK_SIZE; x++)for (let z = sz; z < sz + CHUNK_SIZE; z++)for (let y = 0; y < worldHeight; y++) { const type = getBlock(x, y, z); if (!type) continue; for (const face of faces) { const nx = x + face.dir[0], ny = y + face.dir[1], nz = z + face.dir[2], neighbor = getBlock(nx, ny, nz); if (neighbor) { if (type !== "water" && neighbor !== "water") continue; if (type === "water") continue } const color = getFaceColor(type, face.dir), gk = type + ":" + color; if (!groups.has(gk)) groups.set(gk, { type, color, faces: [] }); groups.get(gk).faces.push({ face, x, y, z }) } } const meshes = []; for (const group of groups.values()) { const positions = [], normals = [], indices = []; let off = 0; for (const item of group.faces) { for (const c of item.face.corners) { positions.push(item.x + c[0], item.y + c[1], item.z + c[2]); normals.push(item.face.dir[0], item.face.dir[1], item.face.dir[2]) } indices.push(off, off + 1, off + 2, off, off + 2, off + 3); off += 4 } if (!positions.length) continue; const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3)); geo.setIndex(indices); geo.computeBoundingSphere(); const mesh = new THREE.Mesh(geo, getBlockMaterial(group.type, group.color)); mesh.userData.blockMesh = true; mesh.userData.chunkKey = k; if (group.type === "water") mesh.renderOrder = 1; scene.add(mesh); blockMeshSet.add(mesh); meshes.push(mesh) } chunkMeshGroups.set(k, meshes) }
+        function buildChunkMesh(cx, cz) { const k = chunkKeyFor(cx, cz); disposeChunkMeshes(k); const sx = cx * CHUNK_SIZE, sz = cz * CHUNK_SIZE, groups = new Map(); for (let x = sx; x < sx + CHUNK_SIZE; x++)for (let z = sz; z < sz + CHUNK_SIZE; z++)for (let y = 0; y < worldHeight; y++) { const type = getBlock(x, y, z); if (!type) continue; for (const face of faces) { const nx = x + face.dir[0], ny = y + face.dir[1], nz = z + face.dir[2], neighbor = getBlock(nx, ny, nz); if (neighbor) { if (type !== "water" && neighbor !== "water") continue; if (type === "water") continue } const color = getFaceColor(type, face.dir), variant = getBlockVariant(type, face.dir), gk = type + ":" + color + ":" + variant; if (!groups.has(gk)) groups.set(gk, { type, color, variant, faces: [] }); groups.get(gk).faces.push({ face, x, y, z }) } } const meshes = []; for (const group of groups.values()) { const positions = [], normals = [], uvs = [], indices = []; let off = 0; for (const item of group.faces) { for (const c of item.face.corners) { positions.push(item.x + c[0], item.y + c[1], item.z + c[2]); normals.push(item.face.dir[0], item.face.dir[1], item.face.dir[2]); const uv = Math.abs(item.face.dir[1]) ? [c[0],c[2]] : Math.abs(item.face.dir[0]) ? [c[2],c[1]] : [c[0],c[1]]; uvs.push(uv[0],uv[1]); } indices.push(off, off + 1, off + 2, off, off + 2, off + 3); off += 4 } if (!positions.length) continue; const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); geo.setIndex(indices); geo.computeBoundingSphere(); const mesh = new THREE.Mesh(geo, getBlockMaterial(group.type, group.color, group.variant)); mesh.userData.blockMesh = true; mesh.userData.chunkKey = k; if (group.type === "water") mesh.renderOrder = 1; scene.add(mesh); blockMeshSet.add(mesh); meshes.push(mesh) } chunkMeshGroups.set(k, meshes) }
         function rebuildChunkAndNeighbors(cx, cz) { for (const [x, z] of [[cx, cz], [cx + 1, cz], [cx - 1, cz], [cx, cz + 1], [cx, cz - 1]]) if (generatedChunks.has(chunkKeyFor(x, z))) buildChunkMesh(x, z) }
         function clearAllChunkMeshes() { for (const k of [...chunkMeshGroups.keys()]) disposeChunkMeshes(k); blockMeshSet.clear() }
         function getBlockMeshes() { return [...blockMeshSet] }
