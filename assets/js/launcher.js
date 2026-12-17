@@ -3246,16 +3246,48 @@
     studioGameProfiles[gameId][key]=value;persistGameProfiles();broadcastStudioSettings();
     window.dispatchEvent(new CustomEvent("voidforge:game-profile-change",{detail:{gameId,settings:{...studioGameProfiles[gameId]}}}));
   }
-  function readStudioSettings() {
-    let saved = {};
-    try {
-      const value = JSON.parse(localStorage.getItem(STUDIO_SETTINGS_KEY) || "{}");
-      if (value && typeof value === "object" && !Array.isArray(value)) saved = value;
-    } catch {}
-    const settings = { ...STUDIO_SETTINGS_DEFAULTS, ...saved };
-    // Drop the retired Crosshair control from older locally saved settings.
-    delete settings.crosshairStyle;
+  function sanitizeStudioSettings(saved) {
+    const settings = { ...STUDIO_SETTINGS_DEFAULTS };
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return settings;
+    const numericBounds = {
+      textScale:[75,150],fov:[60,120],sensitivity:[0.1,5],renderScale:[50,100],
+      masterVolume:[0,100],musicVolume:[0,100],sfxVolume:[0,100],audioBalance:[-100,100],
+      displayBrightness:[50,150],displayContrast:[75,150],displaySaturation:[0,150],
+      hudOpacity:[20,100],textSpacing:[80,150],subtitleSize:[75,175],
+      touchButtonSize:[75,150],controllerDeadzone:[0,40]
+    };
+    const enumValues = {
+      graphics:["low","medium","high","ultra"],language:["system","en","de","fr","es"],
+      difficulty:["easy","normal","hard","adaptive"],colorMode:["system","dark","light"],
+      shadows:["off","low","medium","high"],targetFps:["30","60","120","unlimited"],
+      uiDensity:["compact","comfortable","spacious"],screenOrientation:["auto","landscape","portrait"],
+      colorBlindMode:["off","protanopia","deuteranopia","tritanopia"],
+      launcherAccent:["violet","blue","cyan","pink","green"],
+      cardDensity:["compact","comfortable","spacious"],cardCorners:["sharp","rounded","soft"]
+    };
+    Object.entries(saved).forEach(([key,value]) => {
+      if (!Object.prototype.hasOwnProperty.call(STUDIO_SETTINGS_DEFAULTS,key)) return;
+      const base = STUDIO_SETTINGS_DEFAULTS[key];
+      if (typeof value !== typeof base) return;
+      if (typeof base === "number") {
+        const bounds = numericBounds[key];
+        if (!bounds || !Number.isFinite(value)) return;
+        settings[key] = Math.max(bounds[0],Math.min(bounds[1],value));
+      } else if (typeof base === "string") {
+        if (enumValues[key]?.includes(value)) settings[key] = value;
+      } else {
+        settings[key] = value;
+      }
+    });
+    // Retired settings such as crosshairStyle are intentionally ignored.
     return settings;
+  }
+  function readStudioSettings() {
+    try {
+      return sanitizeStudioSettings(JSON.parse(localStorage.getItem(STUDIO_SETTINGS_KEY) || "{}"));
+    } catch {
+      return { ...STUDIO_SETTINGS_DEFAULTS };
+    }
   }
   function persistStudioSettings() {
     try { localStorage.setItem(STUDIO_SETTINGS_KEY,JSON.stringify(studioSettings)); }
