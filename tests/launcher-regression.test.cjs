@@ -221,3 +221,14 @@ test("Beta Lab Quick Launch is opt-in and provides a keyboard command palette", 
   assert.match(styles, /\.vf-beta-quick-launch-panel/);
   assert.match(styles, /\.vf-beta-quick-launch-result/);
 });
+
+test("saved Studio settings are type checked, range limited and enum validated", () => {
+  const launcher = read("assets/js/launcher.js");
+  assert.match(launcher, /function sanitizeStudioSettings\(saved\)/);
+  assert.match(launcher, /typeof value !== typeof base/);
+  assert.match(launcher, /Number\.isFinite\(value\)/);
+  assert.match(launcher, /if \(!bounds \|\| !Number\.isFinite\(value\)\) return/);
+  assert.match(launcher, /enumValues\[key\]\?\.includes\(value\)/);
+  assert.match(launcher, /sanitizeStudioSettings\(JSON\.parse\(localStorage\.getItem\(STUDIO_SETTINGS_KEY\)/);
+  assert.match(launcher, /Retired settings such as crosshairStyle are intentionally ignored/);
+});
