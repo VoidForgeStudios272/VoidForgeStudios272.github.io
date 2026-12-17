@@ -209,6 +209,32 @@
       window.parent.postMessage({ type: "voidforge:reload-request", gameId: current.gameId || "" }, window.location.origin);
     },
     getGame() { return { ...currentGameSettings }; },
+    storage: Object.freeze({
+      get(key, fallback = null) {
+        if (typeof key !== "string" || !key) return fallback;
+        try { const raw = localStorage.getItem("voidforge:game-save:" + String(current.gameId || "unknown") + ":" + key); return raw === null ? fallback : JSON.parse(raw); } catch { return fallback; }
+      },
+      set(key, value) {
+        if (typeof key !== "string" || !key || key.length > 120) return false;
+        try { localStorage.setItem("voidforge:game-save:" + String(current.gameId || "unknown") + ":" + key, JSON.stringify(value)); return true; } catch { return false; }
+      },
+      remove(key) {
+        if (typeof key !== "string" || !key) return false;
+        try { localStorage.removeItem("voidforge:game-save:" + String(current.gameId || "unknown") + ":" + key); return true; } catch { return false; }
+      }
+    }),
+    emit(name, detail = {}) {
+      if (typeof name !== "string" || !/^[a-z0-9._-]{1,64}$/i.test(name)) return false;
+      const payload = { name, detail: detail && typeof detail === "object" ? detail : { value: detail }, gameId: current.gameId || "" };
+      window.dispatchEvent(new CustomEvent("voidforge:game-event", { detail: payload }));
+      window.parent.postMessage({ type: "voidforge:game-event", ...payload }, window.location.origin);
+      return true;
+    },
+    reportAchievement(id, title, description = "") {
+      if (typeof id !== "string" || !/^[a-z0-9._-]{1,80}$/i.test(id)) return false;
+      window.parent.postMessage({ type: "voidforge:game-achievement", gameId: current.gameId || "", achievement: { id, title: String(title || id).slice(0,100), description: String(description || "").slice(0,240), unlockedAt: Date.now() } }, window.location.origin);
+      return true;
+    },
     onGameChange(callback) {
       if (typeof callback !== "function") return () => {};
       const handler = event => { try { callback({ ...event.detail.settings }); } catch (error) { console.error("[VoidForge game settings]", error); } };
