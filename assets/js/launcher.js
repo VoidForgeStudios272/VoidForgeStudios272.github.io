@@ -3405,6 +3405,28 @@
         console.error("[VoidForge game]",msg.message||"Game error",msg.source||"",msg.line||"");
         showToast("Game error captured — check the browser console.");
       }
+      if(msg.type==="voidforge:game-event"&&msg.gameId===String(currentGame?.id||"")) {
+        const safeName=String(msg.name||"event").slice(0,64);
+        window.dispatchEvent(new CustomEvent("voidforge:game-event",{detail:{gameId:msg.gameId,name:safeName,detail:msg.detail||{}}}));
+        try {
+          const key="voidforgeGameEventLogV1",log=JSON.parse(localStorage.getItem(key)||"[]");
+          log.push({gameId:msg.gameId,name:safeName,at:Date.now()});
+          localStorage.setItem(key,JSON.stringify(log.slice(-100)));
+        } catch {}
+      }
+      if(msg.type==="voidforge:game-achievement"&&msg.gameId===String(currentGame?.id||"")) {
+        const item=msg.achievement||{};
+        try {
+          const key="voidforgeGameAchievementsV1",all=JSON.parse(localStorage.getItem(key)||"{}");
+          const gameKey=String(msg.gameId),entries=Array.isArray(all[gameKey])?all[gameKey]:[];
+          if(item.id&&!entries.some(entry=>entry.id===item.id)) {
+            entries.push({id:String(item.id).slice(0,80),title:String(item.title||item.id).slice(0,100),description:String(item.description||"").slice(0,240),unlockedAt:Number(item.unlockedAt)||Date.now()});
+            all[gameKey]=entries;localStorage.setItem(key,JSON.stringify(all));
+            showToast("Achievement unlocked: "+String(item.title||item.id).slice(0,80));
+            window.dispatchEvent(new CustomEvent("voidforge:game-achievement",{detail:{gameId:gameKey,achievement:item}}));
+          }
+        } catch { showToast("Achievement unlocked: "+String(item.title||item.id||"New achievement").slice(0,80)); }
+      }
 
     });
     window.addEventListener("storage",event=>{if(event.key===STUDIO_SETTINGS_KEY){studioSettings=readStudioSettings();broadcastStudioSettings();updateGameStatsOverlay();}});
